@@ -648,7 +648,7 @@ function AripekaAtAGlance({ snapshot, sold, asOf, mode = 'top' }) {
 
 function ModelTourLine({ name }) {
   return (
-    <div className="model-tour-card">
+    <div className="model-tour-card" id="model-tours">
       <div className="model-tour-card__label">Model Home Tours</div>
       <p className="model-tour-card__text">
         {/* Reworded 2026-10-17 (per Ryan: the old line was confusing). */}
@@ -2538,28 +2538,15 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
             <AripekaAtAGlance snapshot={communitySnapshot} sold={marketStats?.sold} asOf={snapshotUpdated} />
             {/* Trimmed 2026-10-28 (per Ryan: too much text above the listings);
                 the longer builder copy is in the About section below. */}
+            {/* One short line (2026-11-28, per Ryan: too much above the listings on
+                phones); the lots note and model-tour card moved below the listings. */}
             <p style={{ fontSize: 18, lineHeight: 1.6, color: 'var(--color-muted-dark)' }}>
-              Explore new construction and existing homes for sale in Aripeka, with four custom home builders to
-              choose from.{' '}
+              New construction and existing homes from four custom home builders. Ask Ryan for the{' '}
               <strong>
-                <ContactUsTrigger>Contact Us Today</ContactUsTrigger>
+                <ContactUsTrigger initialMessage={ARIPEKA_LOTS_MESSAGE}>builders&rsquo; lots not on the MLS</ContactUsTrigger>
               </strong>{' '}
-              to get started.
+              or <a href="#model-tours">a private tour of all 4 model homes ↓</a>
             </p>
-            {/* Off-MLS builder lots (2026-10-12, per Ryan): the builders have
-                lots in Aripeka that aren't listed on the MLS. */}
-            {/* Tinted callout (2026-10-27, per Ryan: vary the top of the page). */}
-            <div className="lots-callout">
-            <div className="lots-callout__label">Builder Lots Not on the MLS</div>
-            <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--color-ink)', margin: 0 }}>
-              Aripeka&rsquo;s builders have more lots than what&rsquo;s listed here, on Zillow or on Realtor.com.{' '}
-              <strong>
-                <ContactUsTrigger initialMessage={ARIPEKA_LOTS_MESSAGE}>Contact Us</ContactUsTrigger>
-              </strong>{' '}
-              for the full list with size, location and price.
-            </p>
-            </div>
-            <ModelTourLine name="Aripeka" />
           </div>
         )}
         {/* Aripeka Land ("Lots") copy — added 2026-09-22, per Ryan: "for SEO
@@ -2666,15 +2653,14 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
             <AdelaideAtAGlance snapshot={communitySnapshot} asOf={snapshotUpdated} />
             {/* Trimmed 2026-10-28 (per Ryan: too much text above the listings);
                 the longer builder copy is in the About section below. */}
+            {/* One short line (2026-11-28, per Ryan); model-tour card moved below the listings. */}
             <p style={{ fontSize: 18, lineHeight: 1.6, color: 'var(--color-muted-dark)' }}>
-              Explore new construction and existing homes for sale in Adelaide in Viera, with three custom home builders to
-              choose from.{' '}
+              New construction and existing homes from three custom home builders.{' '}
               <strong>
-                <ContactUsTrigger>Contact Us Today</ContactUsTrigger>
+                <ContactUsTrigger>Contact Ryan</ContactUsTrigger>
               </strong>{' '}
-              to get started.
+              with questions, or <a href="#model-tours">set up a private tour of the model homes ↓</a>
             </p>
-            <ModelTourLine name="Adelaide" />
           </div>
         )}
         {/* Tortoise Island / Lansing Island / Summer Lakes / Aquarina / Suntree
@@ -3010,6 +2996,27 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
             page's own listings (and its Homes/Condos view, if any), not the
             visitor's price/bed filters. See ListingAlertSignup.js. */}
         {/* Builder starting prices (2026-11-05, per Ryan), below the listings. */}
+        {/* Model-tour card and Aripeka's off-MLS lots note, moved below the
+            listings 2026-11-28 (per Ryan: too much above the listings on phones). */}
+        {isAripeka && primaryType !== 'Land' && (
+          <div style={{ margin: '8px 0 12px' }}>
+              {/* Off-MLS builder lots (2026-10-12, per Ryan): the builders have
+                  lots in Aripeka that aren't listed on the MLS. */}
+              {/* Tinted callout (2026-10-27, per Ryan: vary the top of the page). */}
+              <div className="lots-callout">
+              <div className="lots-callout__label">Builder Lots Not on the MLS</div>
+              <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--color-ink)', margin: 0 }}>
+                Aripeka&rsquo;s builders have more lots than what&rsquo;s listed here, on Zillow or on Realtor.com.{' '}
+                <strong>
+                  <ContactUsTrigger initialMessage={ARIPEKA_LOTS_MESSAGE}>Contact Us</ContactUsTrigger>
+                </strong>{' '}
+                for the full list with size, location and price.
+              </p>
+              </div>
+            <ModelTourLine name="Aripeka" />
+          </div>
+        )}
+        {isAdelaide && <ModelTourLine name="Adelaide" />}
         {/* Details halves of the "at a Glance" boxes (2026-11-27). */}
         {glanceProps && <CommunityAtAGlance {...glanceProps} mode="details" />}
         {/* Cocoa Village condo buildings (2026-11-28). */}
