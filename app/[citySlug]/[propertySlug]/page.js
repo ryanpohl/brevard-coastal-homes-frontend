@@ -1072,6 +1072,15 @@ export default async function CityListingsPage({ params, searchParams: searchPar
             <Link href="/neighborhoods/heritage-isle">Heritage Isle</Link> and{' '}
             <Link href="/neighborhoods/bridgewater-at-viera">Bridgewater at Viera</Link>.
           </>
+        ) : citySlug === 'rockledge' ? (
+          <>
+            <strong>Neighborhoods:</strong> the busiest Rockledge neighborhoods for home sales over the past year
+            include Viera North (part of Viera East), Buckingham at Levitt Park, Chelsea Park, Three Meadows, Pineland
+            Park, Indigo Crossing and Pine Cove. New-construction communities include Catamaran Cove, Harvest Landing,
+            Fiske Terrace and Brackenwood. Riverfront homes line historic Rockledge Drive along the Indian River, and
+            Viera&rsquo;s gated custom-home community <Link href="/neighborhoods/adelaide">Adelaide</Link> also has
+            Rockledge addresses.
+          </>
         ) : citySlug === 'viera' ? (
           <>
             <strong>Communities:</strong> this page covers Viera east of I-95, including Viera East,{' '}
