@@ -1072,6 +1072,17 @@ export default async function CityListingsPage({ params, searchParams: searchPar
             <Link href="/neighborhoods/heritage-isle">Heritage Isle</Link> and{' '}
             <Link href="/neighborhoods/bridgewater-at-viera">Bridgewater at Viera</Link>.
           </>
+        ) : citySlug === 'merritt-island' ? (
+          <>
+            <strong>Neighborhoods:</strong> the busiest Merritt Island neighborhoods for home sales over the past year
+            include Surfside Estates, Diana Shores, Catalina Isle Estates, Villa de Palmas, The Savannahs, Hampton Homes
+            and Sunset Lakes. Newer construction includes Island Forest Preserve, Egrets Landing and Savannah Landings.
+            About one in four homes sold here is on the water, along canals and the Banana and Indian Rivers; gated
+            waterfront communities include <Link href="/neighborhoods/lansing-island">Lansing Island</Link> and{' '}
+            <Link href="/neighborhoods/tortoise-island">Tortoise Island</Link>, and{' '}
+            <Link href="/neighborhoods/south-merritt-island">South Merritt Island</Link> covers the riverfront and canal homes
+            along South Tropical Trail on the south end of the island.
+          </>
         ) : citySlug === 'rockledge' ? (
           <>
             <strong>Neighborhoods:</strong> the busiest Rockledge neighborhoods for home sales over the past year
