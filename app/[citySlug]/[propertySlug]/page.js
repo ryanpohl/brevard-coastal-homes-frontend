@@ -1074,7 +1074,8 @@ export default async function CityListingsPage({ params, searchParams: searchPar
           </>
         ) : citySlug === 'merritt-island' ? (
           <>
-            <strong>Neighborhoods:</strong> the busiest Merritt Island neighborhoods for home sales over the past year
+            <strong>Neighborhoods:</strong> Merritt Island spans ZIP codes 32953 (north) and 32952 (south), with
+            similar median sale prices in both over the past year. The busiest neighborhoods for home sales
             include Surfside Estates, Diana Shores, Catalina Isle Estates, Villa de Palmas, The Savannahs, Hampton Homes
             and Sunset Lakes. Newer construction includes Island Forest Preserve, Egrets Landing and Savannah Landings.
             About one in four homes sold here is on the water, along canals and the Banana and Indian Rivers; gated
