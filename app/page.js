@@ -373,8 +373,6 @@ export default async function HomePage() {
               />
             ))}
           </div>
-          {/* Towns compared (2026-11-29, per Ryan) — TownsCompared.js. */}
-          <TownsCompared />
         </section>
       </div>
 
@@ -396,6 +394,14 @@ export default async function HomePage() {
               />
             ))}
           </div>
+        </section>
+      </div>
+
+      {/* Towns compared (2026-11-29, per Ryan: below Search By Neighborhood,
+          full width) — TownsCompared.js. */}
+      <div style={{ background: 'var(--color-bg)', padding: '0 0 48px' }}>
+        <section className="wide-container">
+          <TownsCompared />
         </section>
       </div>
 

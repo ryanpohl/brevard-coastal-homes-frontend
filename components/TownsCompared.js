@@ -13,17 +13,17 @@ import { cityListingsQueryParams } from '@/lib/constants';
 const short = (n) => (n >= 1e6 ? `$${parseFloat((n / 1e6).toFixed(2))}M` : `$${Math.round(n / 1000)}K`);
 
 const TOWNS = [
-  { slug: 'melbourne-beach', name: 'Melbourne Beach', setting: 'Beach town, barrier island' },
-  { slug: 'indialantic', name: 'Indialantic', setting: 'Beach town, barrier island' },
-  { slug: 'indian-harbour-beach', name: 'Indian Harbour Beach', setting: 'Beach town, barrier island' },
-  { slug: 'satellite-beach', name: 'Satellite Beach', setting: 'Beach town, barrier island' },
-  { slug: 'cocoa-beach', name: 'Cocoa Beach', setting: 'Beach town, barrier island' },
-  { slug: 'cape-canaveral', name: 'Cape Canaveral', setting: 'Beach town, by Port Canaveral' },
-  { slug: 'merritt-island', name: 'Merritt Island', setting: 'Island between two rivers' },
-  { slug: 'viera', name: 'Viera', setting: 'Mainland, planned community' },
-  { slug: 'viera-west', name: 'Viera West', setting: 'Mainland, new construction' },
-  { slug: 'rockledge', name: 'Rockledge', setting: 'Mainland, Indian River' },
-  { slug: 'melbourne', name: 'Melbourne', setting: 'Mainland city, Indian River' },
+  { slug: 'melbourne-beach', name: 'Melbourne Beach', setting: 'Beach' },
+  { slug: 'indialantic', name: 'Indialantic', setting: 'Beach' },
+  { slug: 'indian-harbour-beach', name: 'Indian Harbour Beach', setting: 'Beach' },
+  { slug: 'satellite-beach', name: 'Satellite Beach', setting: 'Beach' },
+  { slug: 'cocoa-beach', name: 'Cocoa Beach', setting: 'Beach' },
+  { slug: 'cape-canaveral', name: 'Cape Canaveral', setting: 'Beach, by the port' },
+  { slug: 'merritt-island', name: 'Merritt Island', setting: 'Island' },
+  { slug: 'viera', name: 'Viera', setting: 'Mainland' },
+  { slug: 'viera-west', name: 'Viera West', setting: 'Mainland, new homes' },
+  { slug: 'rockledge', name: 'Rockledge', setting: 'Mainland' },
+  { slug: 'melbourne', name: 'Melbourne', setting: 'Mainland' },
 ];
 
 export default async function TownsCompared() {
@@ -50,18 +50,16 @@ export default async function TownsCompared() {
   if (shown.length < 5) return null;
 
   return (
-    <section className="hibc-prices" aria-labelledby="towns-compared-heading" style={{ marginTop: 32 }}>
+    <section className="hibc-prices" aria-labelledby="towns-compared-heading" style={{ maxWidth: 'none', marginTop: 0 }}>
       <h2 id="towns-compared-heading" className="hibc-prices__title">
         Space Coast Towns Compared
       </h2>
       <p className="glance-lead">
-        Home and condo prices in each Brevard County town we cover, live from the MLS: what&rsquo;s for sale now and
-        what homes sold for over the past 12 months. The beach towns sit on the barrier island between the Atlantic
-        and the Indian River; Merritt Island lies between the Indian and Banana Rivers; Viera, Rockledge and Melbourne
-        are on the mainland.
+        Home and condo prices in each Brevard County town, live from the MLS: what&rsquo;s for sale now and what homes
+        sold for over the past 12 months.
       </p>
       <div className="glance-table-wrap">
-        <table className="hibc-prices__table glance-table">
+        <table className="hibc-prices__table glance-table" style={{ width: '100%' }}>
           <thead>
             <tr>
               <th scope="col">Town</th>
@@ -74,19 +72,19 @@ export default async function TownsCompared() {
           <tbody>
             {shown.map((r) => (
               <tr key={r.slug}>
-                <th scope="row">
+                <th scope="row" style={{ whiteSpace: 'nowrap' }}>
                   <Link href={`/${r.slug}/homes-for-sale`}>{r.name}</Link>
                 </th>
-                <td>{r.homes?.count > 0 ? `${r.homes.count} (${short(r.homes.median)})` : '—'}</td>
-                <td>{r.sold?.count >= 3 && r.sold.medianPrice ? `${short(r.sold.medianPrice)} (${r.sold.count} sold)` : '—'}</td>
-                <td>
+                <td style={{ whiteSpace: 'nowrap' }}>{r.homes?.count > 0 ? `${r.homes.count} (${short(r.homes.median)})` : '—'}</td>
+                <td style={{ whiteSpace: 'nowrap' }}>{r.sold?.count >= 3 && r.sold.medianPrice ? `${short(r.sold.medianPrice)} (${r.sold.count} sold)` : '—'}</td>
+                <td style={{ whiteSpace: 'nowrap' }}>
                   {r.condos?.count > 0 ? (
                     <Link href={`/${r.slug}/condos-for-sale`}>{`${r.condos.count} (${short(r.condos.median)})`}</Link>
                   ) : (
                     '—'
                   )}
                 </td>
-                <td>{r.setting}</td>
+                <td style={{ whiteSpace: 'nowrap' }}>{r.setting}</td>
               </tr>
             ))}
           </tbody>
