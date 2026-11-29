@@ -36,7 +36,7 @@ import ContactModal from './ContactModal';
 // lib/constants.js (kept as plain lists here so the browser bundle doesn't
 // pull in lib/constants.js).
 const OCEANFRONT_LOTS_NAV = ['melbourne-beach'];
-const RIVERFRONT_LOTS_NAV = ['merritt-island'];
+const RIVERFRONT_LOTS_NAV = ['merritt-island', 'melbourne-beach'];
 const NEIGHBORHOOD_CONDO_PAGE_SLUGS = new Set(['harbor-island-beach-club', 'aquarina', 'beach-woods', 'heritage-isle', 'pangea-park', 'cocoa-village']);
 
 // Neighborhoods whose "Search by Neighborhood" dropdown entry also gets a
