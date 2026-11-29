@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { AGENT_INFO, BROKERAGE_INFO, agentSchemaFields, areasServedSchema } from '@/lib/constants';
+import { AGENT_INFO, BROKERAGE_INFO, BROKERAGE_PROFILE_URL, agentSchemaFields, areasServedSchema } from '@/lib/constants';
 import ContactUsTrigger from '@/components/ContactUsTrigger';
 import { withSocialPreview } from '@/lib/socialPreview';
 
@@ -128,6 +128,11 @@ export default function AboutPage() {
           {AGENT_INFO.licensedName}, FL License #{AGENT_INFO.licenseNumber}
           <br />
           {BROKERAGE_INFO.name}, FL License #{BROKERAGE_INFO.licenseNumber}
+          <br />
+          {/* Brokerage profile link (2026-11-29, per Ryan). */}
+          <a href={BROKERAGE_PROFILE_URL} target="_blank" rel="noopener noreferrer">
+            Ryan&rsquo;s profile at {BROKERAGE_INFO.name}
+          </a>
         </p>
       </div>
 
