@@ -74,7 +74,7 @@ function group(listings) {
 }
 
 // Every active listing of this type in the city (up to 5 pages of 100).
-async function allListings(params) {
+export async function allListings(params) {
   const out = [];
   for (let page = 1; page <= 5; page += 1) {
     const data = await api.getListings({ ...params, pageSize: 100, page });

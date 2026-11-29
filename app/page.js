@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import RelocationGuidePromo from '@/components/RelocationGuidePromo';
+import TownsCompared from '@/components/TownsCompared';
 import Link from 'next/link';
 import { preload } from 'react-dom';
 import * as api from '@/lib/api';
@@ -372,6 +373,8 @@ export default async function HomePage() {
               />
             ))}
           </div>
+          {/* Towns compared (2026-11-29, per Ryan) — TownsCompared.js. */}
+          <TownsCompared />
         </section>
       </div>
 

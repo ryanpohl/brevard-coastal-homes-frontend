@@ -56,6 +56,7 @@ const RECENTLY_SOLD_CITIES = new Set(['cape-canaveral', 'melbourne-beach', 'sate
 import { listingPreviewPhoto, withSocialPreview } from '@/lib/socialPreview';
 import OceanfrontAtAGlance, { OCEANFRONT_GLANCE_CITIES } from '@/components/OceanfrontAtAGlance';
 import CondosAtAGlance, { CONDO_GLANCE_CITIES, HOME_GLANCE_CITIES, PropertyAtAGlance } from '@/components/CondosAtAGlance';
+import NeighborhoodsCompared, { MELBOURNE_BEACH_NEIGHBORHOODS } from '@/components/NeighborhoodsCompared';
 
 // City page intro copy (2026-09-16, per Ryan, pasting one template and
 // asking for it on every city page, with the city name and property type
@@ -1338,6 +1339,10 @@ export default async function CityListingsPage({ params, searchParams: searchPar
         )}
         {HOME_GLANCE_CITIES.has(citySlug) && propertySlug === 'homes-for-sale' && (
           <PropertyAtAGlance citySlug={citySlug} cityName={city.name} asOf={asOf} propertyType="Home" extra={homeGlanceExtra} mode="details" />
+        )}
+        {/* Neighborhoods compared (2026-11-29, per Ryan) — NeighborhoodsCompared.js. */}
+        {citySlug === 'melbourne-beach' && propertySlug === 'homes-for-sale' && (
+          <NeighborhoodsCompared cityName={city.name} neighborhoods={MELBOURNE_BEACH_NEIGHBORHOODS} asOf={asOf} />
         )}
         {oceanfrontAlert && (
           <ListingAlertSignup
