@@ -1,4 +1,5 @@
 import Link from "next/link";
+import QAAccordion from "./QAAccordion";
 
 /**
  * "Living in Melbourne Beach: What to Know Before You Buy" (2026-11-29, per
@@ -169,22 +170,7 @@ export default function LivingInMelbourneBeach() {
       <h2 id="living-in-heading" className="hibc-prices__title">
         Living in Melbourne Beach: What to Know Before You Buy
       </h2>
-      {QA.map((item) => (
-        <div key={item.q} style={{ marginTop: 12 }}>
-          <h3
-            style={{
-              fontSize: 16.5,
-              margin: "0 0 4px",
-              color: "var(--color-ink)",
-            }}
-          >
-            {item.q}
-          </h3>
-          <p className="glance-lead" style={{ margin: 0 }}>
-            {item.a}
-          </p>
-        </div>
-      ))}
+      <QAAccordion items={QA} />
       <p className="hibc-prices__note" style={{ marginTop: 12 }}>
         Questions about a specific home? Call or text Ryan Pohl at 321-350-7661.
         Moving here?{" "}

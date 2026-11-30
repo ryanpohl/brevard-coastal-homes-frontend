@@ -3841,3 +3841,31 @@ body.signup-required .mobile-contact-bar {
   line-height: 1.5;
   color: var(--color-ink);
 }
+
+/* QAAccordion (2026-11-30): tap-to-open "Living in …" questions. */
+.qa-acc { margin-top: 8px; }
+.qa-acc__item { border-bottom: 1px solid var(--color-border-warm); }
+.qa-acc__item:last-child { border-bottom: none; }
+.qa-acc__q {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 0;
+}
+.qa-acc__q::-webkit-details-marker { display: none; }
+.qa-acc__q::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: 7px;
+  border-right: 2px solid var(--color-gold-text, #8a6a1f);
+  border-bottom: 2px solid var(--color-gold-text, #8a6a1f);
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+}
+.qa-acc__item[open] > .qa-acc__q::before { transform: rotate(45deg); margin-top: 4px; }
+.qa-acc__h { font-size: 16.5px; margin: 0; color: var(--color-ink); }
+.qa-acc__a { margin: 0 0 12px 16px; }

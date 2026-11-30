@@ -1,4 +1,5 @@
 import Link from "next/link";
+import QAAccordion from "./QAAccordion";
 
 /**
  * Cape Canaveral: "Condos Closest to Port Canaveral" and "Living in Cape
@@ -160,22 +161,7 @@ export default function LivingInCapeCanaveral() {
         <h2 id="living-cape-heading" className="hibc-prices__title">
           Living in Cape Canaveral: Cruise Port, Launches and What to Know
         </h2>
-        {QA.map((item) => (
-          <div key={item.q} style={{ marginTop: 12 }}>
-            <h3
-              style={{
-                fontSize: 16.5,
-                margin: "0 0 4px",
-                color: "var(--color-ink)",
-              }}
-            >
-              {item.q}
-            </h3>
-            <p className="glance-lead" style={{ margin: 0 }}>
-              {item.a}
-            </p>
-          </div>
-        ))}
+        <QAAccordion items={QA} />
         <p className="hibc-prices__note" style={{ marginTop: 12 }}>
           Questions about a specific building? Call or text Ryan Pohl at
           321-350-7661.

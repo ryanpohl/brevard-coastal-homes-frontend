@@ -1,4 +1,5 @@
 import Link from "next/link";
+import QAAccordion from "./QAAccordion";
 
 /**
  * "Living in Viera West: Shopping, Dining, Parks and Hospitals" (2026-11-30,
@@ -153,38 +154,19 @@ export default function LivingInVieraWest({ slug }) {
       <h2 id="living-vw-heading" className="hibc-prices__title">
         Living in Viera West: Shopping, Dining, Parks and Hospitals
       </h2>
-      {here && (
-        <div style={{ marginTop: 12 }}>
-          <h3
-            style={{
-              fontSize: 16.5,
-              margin: "0 0 4px",
-              color: "var(--color-ink)",
-            }}
-          >
-            How far is {NAMES[here]} from groceries, shopping and the hospital?
-          </h3>
-          <p className="glance-lead" style={{ margin: 0 }}>
-            {communitySentence(here)}
-          </p>
-        </div>
-      )}
-      {QA.map((item) => (
-        <div key={item.q} style={{ marginTop: 12 }}>
-          <h3
-            style={{
-              fontSize: 16.5,
-              margin: "0 0 4px",
-              color: "var(--color-ink)",
-            }}
-          >
-            {item.q}
-          </h3>
-          <p className="glance-lead" style={{ margin: 0 }}>
-            {item.a}
-          </p>
-        </div>
-      ))}
+      <QAAccordion
+        items={
+          here
+            ? [
+                {
+                  q: `How far is ${NAMES[here]} from groceries, shopping and the hospital?`,
+                  a: communitySentence(here),
+                },
+                ...QA,
+              ]
+            : QA
+        }
+      />
       {/* Folded on 2026-11-30 (per Ryan: shorter on phones); the table stays
           in the page's HTML, so search engines and AI tools still read it. */}
       <details style={{ marginTop: 16 }}>
