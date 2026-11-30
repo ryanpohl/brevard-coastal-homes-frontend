@@ -59,6 +59,7 @@ import CondosAtAGlance, { CONDO_GLANCE_CITIES, HOME_GLANCE_CITIES, PropertyAtAGl
 import NeighborhoodsCompared, { MELBOURNE_BEACH_NEIGHBORHOODS } from '@/components/NeighborhoodsCompared';
 import LivingInMelbourneBeach from '@/components/LivingInMelbourneBeach';
 import LivingInCapeCanaveral, { TO_COVE_MI } from '@/components/LivingInCapeCanaveral';
+import LivingInCocoaBeach, { COCOA_LANDMARK_DISTANCES } from '@/components/LivingInCocoaBeach';
 
 // City page intro copy (2026-09-16, per Ryan, pasting one template and
 // asking for it on every city page, with the city name and property type
@@ -1348,6 +1349,8 @@ export default async function CityListingsPage({ params, searchParams: searchPar
         )}
         {/* Cape Canaveral: closest-to-the-port table and Living Q&A (2026-11-30, per Ryan) — LivingInCapeCanaveral.js. */}
         {citySlug === 'cape-canaveral' && propertySlug === 'condos-for-sale' && <LivingInCapeCanaveral />}
+        {/* Living in Cocoa Beach Q&A (2026-11-30, per Ryan) — LivingInCocoaBeach.js. */}
+        {citySlug === 'cocoa-beach' && propertySlug === 'condos-for-sale' && <LivingInCocoaBeach />}
         {/* Living in Melbourne Beach Q&A (2026-11-29, per Ryan) — LivingInMelbourneBeach.js. */}
         {citySlug === 'melbourne-beach' && propertySlug === 'homes-for-sale' && <LivingInMelbourneBeach />}
         {oceanfrontAlert && (
@@ -1377,8 +1380,8 @@ export default async function CityListingsPage({ params, searchParams: searchPar
         citySlug={citySlug}
         cityName={city.name}
         oceanfrontOnly={comparisonOceanfront}
-        distances={citySlug === 'cape-canaveral' ? TO_COVE_MI : null}
-        distanceLabel="To the Cove (Port Canaveral)"
+        distances={citySlug === 'cape-canaveral' ? TO_COVE_MI : citySlug === 'cocoa-beach' && !comparisonOceanfront ? COCOA_LANDMARK_DISTANCES : null}
+        distanceLabel={citySlug === 'cape-canaveral' ? 'To the Cove (Port Canaveral)' : 'To Ron Jon & the Pier'}
       />
 
       {/* Condo building directory (2026-10-08, per Ryan) — Condos page only;

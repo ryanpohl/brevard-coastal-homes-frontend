@@ -50,7 +50,15 @@ export default function CondoBuildingComparison({ rows, citySlug, cityName, ocea
                 <td>{r.soldMedian ? `${formatPrice(r.soldMedian)}${r.soldCount ? ` (${r.soldCount} sold)` : ''}` : '—'}</td>
                 <td>{r.feeMedian ? `~${formatPrice(r.feeMedian)}` : '—'}</td>
                 <td>{r.rentalMinimum || '—'}</td>
-                {distances && <td>{distances[r.building.slug] != null ? `about ${distances[r.building.slug]} mi` : '—'}</td>}
+                {distances && (
+                  <td style={{ whiteSpace: 'nowrap' }}>
+                    {distances[r.building.slug] == null
+                      ? '—'
+                      : typeof distances[r.building.slug] === 'number'
+                        ? `about ${distances[r.building.slug]} mi`
+                        : distances[r.building.slug]}
+                  </td>
+                )}
               </tr>
             ))}
           </tbody>
