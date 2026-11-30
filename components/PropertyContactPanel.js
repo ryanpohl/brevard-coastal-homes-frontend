@@ -179,7 +179,7 @@ export default function PropertyContactPanel({ listingId, listingAddress, status
             borderBottom: '3px solid var(--color-ink)',
           }}
         >
-          REQUEST SHOWING
+          SCHEDULE A TOUR
         </div>
       </div>
 
@@ -286,6 +286,32 @@ function RequestShowingForm({ listingId, listingAddress, dateOptions, user, form
 
   return (
     <form id={formId} onSubmit={submit} style={{ padding: '20px 24px 28px' }}>
+      {/* Tour type first, as two cards (2026-11-30, per Ryan: many buyers are
+          out of state, so the live video tour leads and stands out). */}
+      <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--color-muted-dark)', textAlign: 'center', marginBottom: 10 }}>
+        How would you like to tour?
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 10, marginBottom: 18 }}>
+        <TourCard
+          name={`tour-type${radioSuffix}`}
+          checked={tourType === 'virtual'}
+          onChange={() => setTourType('virtual')}
+          featured
+          icon="📱"
+          title="Live Video Tour"
+          badge="Great if you live out of state"
+          text="Ryan walks you through the home live on FaceTime or Zoom and answers your questions."
+        />
+        <TourCard
+          name={`tour-type${radioSuffix}`}
+          checked={tourType === 'in_person'}
+          onChange={() => setTourType('in_person')}
+          icon="🏠"
+          title="In-Person Showing"
+          text="Meet Ryan at the home."
+        />
+      </div>
+
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12, marginBottom: 12, flexWrap: 'wrap', textAlign: 'center' }}>
         <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--color-muted-dark)' }}>Select a Preferred Date</div>
         {/* Hardcoded number (2026-10-12) — AGENT_INFO.phone is empty live. */}
@@ -320,41 +346,6 @@ function RequestShowingForm({ listingId, listingAddress, dateOptions, user, form
             </button>
           );
         })}
-      </div>
-
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: 10, marginBottom: 16 }}>
-        <label
-          style={{
-            border: tourType === 'in_person' ? '1px solid var(--color-ink)' : '1px solid var(--color-border-warm)',
-            borderRadius: 4,
-            padding: 12,
-            display: 'flex',
-            alignItems: 'center',
-            gap: 8,
-            fontSize: 14,
-            cursor: 'pointer',
-            fontWeight: tourType === 'in_person' ? 700 : 400,
-          }}
-        >
-          <input type="radio" name={`tour-type${radioSuffix}`} checked={tourType === 'in_person'} onChange={() => setTourType('in_person')} style={{ width: 'auto' }} /> 🏠
-          In Person
-        </label>
-        <label
-          style={{
-            border: tourType === 'virtual' ? '1px solid var(--color-ink)' : '1px solid var(--color-border-warm)',
-            borderRadius: 4,
-            padding: 12,
-            display: 'flex',
-            alignItems: 'center',
-            gap: 8,
-            fontSize: 14,
-            cursor: 'pointer',
-            fontWeight: tourType === 'virtual' ? 700 : 400,
-          }}
-        >
-          <input type="radio" name={`tour-type${radioSuffix}`} checked={tourType === 'virtual'} onChange={() => setTourType('virtual')} style={{ width: 'auto' }} /> 📱
-          Virtual
-        </label>
       </div>
 
       {/* Hidden on a listing's own page, where the address is already known
@@ -414,7 +405,7 @@ function RequestShowingForm({ listingId, listingAddress, dateOptions, user, form
           opacity: status.submitting ? 0.7 : 1,
         }}
       >
-        {status.submitting ? 'Sending…' : 'Request Showing'}
+        {status.submitting ? 'Sending…' : tourType === 'virtual' ? 'Request Video Tour' : 'Request Tour'}
       </button>
     </form>
   );
@@ -765,6 +756,52 @@ function RadioLabel({ name, checked, onChange, children }) {
     <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 14, color: 'var(--color-muted-dark)', cursor: 'pointer' }}>
       <input type="radio" name={name} checked={checked} onChange={onChange} style={{ width: 'auto' }} />
       {children}
+    </label>
+  );
+}
+
+// Tour type card (2026-11-30): a large tap target with a radio inside; the
+// featured (video) card gets a gold border and a small badge.
+function TourCard({ name, checked, onChange, featured = false, icon, title, badge, text }) {
+  return (
+    <label
+      style={{
+        position: 'relative',
+        border: checked ? '2px solid var(--color-ink)' : featured ? '2px solid #c9a05c' : '1px solid var(--color-border-warm)',
+        background: featured ? '#fbf6ec' : '#fff',
+        borderRadius: 8,
+        padding: checked || featured ? '13px 13px' : '14px 14px',
+        display: 'flex',
+        alignItems: 'flex-start',
+        gap: 10,
+        cursor: 'pointer',
+      }}
+    >
+      <input type="radio" name={name} checked={checked} onChange={onChange} style={{ width: 'auto', marginTop: 4 }} />
+      <span>
+        {badge && (
+          <span
+            style={{
+              display: 'inline-block',
+              fontSize: 11,
+              fontWeight: 700,
+              letterSpacing: 0.4,
+              textTransform: 'uppercase',
+              color: '#6b4e16',
+              background: '#f0dfb8',
+              borderRadius: 999,
+              padding: '2px 8px',
+              marginBottom: 4,
+            }}
+          >
+            {badge}
+          </span>
+        )}
+        <span style={{ display: 'block', fontSize: 16, fontWeight: 700, color: 'var(--color-ink)' }}>
+          {icon} {title}
+        </span>
+        <span style={{ display: 'block', fontSize: 13.5, lineHeight: 1.45, color: 'var(--color-muted-dark)', marginTop: 2 }}>{text}</span>
+      </span>
     </label>
   );
 }
