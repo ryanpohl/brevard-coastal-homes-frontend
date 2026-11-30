@@ -29,6 +29,25 @@ export default function LeadClickTracker() {
 
   useEffect(() => {
     function onClick(e) {
+      // Links inside the "at a Glance" / compared / Key Facts boxes (2026-11-30,
+      // per Ryan: measure whether visitors use them). One glance_click event
+      // with which box and where the link goes. Not a lead, so not a key event.
+      const boxLink = e.target.closest?.('.hibc-prices a[href]');
+      if (boxLink) {
+        try {
+          const box = boxLink.closest('.hibc-prices');
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', 'glance_click', {
+              event_category: 'engagement',
+              box: (box.getAttribute('aria-labelledby') || 'box').replace(/-heading$/, ''),
+              link_url: boxLink.getAttribute('href'),
+              page_path: window.location.pathname,
+            });
+          }
+        } catch {
+          // Never let tracking get in the way of a click.
+        }
+      }
       const link = e.target.closest?.('a[href^="tel:"], a[href^="sms:"], a[href^="mailto:"]');
       if (!link) return;
       const href = link.getAttribute('href');
