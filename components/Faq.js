@@ -19,13 +19,17 @@
  * page — see lib/constants.js's CITY_LISTINGS_FAQ for the content and the
  * sourcing notes on how each answer was arrived at.
  */
-export default function Faq({ items, heading = 'Frequently Asked Questions' }) {
-  if (!items || items.length === 0) return null;
+// schemaExtra (2026-11-30): visible Q&A shown elsewhere on the page (the
+// "Living in …" sections), added to this one FAQPage block so the page has a
+// single FAQPage with every question.
+export default function Faq({ items, heading = 'Frequently Asked Questions', schemaExtra = [] }) {
+  items = items || [];
+  if (items.length === 0 && schemaExtra.length === 0) return null;
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: items.map((item) => ({
+    mainEntity: [...schemaExtra, ...items].map((item) => ({
       '@type': 'Question',
       name: item.q,
       acceptedAnswer: { '@type': 'Answer', text: item.a },
@@ -35,15 +39,19 @@ export default function Faq({ items, heading = 'Frequently Asked Questions' }) {
   return (
     <div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <h2 style={{ fontSize: 22, marginBottom: 12, fontFamily: 'var(--font-inter-tight)' }}>{heading}</h2>
-      <div>
-        {items.map((item, i) => (
-          <details key={i} className="faq-item">
-            <summary>{item.q}</summary>
-            <p>{item.a}</p>
-          </details>
-        ))}
-      </div>
+      {items.length > 0 && (
+        <>
+          <h2 style={{ fontSize: 22, marginBottom: 12, fontFamily: 'var(--font-inter-tight)' }}>{heading}</h2>
+          <div>
+            {items.map((item, i) => (
+              <details key={i} className="faq-item">
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </>
+      )}
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import QAAccordion from "./QAAccordion";
+import { qaText } from '@/lib/jsxText';
 
 /**
  * Cape Canaveral: "Condos Closest to Port Canaveral" and "Living in Cape
@@ -149,6 +150,11 @@ const QA = [
     ),
   },
 ];
+
+// Text of the Q&A for the page's FAQPage structured data (2026-11-30).
+export function livingCapeCanaveralQa() {
+  return qaText(QA);
+}
 
 export default function LivingInCapeCanaveral() {
   return (

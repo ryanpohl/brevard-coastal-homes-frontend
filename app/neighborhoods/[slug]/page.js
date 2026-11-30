@@ -58,7 +58,7 @@ import BuilderIncentivesSignup from '@/components/BuilderIncentivesSignup';
 import CommunityAtAGlance from '@/components/CommunityAtAGlance';
 import CondoBuildingDirectory from '@/components/CondoBuildingDirectory';
 import { airportFaq, listingsCenter, MELBOURNE_BEACH_COMMUNITY_SLUGS } from '@/lib/airports';
-import LivingInVieraWest, { VIERA_WEST_DISTANCE_SLUGS } from '@/components/LivingInVieraWest';
+import LivingInVieraWest, { VIERA_WEST_DISTANCE_SLUGS, livingVieraWestQa } from '@/components/LivingInVieraWest';
 import { guideSlugForPage } from '@/lib/neighborhoodGuides';
 
 // Relocation guide town for neighborhoods filed under the wrong city in the
@@ -2150,6 +2150,11 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
     vero: neighborhood.city?.slug === 'melbourne-beach' || MELBOURNE_BEACH_COMMUNITY_SLUGS.includes(slug),
   });
   if (airportItem) liveFaqItems.push(airportItem);
+  // Viera West "Living" Q&A on this page, for the FAQPage structured data.
+  const livingSchema =
+    VIERA_WEST_DISTANCE_SLUGS.includes(slug) || slug === 'viera-builders-communities-viera-west'
+      ? livingVieraWestQa(slug)
+      : [];
   // Neighborhoods without written FAQ content still get the live answers.
   const listingsFaqItems = NEIGHBORHOOD_LISTINGS_FAQ[slug]
     ? [...NEIGHBORHOOD_LISTINGS_FAQ[slug], ...liveFaqItems]
@@ -3234,9 +3239,9 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
           Placed after the listing grid/pagination, same "below the
           listings" spot the sibling city property-type page already uses
           for its own FAQ. */}
-      {listingsFaqItems && (
+      {(listingsFaqItems || livingSchema.length > 0) && (
         <div className="container" style={{ padding: '0 clamp(16px, 4vw, 56px) 64px', maxWidth: 760 }}>
-          <Faq items={listingsFaqItems} />
+          <Faq items={listingsFaqItems} schemaExtra={livingSchema} />
         </div>
       )}
     </div>

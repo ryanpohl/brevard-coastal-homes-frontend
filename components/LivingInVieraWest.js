@@ -1,5 +1,6 @@
 import Link from "next/link";
 import QAAccordion from "./QAAccordion";
+import { qaText } from '@/lib/jsxText';
 
 /**
  * "Living in Viera West: Shopping, Dining, Parks and Hospitals" (2026-11-30,
@@ -142,6 +143,18 @@ const QA = [
   },
 ];
 
+// The Q&A as shown for a page (the community's own question first), and its
+// text for the page's FAQPage structured data (2026-11-30).
+function itemsFor(slug) {
+  const here = slug && MI[slug] ? slug : null;
+  return here
+    ? [{ q: `How far is ${NAMES[here]} from groceries, shopping and the hospital?`, a: communitySentence(here) }, ...QA]
+    : QA;
+}
+export function livingVieraWestQa(slug) {
+  return qaText(itemsFor(slug));
+}
+
 export default function LivingInVieraWest({ slug }) {
   const here = slug && MI[slug] ? slug : null;
   const rows = Object.keys(MI).sort((a, b) => MI[a][5] - MI[b][5]);
@@ -154,19 +167,7 @@ export default function LivingInVieraWest({ slug }) {
       <h2 id="living-vw-heading" className="hibc-prices__title">
         Living in Viera West: Shopping, Dining, Parks and Hospitals
       </h2>
-      <QAAccordion
-        items={
-          here
-            ? [
-                {
-                  q: `How far is ${NAMES[here]} from groceries, shopping and the hospital?`,
-                  a: communitySentence(here),
-                },
-                ...QA,
-              ]
-            : QA
-        }
-      />
+      <QAAccordion items={itemsFor(slug)} />
       {/* Folded on 2026-11-30 (per Ryan: shorter on phones); the table stays
           in the page's HTML, so search engines and AI tools still read it. */}
       <details style={{ marginTop: 16 }}>

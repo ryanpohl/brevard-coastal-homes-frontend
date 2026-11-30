@@ -1,5 +1,6 @@
 import Link from "next/link";
 import QAAccordion from "./QAAccordion";
+import { qaText } from '@/lib/jsxText';
 
 /**
  * Cocoa Beach: "Living in Cocoa Beach" Q&A and each building's distance to
@@ -152,6 +153,11 @@ const QA = [
     ),
   },
 ];
+
+// Text of the Q&A for the page's FAQPage structured data (2026-11-30).
+export function livingCocoaBeachQa() {
+  return qaText(QA);
+}
 
 export default function LivingInCocoaBeach() {
   return (

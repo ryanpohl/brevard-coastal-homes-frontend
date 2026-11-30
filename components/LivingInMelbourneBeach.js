@@ -1,5 +1,6 @@
 import Link from "next/link";
 import QAAccordion from "./QAAccordion";
+import { qaText } from '@/lib/jsxText';
 
 /**
  * "Living in Melbourne Beach: What to Know Before You Buy" (2026-11-29, per
@@ -14,12 +15,11 @@ const QA = [
     q: "Do I need flood insurance in Melbourne Beach?",
     a: (
       <>
-        Often, yes. Melbourne Beach is on a barrier island, so many parcels near
+        Often, yes. Melbourne Beach sits on the barrier island between the Indian River Lagoon and the Atlantic, running south from Indialantic to Sebastian Inlet, so many parcels near
         the ocean or the Indian River are in FEMA coastal flood zones (VE or
         AE), where a lender requires flood insurance; homes further from the
         water can be in the lower-risk X zone. The zone is set parcel by parcel,
-        so get it, and a flood insurance quote, before you make an offer. Ryan
-        can pull both for any listing. More on{" "}
+        so get it, and a flood insurance quote, before you make an offer. You can look up any address on FEMA&rsquo;s Flood Map Service Center, or Ryan can pull both for any listing. More on{" "}
         <Link href="/flood-insurance">flood insurance in Brevard County</Link>.
       </>
     ),
@@ -159,6 +159,11 @@ const QA = [
     ),
   },
 ];
+
+// Text of the Q&A for the page's FAQPage structured data (2026-11-30).
+export function livingMelbourneBeachQa() {
+  return qaText(QA);
+}
 
 export default function LivingInMelbourneBeach() {
   return (

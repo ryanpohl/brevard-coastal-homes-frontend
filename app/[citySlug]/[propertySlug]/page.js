@@ -57,11 +57,11 @@ import { listingPreviewPhoto, withSocialPreview } from '@/lib/socialPreview';
 import OceanfrontAtAGlance, { OCEANFRONT_GLANCE_CITIES } from '@/components/OceanfrontAtAGlance';
 import CondosAtAGlance, { CONDO_GLANCE_CITIES, HOME_GLANCE_CITIES, PropertyAtAGlance } from '@/components/CondosAtAGlance';
 import NeighborhoodsCompared, { MELBOURNE_BEACH_NEIGHBORHOODS, MB_BUILDING_DISTANCES } from '@/components/NeighborhoodsCompared';
-import LivingInMelbourneBeach from '@/components/LivingInMelbourneBeach';
-import LivingInVieraWest from '@/components/LivingInVieraWest';
+import LivingInMelbourneBeach, { livingMelbourneBeachQa } from '@/components/LivingInMelbourneBeach';
+import LivingInVieraWest, { livingVieraWestQa } from '@/components/LivingInVieraWest';
 import { airportFaq } from '@/lib/airports';
-import LivingInCapeCanaveral, { TO_COVE_MI } from '@/components/LivingInCapeCanaveral';
-import LivingInCocoaBeach, { COCOA_LANDMARK_DISTANCES } from '@/components/LivingInCocoaBeach';
+import LivingInCapeCanaveral, { TO_COVE_MI, livingCapeCanaveralQa } from '@/components/LivingInCapeCanaveral';
+import LivingInCocoaBeach, { COCOA_LANDMARK_DISTANCES, livingCocoaBeachQa } from '@/components/LivingInCocoaBeach';
 
 // City page intro copy (2026-09-16, per Ryan, pasting one template and
 // asking for it on every city page, with the city name and property type
@@ -1045,8 +1045,25 @@ export default async function CityListingsPage({ params, searchParams: searchPar
       ? airportFaq(city.name, [Number(city.latitude), Number(city.longitude)], { vero: citySlug === 'melbourne-beach' })
       : null;
   if (airportItem) liveTypeFaq.push(airportItem);
+  // "Living in …" Q&A shown on this page, for the FAQPage structured data;
+  // and the written FAQ items it already covers are dropped (2026-11-30).
+  const livingSchema =
+    citySlug === 'melbourne-beach' && propertySlug === 'homes-for-sale'
+      ? livingMelbourneBeachQa()
+      : citySlug === 'cape-canaveral' && propertySlug === 'condos-for-sale'
+        ? livingCapeCanaveralQa()
+        : citySlug === 'cocoa-beach' && propertySlug === 'condos-for-sale'
+          ? livingCocoaBeachQa()
+          : citySlug === 'viera-west' && propertySlug === 'homes-for-sale'
+            ? livingVieraWestQa()
+            : [];
+  const COVERED_BY_LIVING =
+    citySlug === 'melbourne-beach' && propertySlug === 'homes-for-sale'
+      ? ['What flood zones are in Melbourne Beach?', 'Is Melbourne Beach on a barrier island?']
+      : [];
+  const writtenFaq = (listingsFaqItems || []).filter((it) => !COVERED_BY_LIVING.includes(it.q));
   const faqItems =
-    listingsFaqItems || liveSoldFaq.length || liveTypeFaq.length ? [...liveTypeFaq, ...liveSoldFaq, ...(listingsFaqItems || [])] : null;
+    writtenFaq.length || liveSoldFaq.length || liveTypeFaq.length ? [...liveTypeFaq, ...liveSoldFaq, ...writtenFaq] : null;
   const pageTitle = isOceanfrontCombined
     ? `Oceanfront Homes & Condos For Sale in ${city.name}, FL`
     : isRiverfrontCombined
@@ -1432,9 +1449,9 @@ export default async function CityListingsPage({ params, searchParams: searchPar
           Placed after the listing grid/pagination, same "below the
           listings" spot Ryan asked for, so it never pushes the listings
           themselves down the page. */}
-      {faqItems && (
+      {(faqItems || livingSchema.length > 0) && (
         <div className="container" style={{ padding: '0 clamp(16px, 4vw, 56px) 64px', maxWidth: 760 }}>
-          <Faq items={faqItems} />
+          <Faq items={faqItems} schemaExtra={livingSchema} />
         </div>
       )}
     </div>

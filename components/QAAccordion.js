@@ -10,11 +10,11 @@ export default function QAAccordion({ items, firstOpen = true }) {
   return (
     <div className="qa-acc">
       {items.map((item, i) => (
-        <details key={item.q} className="qa-acc__item" open={firstOpen && i === 0}>
-          <summary className="qa-acc__q">
+        <details key={item.q} className="faq-item qa-acc__item" open={firstOpen && i === 0}>
+          <summary>
             <h3 className="qa-acc__h">{item.q}</h3>
           </summary>
-          <p className="glance-lead qa-acc__a">{item.a}</p>
+          <p>{item.a}</p>
         </details>
       ))}
     </div>
