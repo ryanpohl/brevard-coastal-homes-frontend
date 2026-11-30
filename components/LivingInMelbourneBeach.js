@@ -103,11 +103,15 @@ const QA = [
     ),
   },
   {
-    q: 'Where is the nearest hospital, and how far is the airport?',
+    q: 'What hospitals are near Melbourne Beach, and how far is the airport?',
     a: (
       <>
-        Holmes Regional Medical Center (Health First) is in Melbourne, across the Melbourne Causeway, about 5 miles
-        from the town center. Melbourne Orlando International Airport (MLB) is about 8 miles, or roughly 18 minutes;
+        The closest full-service hospitals are across the Indian River in Melbourne. Health First&rsquo;s Holmes
+        Regional Medical Center (1350 S Hickory St), about 5 miles or a 10-minute drive from the town center, is a
+        550-bed hospital and the only state-accredited Level II trauma center serving Brevard and Indian River
+        counties, with a 24-hour emergency room, a pediatric ER and The Birth Suites. Orlando Health Melbourne
+        Hospital (250 N Wickham Rd), about a 19-minute drive, has 119 private rooms, a 24-hour emergency room and
+        heart, stroke and spine care. Health First&rsquo;s Viera Hospital is further north. Melbourne Orlando International Airport (MLB) is about 8 miles, or roughly 18 minutes;
         Port Canaveral&rsquo;s cruise terminals are about 45 minutes; Kennedy Space Center about 55 minutes; and Orlando
         International Airport (MCO) about an hour and five minutes without traffic. Homes further south toward
         Sebastian Inlet add a few minutes to each.
