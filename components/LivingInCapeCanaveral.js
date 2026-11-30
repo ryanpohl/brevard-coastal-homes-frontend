@@ -70,14 +70,17 @@ const QA = [
     ),
   },
   {
-    q: 'Where are the best beaches in Cape Canaveral?',
+    q: 'Where are the best beaches and parks in Cape Canaveral?',
     a: (
       <>
-        The two most popular are Jetty Park Beach (100 Jetty Park Rd, Port Canaveral), at the mouth of the port, with a
-        wide beach, a fishing pier, a campground and close-up views of cruise ships and launches (Port Canaveral charges a
-        daily parking fee), and Cherie Down Park (8330 Ridgewood Ave), a 7-acre Brevard County beach park with a 200-foot
-        boardwalk over the dunes and picnic shelters. The rest of the town&rsquo;s beach is reached through public beach
-        crossovers off Ridgewood Avenue, and many oceanfront condos have their own private access.
+        The two most popular beaches are Jetty Park Beach (100 Jetty Park Rd, Port Canaveral), at the mouth of the port,
+        with a wide beach, a fishing pier, a campground and close-up views of cruise ships and launches (Port Canaveral
+        charges a daily parking fee), and Cherie Down Park (8330 Ridgewood Ave), a 7-acre Brevard County beach park with
+        a 200-foot boardwalk over the dunes and picnic shelters. The rest of the town&rsquo;s beach is reached through
+        public beach crossovers off Ridgewood Avenue, and many oceanfront condos have their own private access. On the
+        Banana River side, Manatee Sanctuary Park (701 Thurm Blvd), a city park, has a waterfront boardwalk, exercise
+        stations, picnic areas and horseshoe pits, allows dogs and is a favorite for an evening walk. The Westgate Cocoa
+        Beach Pier (401 Meade Ave), with its restaurants, bars and fishing, is just a few minutes south in Cocoa Beach.
       </>
     ),
   },
