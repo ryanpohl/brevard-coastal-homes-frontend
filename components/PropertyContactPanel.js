@@ -297,6 +297,7 @@ function RequestShowingForm({ listingId, listingAddress, dateOptions, user, form
           checked={tourType === 'virtual'}
           onChange={() => setTourType('virtual')}
           featured
+          anyChecked={Boolean(tourType)}
           icon="📱"
           title="Live Video Tour"
           badge="Great if you live out of state"
@@ -306,6 +307,7 @@ function RequestShowingForm({ listingId, listingAddress, dateOptions, user, form
           name={`tour-type${radioSuffix}`}
           checked={tourType === 'in_person'}
           onChange={() => setTourType('in_person')}
+          anyChecked={Boolean(tourType)}
           icon="🏠"
           title="In-Person Showing"
           text="Ryan sets up the showing with the seller and meets you at the home."
@@ -762,15 +764,18 @@ function RadioLabel({ name, checked, onChange, children }) {
 
 // Tour type card (2026-11-30): a large tap target with a radio inside; the
 // featured (video) card gets a gold border and a small badge.
-function TourCard({ name, checked, onChange, featured = false, icon, title, badge, text }) {
+function TourCard({ name, checked, onChange, featured = false, anyChecked = false, icon, title, badge, text }) {
+  // Tan + dark border on the chosen card; before a choice, the video card is
+  // tan with a gold border so it stands out (2026-11-30, per Ryan).
+  const highlighted = checked || (featured && !anyChecked);
   return (
     <label
       style={{
         position: 'relative',
-        border: checked ? '2px solid var(--color-ink)' : featured ? '2px solid #c9a05c' : '1px solid var(--color-border-warm)',
-        background: featured ? '#fbf6ec' : '#fff',
+        border: checked ? '2px solid var(--color-ink)' : highlighted ? '2px solid #c9a05c' : '1px solid var(--color-border-warm)',
+        background: highlighted ? '#fbf6ec' : '#fff',
         borderRadius: 8,
-        padding: checked || featured ? '13px 13px' : '14px 14px',
+        padding: highlighted ? '13px 13px' : '14px 14px',
         display: 'flex',
         alignItems: 'flex-start',
         gap: 10,
