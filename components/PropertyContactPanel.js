@@ -308,7 +308,7 @@ function RequestShowingForm({ listingId, listingAddress, dateOptions, user, form
           onChange={() => setTourType('in_person')}
           icon="🏠"
           title="In-Person Showing"
-          text="Meet Ryan at the home."
+          text="Ryan sets up the showing with the seller and meets you at the home."
         />
       </div>
 
