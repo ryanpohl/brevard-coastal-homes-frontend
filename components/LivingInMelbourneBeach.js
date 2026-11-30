@@ -63,11 +63,28 @@ const QA = [
     q: 'Where do Melbourne Beach residents shop and eat?',
     a: (
       <>
-        The town centers on Ocean Avenue, with the Melbourne Beach Market, restaurants such as Ocean 302, Oceanside
-        Pizza and Djon&rsquo;s Steak &amp; Lobster House, and Ryckman Park with the historic Melbourne Beach Pier on
-        the river. The nearest Publix is a few minutes north at 700 N Miramar Ave in Indialantic, and more shopping is
-        across the Melbourne Causeway in downtown Melbourne. Further south, the beachside communities along A1A are
-        quieter, with a few cafes and pubs.
+        The town centers on Ocean Avenue, with the Melbourne Beach Market (a small neighborhood grocery) and restaurants
+        such as Ocean 302, Oceanside Pizza and Djon&rsquo;s Steak &amp; Lobster House; Sand on the Beach sits right on
+        the sand at 1005 Atlantic Street. The nearest full supermarket is Publix at 700 N Miramar Ave in Indialantic,
+        about 3 miles from the town center, and more shopping is across the Melbourne Causeway. The South Beaches
+        communities along A1A trade a longer grocery run for quiet beaches and quick access to Sebastian Inlet: Publix
+        is about 9 miles from Indian Landing and about 13 from Aquarina, while Sebastian Inlet is about 4 to 8 miles
+        away. Down there, Cafe Coconut Cove, New England Eatery &amp; Pub and Cheers on the Beach are local favorites.
+        The Neighborhoods Compared table above shows each neighborhood&rsquo;s distance to Publix and the inlet.
+      </>
+    ),
+  },
+  {
+    q: 'What is there to do in Melbourne Beach?',
+    a: (
+      <>
+        Ryckman Park on Ocean Avenue has picnic areas, sand volleyball and the historic Melbourne Beach Pier, a covered
+        fishing pier on the Indian River known for its sunsets. Nancy Higgs Community Center &amp; Park, a 68.6-acre
+        Brevard County park at 500 Old Florida Trail, has a gym with indoor basketball and pickleball, a fitness center,
+        outdoor pickleball courts, walking and bike trails, a disc golf course, a divided off-leash dog park and a
+        playground. Sebastian Inlet State Park at the south end is known for fishing, surfing and camping, and
+        Melbourne Beach Fitness on South A1A serves the South Beaches. The beach itself runs the length of town, with
+        public access points and protected sea turtle nesting beaches.
       </>
     ),
   },

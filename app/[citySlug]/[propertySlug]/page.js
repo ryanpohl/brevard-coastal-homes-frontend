@@ -56,7 +56,7 @@ const RECENTLY_SOLD_CITIES = new Set(['cape-canaveral', 'melbourne-beach', 'sate
 import { listingPreviewPhoto, withSocialPreview } from '@/lib/socialPreview';
 import OceanfrontAtAGlance, { OCEANFRONT_GLANCE_CITIES } from '@/components/OceanfrontAtAGlance';
 import CondosAtAGlance, { CONDO_GLANCE_CITIES, HOME_GLANCE_CITIES, PropertyAtAGlance } from '@/components/CondosAtAGlance';
-import NeighborhoodsCompared, { MELBOURNE_BEACH_NEIGHBORHOODS } from '@/components/NeighborhoodsCompared';
+import NeighborhoodsCompared, { MELBOURNE_BEACH_NEIGHBORHOODS, MB_BUILDING_DISTANCES } from '@/components/NeighborhoodsCompared';
 import LivingInMelbourneBeach from '@/components/LivingInMelbourneBeach';
 import LivingInCapeCanaveral, { TO_COVE_MI } from '@/components/LivingInCapeCanaveral';
 import LivingInCocoaBeach, { COCOA_LANDMARK_DISTANCES } from '@/components/LivingInCocoaBeach';
@@ -1380,8 +1380,8 @@ export default async function CityListingsPage({ params, searchParams: searchPar
         citySlug={citySlug}
         cityName={city.name}
         oceanfrontOnly={comparisonOceanfront}
-        distances={citySlug === 'cape-canaveral' ? TO_COVE_MI : citySlug === 'cocoa-beach' && !comparisonOceanfront ? COCOA_LANDMARK_DISTANCES : null}
-        distanceLabel={citySlug === 'cape-canaveral' ? 'To the Cove (Port Canaveral)' : 'To Ron Jon & the Pier'}
+        distances={citySlug === 'cape-canaveral' ? TO_COVE_MI : citySlug === 'cocoa-beach' && !comparisonOceanfront ? COCOA_LANDMARK_DISTANCES : citySlug === 'melbourne-beach' && !comparisonOceanfront ? MB_BUILDING_DISTANCES : null}
+        distanceLabel={citySlug === 'cape-canaveral' ? 'To the Cove (Port Canaveral)' : citySlug === 'melbourne-beach' ? 'To Publix & Sebastian Inlet' : 'To Ron Jon & the Pier'}
       />
 
       {/* Condo building directory (2026-10-08, per Ryan) — Condos page only;
