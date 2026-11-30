@@ -59,6 +59,7 @@ import CondosAtAGlance, { CONDO_GLANCE_CITIES, HOME_GLANCE_CITIES, PropertyAtAGl
 import NeighborhoodsCompared, { MELBOURNE_BEACH_NEIGHBORHOODS, MB_BUILDING_DISTANCES } from '@/components/NeighborhoodsCompared';
 import LivingInMelbourneBeach from '@/components/LivingInMelbourneBeach';
 import LivingInVieraWest from '@/components/LivingInVieraWest';
+import { airportFaq } from '@/lib/airports';
 import LivingInCapeCanaveral, { TO_COVE_MI } from '@/components/LivingInCapeCanaveral';
 import LivingInCocoaBeach, { COCOA_LANDMARK_DISTANCES } from '@/components/LivingInCocoaBeach';
 
@@ -1034,6 +1035,16 @@ export default async function CityListingsPage({ params, searchParams: searchPar
         '. Based on Space Coast MLS sales.',
     });
   }
+  // Closest airports (2026-11-30, per Ryan) on each town's homes and condos
+  // pages; Melbourne Beach homes already answers it in its Living Q&A.
+  const airportItem =
+    (propertySlug === 'homes-for-sale' || propertySlug === 'condos-for-sale') &&
+    !(citySlug === 'melbourne-beach' && propertySlug === 'homes-for-sale') &&
+    city.latitude != null &&
+    city.longitude != null
+      ? airportFaq(city.name, [Number(city.latitude), Number(city.longitude)], { vero: citySlug === 'melbourne-beach' })
+      : null;
+  if (airportItem) liveTypeFaq.push(airportItem);
   const faqItems =
     listingsFaqItems || liveSoldFaq.length || liveTypeFaq.length ? [...liveTypeFaq, ...liveSoldFaq, ...(listingsFaqItems || [])] : null;
   const pageTitle = isOceanfrontCombined

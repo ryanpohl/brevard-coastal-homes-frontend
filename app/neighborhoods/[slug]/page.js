@@ -57,6 +57,7 @@ import NeighborhoodGuideStrip from '@/components/NeighborhoodGuideStrip';
 import BuilderIncentivesSignup from '@/components/BuilderIncentivesSignup';
 import CommunityAtAGlance from '@/components/CommunityAtAGlance';
 import CondoBuildingDirectory from '@/components/CondoBuildingDirectory';
+import { airportFaq, listingsCenter, MELBOURNE_BEACH_COMMUNITY_SLUGS } from '@/lib/airports';
 import LivingInVieraWest, { VIERA_WEST_DISTANCE_SLUGS } from '@/components/LivingInVieraWest';
 import { guideSlugForPage } from '@/lib/neighborhoodGuides';
 
@@ -2143,6 +2144,12 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
       // No HOA answer rather than a wrong one.
     }
   }
+  // Closest airports (2026-11-30, per Ryan): MLB and MCO everywhere, plus Vero
+  // Beach (VRB) for Melbourne Beach communities. See lib/airports.js.
+  const airportItem = airportFaq(nbName, listingsCenter(soldTwoYears?.results || [], results), {
+    vero: neighborhood.city?.slug === 'melbourne-beach' || MELBOURNE_BEACH_COMMUNITY_SLUGS.includes(slug),
+  });
+  if (airportItem) liveFaqItems.push(airportItem);
   // Neighborhoods without written FAQ content still get the live answers.
   const listingsFaqItems = NEIGHBORHOOD_LISTINGS_FAQ[slug]
     ? [...NEIGHBORHOOD_LISTINGS_FAQ[slug], ...liveFaqItems]
