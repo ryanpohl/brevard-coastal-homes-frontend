@@ -63,9 +63,25 @@ const QA = [
     a: (
       <>
         Surfing and space. Cocoa Beach is often called the East Coast surfing capital and is the hometown of
-        world champion surfer Kelly Slater; Ron Jon Surf Shop&rsquo;s flagship store and the Cocoa Beach Pier are its
-        best-known landmarks. Rocket launches from Cape Canaveral and Kennedy Space Center light up the sky to the north,
+        world champion surfer Kelly Slater; Ron Jon Surf Shop&rsquo;s flagship store and the Westgate Cocoa Beach Pier
+        are its best-known landmarks. Rocket launches from Cape Canaveral and Kennedy Space Center light up the sky to the north,
         and you can watch many of them from the beach or an oceanfront balcony.
+      </>
+    ),
+  },
+  {
+    q: 'Where are the public beaches and beach parks in Cocoa Beach?',
+    a: (
+      <>
+        From north to south: the Westgate Cocoa Beach Pier (401 Meade Ave), the restored 800-foot pier built in 1962,
+        with restaurants, bars, shops, fishing and surfing on both sides; Alan Shepard Park (299 E Cocoa Beach
+        Causeway), a 5-acre city oceanfront park with more than 300 parking spaces, picnic areas, showers and launch
+        views, steps from the shops near Ron Jon; Sidney Fischer Park (2200 N Atlantic Ave), a 10-acre city park with
+        about 200 spaces, picnic pavilions, showers and a playground; Lori Wilson Park (1500 N Atlantic Ave), a 20-acre
+        Brevard County park with a boardwalk, pavilions, grills and a dog park; and Robert P. Murkshe Memorial Park, a
+        small county park with restrooms, showers and picnic areas. The city also has about 40 street-end beach
+        accesses east of A1A, each with a dune crossover and metered parking, so most Cocoa Beach condos are a short
+        walk from the sand. City parks charge for parking, and the pier has a small walk-on fee.
       </>
     ),
   },
