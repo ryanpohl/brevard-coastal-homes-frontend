@@ -60,6 +60,7 @@ import NeighborhoodsCompared, { MELBOURNE_BEACH_NEIGHBORHOODS, MB_BUILDING_DISTA
 import LivingInMelbourneBeach, { livingMelbourneBeachQa } from '@/components/LivingInMelbourneBeach';
 import LivingInVieraWest, { livingVieraWestQa } from '@/components/LivingInVieraWest';
 import { airportFaq } from '@/lib/airports';
+import SoldReportSignup from '@/components/SoldReportSignup';
 import LivingInCapeCanaveral, { TO_COVE_MI, livingCapeCanaveralQa } from '@/components/LivingInCapeCanaveral';
 import LivingInCocoaBeach, { COCOA_LANDMARK_DISTANCES, livingCocoaBeachQa } from '@/components/LivingInCocoaBeach';
 
@@ -1364,6 +1365,26 @@ export default async function CityListingsPage({ params, searchParams: searchPar
           page={page}
           totalPages={totalPages}
         />
+        {/* Calls to action right under the listings (2026-11-30, per Ryan):
+            new-listing alerts, then the free relocation guide. */}
+        {oceanfrontAlert && (
+          <ListingAlertSignup
+            label={oceanfrontAlert.label}
+            filter={oceanfrontAlert.filter}
+            title={isOceanfrontCombined ? `Get new ${city.name} oceanfront listings & price drops by email` : `Get ${oceanfrontAlert.label} & price drops by email`}
+            sub={`Be the first to know when an oceanfront ${isOceanfrontCombined ? 'home or condo' : propertyType === 'Condo' ? 'condo' : 'home'} is listed in ${city.name} or drops its price.`}
+          />
+        )}
+        {townAlert && (
+          <ListingAlertSignup
+            label={city.name}
+            kind={townAlert.kind}
+            filter={townAlert.filter}
+            title={`Get new ${townAlert.label} & price drops by email`}
+          />
+        )}
+        {/* Free relocation guide offer, opening with this town (2026-10-11). */}
+        <RelocationGuidePromo townSlug={citySlug} />
         {/* Details halves of the town "at a Glance" boxes (2026-11-28, per Ryan:
             too tall above the listings on phones). */}
         {CONDO_GLANCE_CITIES.has(citySlug) && propertySlug === 'condos-for-sale' && (
@@ -1384,24 +1405,6 @@ export default async function CityListingsPage({ params, searchParams: searchPar
         {citySlug === 'melbourne-beach' && propertySlug === 'homes-for-sale' && <LivingInMelbourneBeach />}
         {/* Living in Viera West Q&A + distances (2026-11-30, per Ryan). */}
         {citySlug === 'viera-west' && propertySlug === 'homes-for-sale' && <LivingInVieraWest />}
-        {oceanfrontAlert && (
-          <ListingAlertSignup
-            label={oceanfrontAlert.label}
-            filter={oceanfrontAlert.filter}
-            title={isOceanfrontCombined ? `Get new ${city.name} oceanfront listings & price drops by email` : `Get ${oceanfrontAlert.label} & price drops by email`}
-            sub={`Be the first to know when an oceanfront ${isOceanfrontCombined ? 'home or condo' : propertyType === 'Condo' ? 'condo' : 'home'} is listed in ${city.name} or drops its price.`}
-          />
-        )}
-        {townAlert && (
-          <ListingAlertSignup
-            label={city.name}
-            kind={townAlert.kind}
-            filter={townAlert.filter}
-            title={`Get new ${townAlert.label} & price drops by email`}
-          />
-        )}
-        {/* Free relocation guide offer, opening with this town (2026-10-11). */}
-        <RelocationGuidePromo townSlug={citySlug} />
         {/* Relocation guide as a gentle pop-up offer (2026-10-13) — PageEmailPrompt.js. */}
         {GUIDE_TOWNS[citySlug] && <PageEmailPrompt townSlug={citySlug} townName={GUIDE_TOWNS[citySlug]} />}
       </div>
@@ -1435,6 +1438,12 @@ export default async function CityListingsPage({ params, searchParams: searchPar
       )}
 
       {recentlySold && <RecentlySold name={city.name} data={recentlySold} noun={soldNoun} />}
+      {/* Monthly sold report signup, right after Recently Sold (2026-11-30, per Ryan). */}
+      {pageSeo && (
+        <div className="container" style={{ padding: '0 clamp(16px, 4vw, 56px)', maxWidth: 760 }}>
+          <SoldReportSignup townName={city.name} filter={cityListingsQueryParams(citySlug)} listingsPath={`/${citySlug}`} />
+        </div>
+      )}
 
       {pageSeo && (
         <CityAboutSection
@@ -1442,6 +1451,7 @@ export default async function CityListingsPage({ params, searchParams: searchPar
           page={pageSeo}
           currentPath={`/${citySlug}/${propertySlug}`}
           snapshot={snapshot}
+          soldReport={false}
         />
       )}
 

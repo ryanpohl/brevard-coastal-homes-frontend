@@ -10,7 +10,7 @@ import { COMPARISON_LINKS, comparisonPath } from '@/lib/comparisons';
 // city's other listing pages, neighborhoods and Area Guide (minus the
 // current page). Shared by app/[citySlug]/page.js and
 // app/[citySlug]/[propertySlug]/page.js.
-export default function CityAboutSection({ config, page, currentPath, snapshot }) {
+export default function CityAboutSection({ config, page, currentPath, snapshot, soldReport = true }) {
   const updated = new Date().toLocaleDateString('en-US', {
     month: 'long',
     day: 'numeric',
@@ -148,7 +148,10 @@ export default function CityAboutSection({ config, page, currentPath, snapshot }
         or call or text Ryan at <a href="tel:+13213507661" style={{ color: '#000', textDecoration: 'underline' }}>321-350-7661</a>.
       </p>
       {/* Monthly sold report signup (2026-10-18, per Ryan). */}
-      <SoldReportSignup townName={config.name} filter={cityListingsQueryParams(citySlug)} listingsPath={`/${citySlug}`} />
+      {/* Off on the listings pages, which show it after Recently Sold (2026-11-30). */}
+      {soldReport && (
+        <SoldReportSignup townName={config.name} filter={cityListingsQueryParams(citySlug)} listingsPath={`/${citySlug}`} />
+      )}
       <h3 style={{ fontSize: 18, marginBottom: 8, color: 'var(--color-ink)', fontFamily: 'var(--font-inter-tight)' }}>
         More {config.name} real estate
       </h3>

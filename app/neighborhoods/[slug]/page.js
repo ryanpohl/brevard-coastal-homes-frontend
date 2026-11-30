@@ -3005,6 +3005,10 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
           page={page}
           totalPages={totalPages}
         />
+        {/* Calls to action right under the listings (2026-11-30, per Ryan). */}
+        <ListingAlertSignup label={neighborhood.name} kind={alertKind} filter={alertFilter} />
+        {/* Out-of-state buyers: video tour + free relocation guide (2026-11-02). */}
+        <OutOfStateBuyers townSlug={GUIDE_TOWN_FOR_NEIGHBORHOOD[slug] || neighborhood.city?.slug} />
         {/* New-listing email alerts (2026-10-09, per Ryan) — matches this
             page's own listings (and its Homes/Condos view, if any), not the
             visitor's price/bed filters. See ListingAlertSignup.js. */}
@@ -3057,11 +3061,8 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
         {(VIERA_WEST_DISTANCE_SLUGS.includes(slug) || slug === 'viera-builders-communities-viera-west') && (
           <LivingInVieraWest slug={slug} />
         )}
-        <ListingAlertSignup label={neighborhood.name} kind={alertKind} filter={alertFilter} />
         {/* Same alerts as a gentle pop-up offer (2026-10-13) — PageEmailPrompt.js. */}
         <PageEmailPrompt label={neighborhood.name} kind={alertKind} filter={alertFilter} />
-        {/* Out-of-state buyers: video tour + free relocation guide (2026-11-02). */}
-        <OutOfStateBuyers townSlug={GUIDE_TOWN_FOR_NEIGHBORHOOD[slug] || neighborhood.city?.slug} />
       </div>
 
       {/* Market stats bar (2026-10-08) — below the listings, per Ryan, so
