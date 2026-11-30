@@ -84,7 +84,21 @@ const QA = [
         outdoor pickleball courts, walking and bike trails, a disc golf course, a divided off-leash dog park and a
         playground. Sebastian Inlet State Park at the south end is known for fishing, surfing and camping, and
         Melbourne Beach Fitness on South A1A serves the South Beaches. The beach itself runs the length of town, with
-        public access points and protected sea turtle nesting beaches.
+        several public beach parks (listed below) and protected sea turtle nesting beaches.
+      </>
+    ),
+  },
+  {
+    q: 'Where are the public beaches in Melbourne Beach?',
+    a: (
+      <>
+        From north to south: Ocean Ave Beach at the end of Ocean Avenue in town (218&ndash;230 S Hwy A1A), with beach
+        volleyball; Spessard Holland North Beach Park (2207 Atlantic St); Spessard Holland South Beach Park (2545 S Hwy
+        A1A), with lifeguards and restrooms with showers; Val M. Steele Park (3535 S Hwy A1A); Juan Ponce de Le&oacute;n
+        Landing (4005 S Hwy A1A), a historic shoreline park with interpretive signs and picnic pavilions; and Sebastian
+        Inlet State Park (9700 S Hwy A1A) at the south end, known for fishing, surfing and camping. The first five are
+        Brevard County parks; Sebastian Inlet is a Florida state park with an entrance fee. Smaller beach crossovers
+        along A1A serve the neighborhoods in between.
       </>
     ),
   },
