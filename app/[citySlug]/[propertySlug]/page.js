@@ -58,7 +58,7 @@ import OceanfrontAtAGlance, { OCEANFRONT_GLANCE_CITIES } from '@/components/Ocea
 import CondosAtAGlance, { CONDO_GLANCE_CITIES, HOME_GLANCE_CITIES, PropertyAtAGlance } from '@/components/CondosAtAGlance';
 import NeighborhoodsCompared, { MELBOURNE_BEACH_NEIGHBORHOODS } from '@/components/NeighborhoodsCompared';
 import LivingInMelbourneBeach from '@/components/LivingInMelbourneBeach';
-import LivingInCapeCanaveral from '@/components/LivingInCapeCanaveral';
+import LivingInCapeCanaveral, { TO_COVE_MI } from '@/components/LivingInCapeCanaveral';
 
 // City page intro copy (2026-09-16, per Ryan, pasting one template and
 // asking for it on every city page, with the city name and property type
@@ -1347,7 +1347,7 @@ export default async function CityListingsPage({ params, searchParams: searchPar
           <NeighborhoodsCompared cityName={city.name} neighborhoods={MELBOURNE_BEACH_NEIGHBORHOODS} asOf={asOf} />
         )}
         {/* Cape Canaveral: closest-to-the-port table and Living Q&A (2026-11-30, per Ryan) — LivingInCapeCanaveral.js. */}
-        {citySlug === 'cape-canaveral' && propertySlug === 'condos-for-sale' && <LivingInCapeCanaveral asOf={asOf} />}
+        {citySlug === 'cape-canaveral' && propertySlug === 'condos-for-sale' && <LivingInCapeCanaveral />}
         {/* Living in Melbourne Beach Q&A (2026-11-29, per Ryan) — LivingInMelbourneBeach.js. */}
         {citySlug === 'melbourne-beach' && propertySlug === 'homes-for-sale' && <LivingInMelbourneBeach />}
         {oceanfrontAlert && (
@@ -1377,6 +1377,8 @@ export default async function CityListingsPage({ params, searchParams: searchPar
         citySlug={citySlug}
         cityName={city.name}
         oceanfrontOnly={comparisonOceanfront}
+        distances={citySlug === 'cape-canaveral' ? TO_COVE_MI : null}
+        distanceLabel="To the Cove (Port Canaveral)"
       />
 
       {/* Condo building directory (2026-10-08, per Ryan) — Condos page only;

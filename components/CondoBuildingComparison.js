@@ -8,7 +8,9 @@ import { formatPrice } from '@/lib/constants';
 // (.condo-compare in globals.css), never the whole page.
 const short = (n) => (n >= 1000000 ? `$${(n / 1000000).toFixed(n >= 10000000 ? 0 : 2).replace(/\.?0+$/, '')}M` : `$${Math.round(n / 1000)}K`);
 
-export default function CondoBuildingComparison({ rows, citySlug, cityName, oceanfrontOnly = false }) {
+// `distances` (2026-11-30, per Ryan): optional { slug: miles } and a column
+// label, e.g. Cape Canaveral's miles to the Cove at Port Canaveral.
+export default function CondoBuildingComparison({ rows, citySlug, cityName, oceanfrontOnly = false, distances = null, distanceLabel = '' }) {
   if (!rows || !rows.length) return null;
   const what = oceanfrontOnly ? 'oceanfront condo buildings' : 'condo buildings';
   return (
@@ -31,6 +33,7 @@ export default function CondoBuildingComparison({ rows, citySlug, cityName, ocea
               <th>Median sale (12 mo)</th>
               <th>HOA / month</th>
               <th>Min. rental</th>
+              {distances && <th>{distanceLabel}</th>}
             </tr>
           </thead>
           <tbody>
@@ -47,6 +50,7 @@ export default function CondoBuildingComparison({ rows, citySlug, cityName, ocea
                 <td>{r.soldMedian ? `${formatPrice(r.soldMedian)}${r.soldCount ? ` (${r.soldCount} sold)` : ''}` : '—'}</td>
                 <td>{r.feeMedian ? `~${formatPrice(r.feeMedian)}` : '—'}</td>
                 <td>{r.rentalMinimum || '—'}</td>
+                {distances && <td>{distances[r.building.slug] != null ? `about ${distances[r.building.slug]} mi` : '—'}</td>}
               </tr>
             ))}
           </tbody>

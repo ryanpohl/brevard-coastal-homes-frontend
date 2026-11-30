@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { getCondoBuildingComparison } from '@/lib/condoBuildings';
 
 /**
  * Cape Canaveral: "Condos Closest to Port Canaveral" and "Living in Cape
@@ -11,7 +10,7 @@ import { getCondoBuildingComparison } from '@/lib/condoBuildings';
  * terminals sit a little further west along the same harbor. Prices, HOA and
  * rental minimums are live from the building comparison (MLS).
  */
-const TO_COVE_MI = {
+export const TO_COVE_MI = {
   'puerto-del-rio': 0.7,
   'portside-villas': 0.8,
   bayside: 0.9,
@@ -36,7 +35,6 @@ const TO_COVE_MI = {
   'cape-shores': 2.2,
   'costa-del-sol': 2.6,
 };
-const short = (n) => (n >= 1e6 ? `$${parseFloat((n / 1e6).toFixed(2))}M` : `$${Math.round(n / 1000)}K`);
 
 const QA = [
   {
@@ -46,7 +44,7 @@ const QA = [
         Very close: Port Canaveral, one of the busiest cruise ports in the world, sits at the north end of town, so most
         Cape Canaveral condos are a 5- to 10-minute drive from the cruise terminals, and the closest buildings are about
         a mile from the Cove. Many owners and visitors watch the ships sail out of the channel from Jetty Park or their
-        balconies. The table below ranks the condo buildings by distance.
+        balconies. The Condo Buildings Compared table below lists each building&rsquo;s distance to the Cove.
       </>
     ),
   },
@@ -76,8 +74,8 @@ const QA = [
     a: (
       <>
         It depends on the building. Each condo association sets its own minimum rental period, from a few days in a
-        handful of buildings to a month, three months or a year in most; the table below shows the minimum most often
-        listed for each building. Short-term rentals also have to follow the City of Cape Canaveral&rsquo;s vacation
+        handful of buildings to a month, three months or a year in most; the Condo Buildings Compared table below shows the
+        minimum most often listed for each building. Short-term rentals also have to follow the City of Cape Canaveral&rsquo;s vacation
         rental rules and Florida&rsquo;s tourist tax registration. Confirm the current rules with the association and
         the city before you buy an investment condo.
       </>
@@ -99,65 +97,9 @@ const QA = [
   },
 ];
 
-export default async function LivingInCapeCanaveral({ asOf }) {
-  const rows = ((await getCondoBuildingComparison('cape-canaveral').catch(() => null)) || [])
-    .filter((r) => TO_COVE_MI[r.building.slug] != null)
-    .sort((a, b) => TO_COVE_MI[a.building.slug] - TO_COVE_MI[b.building.slug]);
-
+export default function LivingInCapeCanaveral() {
   return (
     <>
-      {rows.length >= 5 && (
-        <section className="hibc-prices" aria-labelledby="closest-to-port-heading" style={{ maxWidth: 'none' }}>
-          <h2 id="closest-to-port-heading" className="hibc-prices__title">
-            Cape Canaveral Condos Closest to Port Canaveral
-          </h2>
-          <p className="glance-lead">
-            Every Cape Canaveral condo building with its own page, from closest to farthest from the Cove at Port
-            Canaveral (the cruise terminals are a little further west along the same harbor), with what&rsquo;s for
-            sale, recent sale prices, HOA fees and the minimum rental period.
-          </p>
-          <div className="glance-table-wrap">
-            <table className="hibc-prices__table glance-table">
-              <thead>
-                <tr>
-                  <th scope="col">Building</th>
-                  <th scope="col">To the Cove</th>
-                  <th scope="col">Setting</th>
-                  <th scope="col">For sale</th>
-                  <th scope="col">Median sold, 12 mo.</th>
-                  <th scope="col">HOA a month</th>
-                  <th scope="col">Min. rental</th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((r) => {
-                  const b = r.building;
-                  return (
-                    <tr key={b.slug}>
-                      <th scope="row" style={{ whiteSpace: 'nowrap' }}>
-                        <Link href={`/cape-canaveral/condos/${b.slug}`}>{b.name}</Link>
-                      </th>
-                      <td style={{ whiteSpace: 'nowrap' }}>about {TO_COVE_MI[b.slug]} mi</td>
-                      <td style={{ whiteSpace: 'nowrap' }}>{b.oceanfront ? 'Oceanfront' : /river/i.test(b.near || '') ? 'River side' : /port/i.test(b.near || '') ? 'By the port' : 'In town'}</td>
-                      <td style={{ whiteSpace: 'nowrap' }}>
-                        {r.forSale ? `${r.forSale}${r.low ? `, ${r.low === r.high ? short(r.low) : `${short(r.low)}–${short(r.high)}`}` : ''}` : '—'}
-                      </td>
-                      <td style={{ whiteSpace: 'nowrap' }}>{r.soldMedian ? `${short(r.soldMedian)} (${r.soldCount})` : '—'}</td>
-                      <td style={{ whiteSpace: 'nowrap' }}>{r.feeMedian ? `about $${Math.round(r.feeMedian).toLocaleString('en-US')}` : '—'}</td>
-                      <td style={{ whiteSpace: 'nowrap' }}>{r.rentalMinimum || '—'}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-          <p className="hibc-prices__note">
-            Distances are straight-line miles from each building to the Cove on Glen Cheek Drive. Prices, HOA fees and
-            rental minimums are from the Space Coast MLS as of {asOf}; rental rules can change, so confirm them with the
-            association.
-          </p>
-        </section>
-      )}
       <section className="hibc-prices" aria-labelledby="living-cape-heading" style={{ maxWidth: 820 }}>
         <h2 id="living-cape-heading" className="hibc-prices__title">
           Living in Cape Canaveral: Cruise Port, Launches and What to Know
