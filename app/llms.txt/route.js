@@ -95,6 +95,7 @@ ${buildingSection()}
 - Neighborhood pages: \`/neighborhoods/{slug}\`, with Area Guides at \`/neighborhoods/{slug}/area-guide\`
 - Individual listings: \`/listings/{id}\` (ids change as the MLS updates)
 - [Monthly Brevard County market report](${SITE}/market-report)
+- Buyer guides: [Property taxes and the homestead exemption](${SITE}/property-taxes) · [Florida closing costs](${SITE}/florida-closing-costs) · [Florida condo laws: SIRS and milestone inspections](${SITE}/florida-condo-laws) · [Flood insurance](${SITE}/flood-insurance) · [Hurricane insurance](${SITE}/hurricane-insurance) · [Down payment assistance](${SITE}/down-payment-assistance) · [Moving to Brevard County](${SITE}/moving-to-brevard)
 - [Sell your home](${SITE}/looking-to-sell)
 - [Contact](${SITE}/contact)
 

@@ -53,7 +53,9 @@ const QA = [
         Since 2022, Florida requires condo buildings three stories or taller to complete milestone structural
         inspections and structural integrity reserve studies (SIRS). Ask for the latest reports, the reserve balance
         and any special assessments before you buy, and check the minimum rental period if you plan to rent the unit;
-        in Melbourne Beach it ranges from nightly at Harbor Island Beach Club to several months in most buildings.
+        in Melbourne Beach it ranges from nightly at Harbor Island Beach Club to several months in most buildings. See{' '}
+        <Link href="/florida-condo-laws">Florida condo laws for buyers</Link> and{' '}
+        <Link href="/florida-closing-costs">Florida closing costs</Link>.
       </>
     ),
   },

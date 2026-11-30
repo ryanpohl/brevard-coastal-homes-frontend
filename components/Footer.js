@@ -247,6 +247,17 @@ export default function Footer({ cities = [], neighborhoods = [] }) {
               Property Taxes
             </Link>
           </div>
+          {/* Closing costs and condo laws guides (2026-11-30, per Ryan). */}
+          <div style={{ marginBottom: 8 }}>
+            <Link href="/florida-closing-costs" className="footer-link" style={footerLinkStyle}>
+              Florida Closing Costs
+            </Link>
+          </div>
+          <div style={{ marginBottom: 8 }}>
+            <Link href="/florida-condo-laws" className="footer-link" style={footerLinkStyle}>
+              Florida Condo Laws (SIRS)
+            </Link>
+          </div>
           {/* Moving to Brevard County relocation guide (2026-09-25, per
               Ryan) — fifth guide in this column, at the ~5-6 threshold
               this column's own top comment flags for swapping to a single

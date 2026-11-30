@@ -297,7 +297,8 @@ export default async function CondoBuildingPage({ params }) {
         <p style={{ marginBottom: 12 }}>
           Ryan Pohl of Brevard Coastal Homes helps buyers compare {name} with other {cityName} condo buildings &mdash; HOA
           fees, reserves and assessments, rental rules, and recent sales &mdash; and negotiate from first showing to
-          closing. <ContactUsTrigger>Contact Ryan</ContactUsTrigger> about {name}.
+          closing. <ContactUsTrigger>Contact Ryan</ContactUsTrigger> about {name}. Before you buy any Florida condo, see{' '}
+          <Link href="/florida-condo-laws">what to check under Florida&rsquo;s condo laws</Link> (inspections, reserves and assessments).
         </p>
         <BrokerageNote block />
         <p style={{ marginTop: 16 }}>
