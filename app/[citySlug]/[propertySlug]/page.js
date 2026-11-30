@@ -58,6 +58,7 @@ import OceanfrontAtAGlance, { OCEANFRONT_GLANCE_CITIES } from '@/components/Ocea
 import CondosAtAGlance, { CONDO_GLANCE_CITIES, HOME_GLANCE_CITIES, PropertyAtAGlance } from '@/components/CondosAtAGlance';
 import NeighborhoodsCompared, { MELBOURNE_BEACH_NEIGHBORHOODS, MB_BUILDING_DISTANCES } from '@/components/NeighborhoodsCompared';
 import LivingInMelbourneBeach from '@/components/LivingInMelbourneBeach';
+import LivingInVieraWest from '@/components/LivingInVieraWest';
 import LivingInCapeCanaveral, { TO_COVE_MI } from '@/components/LivingInCapeCanaveral';
 import LivingInCocoaBeach, { COCOA_LANDMARK_DISTANCES } from '@/components/LivingInCocoaBeach';
 
@@ -1353,6 +1354,8 @@ export default async function CityListingsPage({ params, searchParams: searchPar
         {citySlug === 'cocoa-beach' && propertySlug === 'condos-for-sale' && <LivingInCocoaBeach />}
         {/* Living in Melbourne Beach Q&A (2026-11-29, per Ryan) — LivingInMelbourneBeach.js. */}
         {citySlug === 'melbourne-beach' && propertySlug === 'homes-for-sale' && <LivingInMelbourneBeach />}
+        {/* Living in Viera West Q&A + distances (2026-11-30, per Ryan). */}
+        {citySlug === 'viera-west' && propertySlug === 'homes-for-sale' && <LivingInVieraWest />}
         {oceanfrontAlert && (
           <ListingAlertSignup
             label={oceanfrontAlert.label}

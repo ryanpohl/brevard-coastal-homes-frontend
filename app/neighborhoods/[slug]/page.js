@@ -57,6 +57,7 @@ import NeighborhoodGuideStrip from '@/components/NeighborhoodGuideStrip';
 import BuilderIncentivesSignup from '@/components/BuilderIncentivesSignup';
 import CommunityAtAGlance from '@/components/CommunityAtAGlance';
 import CondoBuildingDirectory from '@/components/CondoBuildingDirectory';
+import LivingInVieraWest, { VIERA_WEST_DISTANCE_SLUGS } from '@/components/LivingInVieraWest';
 import { guideSlugForPage } from '@/lib/neighborhoodGuides';
 
 // Relocation guide town for neighborhoods filed under the wrong city in the
@@ -3040,6 +3041,10 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
         {slug === 'adelaide' && <AdelaideBuilderPrices />}
         {showsVieraBuilderPrices(slug) && <VieraBuilderPrices slug={slug} />}
         {slug === DEL_WEBB_VIERA_SLUG && <DelWebbVieraPrices />}
+        {/* Living in Viera West Q&A + distances (2026-11-30, per Ryan). */}
+        {(VIERA_WEST_DISTANCE_SLUGS.includes(slug) || slug === 'viera-builders-communities-viera-west') && (
+          <LivingInVieraWest slug={slug} />
+        )}
         <ListingAlertSignup label={neighborhood.name} kind={alertKind} filter={alertFilter} />
         {/* Same alerts as a gentle pop-up offer (2026-10-13) — PageEmailPrompt.js. */}
         <PageEmailPrompt label={neighborhood.name} kind={alertKind} filter={alertFilter} />
