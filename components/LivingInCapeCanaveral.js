@@ -70,6 +70,18 @@ const QA = [
     ),
   },
   {
+    q: 'Where are the best beaches in Cape Canaveral?',
+    a: (
+      <>
+        The two most popular are Jetty Park Beach (100 Jetty Park Rd, Port Canaveral), at the mouth of the port, with a
+        wide beach, a fishing pier, a campground and close-up views of cruise ships and launches (Port Canaveral charges a
+        daily parking fee), and Cherie Down Park (8330 Ridgewood Ave), a 7-acre Brevard County beach park with a 200-foot
+        boardwalk over the dunes and picnic shelters. The rest of the town&rsquo;s beach is reached through public beach
+        crossovers off Ridgewood Avenue, and many oceanfront condos have their own private access.
+      </>
+    ),
+  },
+  {
     q: 'Can I rent out a Cape Canaveral condo to cruise passengers or vacationers?',
     a: (
       <>
