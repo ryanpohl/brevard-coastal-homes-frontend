@@ -22,6 +22,18 @@ export const MELBOURNE_BEACH_NEIGHBORHOODS = [
   { slug: 'crystal-lakes', publix: 8.2, inlet: 8.9, name: 'Crystal Lakes', setting: 'Canals and riverfront', bestFor: 'Boaters: deepwater canals to the Indian River, beach access across A1A' },
   { slug: 'melbourne-shores', publix: 9.9, inlet: 7.2, name: 'Melbourne Shores', setting: 'Ocean to river', bestFor: 'A private ocean park plus a river park with a fishing pier and boat ramp' },
   { slug: 'floridana-beach', publix: 11.5, inlet: 5.6, name: 'Floridana Beach', setting: 'River to ocean', bestFor: 'A quiet, residential street grid with deeded beach access' },
+  // Island Shores (2026-12-01, per Ryan: ChatGPT recommends it); no page of
+  // its own, so it has its own filter and no link.
+  {
+    slug: 'island-shores',
+    noPage: true,
+    filter: { city: 'melbourne-beach', subdivisionLike: 'Island Shores' },
+    publix: 1.4,
+    inlet: 15.8,
+    name: 'Island Shores',
+    setting: 'Near the town center',
+    bestFor: 'Quiet single-family streets a short walk or bike ride from Ocean Avenue',
+  },
   { slug: 'beach-woods', publix: 4.8, inlet: 12.3, name: 'Beach Woods', setting: 'Townhomes and condos', bestFor: 'Townhome and condo living' },
 ];
 
@@ -47,11 +59,11 @@ export const MB_BUILDING_DISTANCES = Object.fromEntries(
   Object.entries(MB_BUILDING_MI).map(([slug, [pub, inlet]]) => [slug, `Publix ${pub} · Inlet ${inlet} mi`])
 );
 
-export default async function NeighborhoodsCompared({ cityName, neighborhoods, asOf }) {
+export default async function NeighborhoodsCompared({ cityName, neighborhoods, asOf, heading }) {
   const rows = (
     await Promise.all(
       neighborhoods.map(async (n) => {
-        const filter = { ...neighborhoodListingsFilter(n.slug), propertyType: ['Home', 'Condo'] };
+        const filter = { ...(n.filter || neighborhoodListingsFilter(n.slug)), propertyType: ['Home', 'Condo'] };
         const [active, sold] = await Promise.all([
           getMarketSnapshot(filter).catch(() => null),
           api.getSoldStats({ ...filter, propertyType: 'Home,Condo' }).catch(() => null),
@@ -68,12 +80,12 @@ export default async function NeighborhoodsCompared({ cityName, neighborhoods, a
   return (
     <section className="hibc-prices" aria-labelledby="neighborhoods-compared-heading">
       <h2 id="neighborhoods-compared-heading" className="hibc-prices__title">
-        {cityName} Neighborhoods Compared
+        {heading || `${cityName} Neighborhoods Compared`}
       </h2>
       <p className="glance-lead">
         How {cityName}&rsquo;s neighborhoods compare on price, setting and lifestyle, from the highest to the lowest
         median sale price over the past 12 months. Each name links to that neighborhood&rsquo;s homes and condos for
-        sale.
+        sale. See also <Link href="/best-neighborhoods-melbourne-beach">our picks for the best neighborhoods</Link>.
       </p>
       <div className="glance-table-wrap">
         <table className="hibc-prices__table glance-table">
@@ -91,7 +103,7 @@ export default async function NeighborhoodsCompared({ cityName, neighborhoods, a
             {rows.map((r) => (
               <tr key={r.slug}>
                 <th scope="row">
-                  <Link href={`/neighborhoods/${r.slug}`}>{r.name}</Link>
+                  {r.noPage ? r.name : <Link href={`/neighborhoods/${r.slug}`}>{r.name}</Link>}
                 </th>
                 <td>{r.setting}</td>
                 <td>

@@ -59,7 +59,7 @@ import CondosAtAGlance, { CONDO_GLANCE_CITIES, HOME_GLANCE_CITIES, PropertyAtAGl
 import NeighborhoodsCompared, { MELBOURNE_BEACH_NEIGHBORHOODS, MB_BUILDING_DISTANCES } from '@/components/NeighborhoodsCompared';
 import LivingInMelbourneBeach, { livingMelbourneBeachQa } from '@/components/LivingInMelbourneBeach';
 import LivingInVieraWest, { livingVieraWestQa } from '@/components/LivingInVieraWest';
-import MerrittIslandNeighborhoods, { TownNeighborhoodsCompared, COCOA_BEACH_NEIGHBORHOODS, SATELLITE_BEACH_NEIGHBORHOODS, INDIALANTIC_NEIGHBORHOODS } from '@/components/MerrittIslandNeighborhoods';
+import MerrittIslandNeighborhoods, { TownNeighborhoodsCompared, COCOA_BEACH_NEIGHBORHOODS, SATELLITE_BEACH_NEIGHBORHOODS, INDIALANTIC_NEIGHBORHOODS, VIERA_WEST_NEIGHBORHOODS } from '@/components/MerrittIslandNeighborhoods';
 import LivingOnMerrittIsland, { livingMerrittIslandQa } from '@/components/LivingOnMerrittIsland';
 import { airportFaq } from '@/lib/airports';
 import SoldReportSignup from '@/components/SoldReportSignup';
@@ -1408,6 +1408,9 @@ export default async function CityListingsPage({ params, searchParams: searchPar
         {/* Living in Melbourne Beach Q&A (2026-11-29, per Ryan) — LivingInMelbourneBeach.js. */}
         {citySlug === 'melbourne-beach' && propertySlug === 'homes-for-sale' && <LivingInMelbourneBeach />}
         {/* Living in Viera West Q&A + distances (2026-11-30, per Ryan). */}
+        {citySlug === 'viera-west' && propertySlug === 'homes-for-sale' && (
+          <TownNeighborhoodsCompared cityName="Viera West" list={VIERA_WEST_NEIGHBORHOODS} asOf={asOf} showWater={false} />
+        )}
         {citySlug === 'viera-west' && propertySlug === 'homes-for-sale' && <LivingInVieraWest />}
         {/* Merritt Island neighborhoods compared + Living Q&A (2026-12-01, per Ryan). */}
         {citySlug === 'merritt-island' && propertySlug === 'homes-for-sale' && <MerrittIslandNeighborhoods asOf={asOf} />}

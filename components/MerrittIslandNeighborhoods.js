@@ -2,6 +2,7 @@ import Link from 'next/link';
 import * as api from '@/lib/api';
 import { allListings } from '@/components/CondosAtAGlance';
 import { SOUTH_MERRITT_ISLAND_LAT_MAX } from '@/lib/constants';
+import { neighborhoodListingsFilter } from '@/lib/neighborhoodFilters';
 
 /**
  * "Merritt Island Neighborhoods Compared" (2026-12-01, per Ryan). ChatGPT's
@@ -15,6 +16,26 @@ const BASE = { city: 'merritt-island', propertyType: 'Home' };
 const CB = { city: 'cocoa-beach', propertyType: 'Home' };
 const SB = { city: 'satellite-beach', propertyType: 'Home' };
 const IN = { city: 'indialantic', propertyType: 'Home' };
+// Viera West (2026-12-01, per Ryan): our own neighborhood pages, by price.
+// Homes and villas (villas are listed as condos), so Avalonia and Pangea Park count.
+const vw = (slug, name) => ({ key: slug, name, href: `/neighborhoods/${slug}`, filter: { ...neighborhoodListingsFilter(slug), propertyType: 'Home,Condo' } });
+export const VIERA_WEST_NEIGHBORHOODS = [
+  vw('adelaide', 'Adelaide'),
+  vw('aripeka', 'Aripeka'),
+  vw('laurasia', 'Laurasia'),
+  vw('farallon-fields', 'Farallon Fields'),
+  vw('crossmolina', 'Crossmolina'),
+  vw('reeling-park', 'Reeling Park'),
+  vw('atlin-cove', 'Atlin Cove'),
+  vw('heritage-isle', 'Heritage Isle (55+)'),
+  vw('del-webb-viera', 'Del Webb Viera (55+)'),
+  vw('bridgewater-at-viera', 'Bridgewater at Viera (55+)'),
+  vw('sonoma-at-viera', 'Sonoma at Viera'),
+  vw('summer-lakes', 'Summer Lakes'),
+  vw('pangea-park', 'Pangea Park'),
+  vw('avalonia', 'Avalonia'),
+  { key: 'trasona', name: 'Trasona', filter: { subdivisionLike: 'Trasona', propertyType: 'Home,Condo' } },
+];
 // Indialantic (2026-12-01, per Ryan: ChatGPT named Indialantic by the Sea,
 // Ocean Side Village, Rio Villa, Highland Groves and The Sanctuary from 7 Waves).
 export const INDIALANTIC_NEIGHBORHOODS = [
@@ -76,11 +97,18 @@ export default function MerrittIslandNeighborhoods({ asOf }) {
   return <TownNeighborhoodsCompared cityName="Merritt Island" list={MERRITT_ISLAND_NEIGHBORHOODS} asOf={asOf} />;
 }
 
-export async function TownNeighborhoodsCompared({ cityName, list, asOf }) {
+export async function TownNeighborhoodsCompared({ cityName, list, asOf, showWater = true }) {
   const headingId = `${cityName.toLowerCase().replace(/[^a-z]+/g, '-')}-neighborhoods-heading`;
+  // A few at a time (2026-12-01): 15 neighborhoods at once timed some out.
+  const inBatches = async (items, fn, size = 4) => {
+    const out = [];
+    for (let i = 0; i < items.length; i += size) out.push(...(await Promise.all(items.slice(i, i + size).map(fn))));
+    return out;
+  };
   const rows = (
-    await Promise.all(
-      list.map(async (n) => {
+    await inBatches(
+      list,
+      async (n) => {
         const [active, sold2] = await Promise.all([
           allListings(n.filter).catch(() => []),
           allListings({ ...n.filter, status: 'Sold', closedWithinDays: 730 }).catch(() => []),
@@ -101,7 +129,7 @@ export async function TownNeighborhoodsCompared({ cityName, list, asOf }) {
           waterPct: all.length >= 5 ? Math.round((onWater / all.length) * 100) : null,
           built: years.length >= 3 ? [years[Math.floor(years.length * 0.1)], years[Math.ceil(years.length * 0.9) - 1]] : null,
         };
-      })
+      }
     )
   ).filter((r) => r.count > 0 || r.soldN > 0);
   if (rows.length < 3) return null;
@@ -113,9 +141,8 @@ export async function TownNeighborhoodsCompared({ cityName, list, asOf }) {
         {cityName} Neighborhoods Compared
       </h2>
       <p className="glance-lead">
-        Single-family homes in {cityName}&rsquo;s best-known neighborhoods, from the highest to the lowest median sale
-        price over the past 12 months, with how many of the past two years&rsquo; listings and sales were on the water
-        (riverfront or on a canal to the river) and when most of the homes were built.
+        {showWater ? 'Single-family homes' : 'Homes and villas'} in {cityName}&rsquo;s best-known neighborhoods, from the highest to the lowest median sale
+        price over the past 12 months{showWater ? ', with how many of the past two years’ listings and sales were on the water (riverfront or on a canal to the river)' : ''} and when most of the homes were built.
       </p>
       <div className="glance-table-wrap">
         <table className="hibc-prices__table glance-table">
@@ -124,7 +151,7 @@ export async function TownNeighborhoodsCompared({ cityName, list, asOf }) {
               <th scope="col">Neighborhood</th>
               <th scope="col">For sale now</th>
               <th scope="col">Median sold, past 12 months</th>
-              <th scope="col">On the water</th>
+              {showWater && <th scope="col">On the water</th>}
               <th scope="col">Mostly built</th>
             </tr>
           </thead>
@@ -134,7 +161,7 @@ export async function TownNeighborhoodsCompared({ cityName, list, asOf }) {
                 <th scope="row">{r.href ? <Link href={r.href}>{r.name}</Link> : r.name}</th>
                 <td>{r.count > 0 ? `${r.count}, ${r.low === r.high ? short(r.low) : `${short(r.low)}–${short(r.high)}`}` : '—'}</td>
                 <td>{r.soldMed ? `${short(r.soldMed)} (${r.soldN} sold)` : r.soldN ? `${r.soldN} sold` : '—'}</td>
-                <td>{r.waterPct != null ? `${r.waterPct}%` : '—'}</td>
+                {showWater && <td>{r.waterPct != null ? `${r.waterPct}%` : '—'}</td>}
                 <td>{r.built ? (r.built[0] === r.built[1] ? r.built[0] : `${r.built[0]}–${r.built[1]}`) : '—'}</td>
               </tr>
             ))}
@@ -142,8 +169,10 @@ export async function TownNeighborhoodsCompared({ cityName, list, asOf }) {
         </table>
       </div>
       <p className="hibc-prices__note">
-        Single-family homes from the Space Coast MLS as of {asOf}. &ldquo;On the water&rdquo; counts homes the MLS lists as
-        riverfront (including canal-front with river access) among the past two years&rsquo; listings and sales.
+        {showWater ? "Single-family homes" : "Homes and villas"} from the Space Coast MLS as of {asOf}.
+        {showWater
+          ? ' “On the water” counts homes the MLS lists as riverfront (including canal-front with river access) among the past two years’ listings and sales.'
+          : ''}
       </p>
     </section>
   );
