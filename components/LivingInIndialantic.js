@@ -37,9 +37,11 @@ const QA = [
     a: (
       <>
         The Publix at 700 N Miramar Ave is in town, and Djon&rsquo;s Village Market on 5th Avenue is a local grocery.
-        Restaurants cluster on 5th Avenue and Miramar Avenue near the boardwalk: Islands Fish Grill, the Boardwalk Bar
-        &amp; Grill, the Rooftop Bar at Djon&rsquo;s, Bizzarro Famous NY Pizza, Oceanside Pizza and Villa Palma
-        Ristorante. Downtown Melbourne&rsquo;s shops and restaurants are just across the Melbourne Causeway.
+        Restaurants cluster on 5th Avenue and Miramar Avenue, steps from the boardwalk. Local favorites include the
+        Boardwalk Bar &amp; Grill (205 S Miramar Ave), with outdoor seating looking toward the ocean; Skewers
+        Mediterranean Grille (144 5th Ave); and The Original Bizzarro Famous New York Pizza (4 Wave Crest Ave), with
+        outdoor seating where dogs are welcome. Islands Fish Grill, the Rooftop Bar at Djon&rsquo;s, Oceanside Pizza
+        and Villa Palma Ristorante are nearby. Downtown Melbourne&rsquo;s shops and restaurants are just across the Melbourne Causeway.
       </>
     ),
   },
