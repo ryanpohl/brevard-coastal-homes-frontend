@@ -101,13 +101,13 @@ export async function PropertyAtAGlance({ citySlug, cityName, asOf, propertyType
   // The other type's count for a combined line (2026-11-28: Google answers
   // "cocoa beach homes for sale" with homes, condos and townhomes together).
   const otherType = isCondo ? 'Home' : 'Condo';
-  const otherSet = isCondo ? HOME_GLANCE_CITIES : CONDO_GLANCE_CITIES;
-  const [rows, sold, other] = await Promise.all([
+  // The other type always on top (2026-12-01): the dated market line below
+  // counts homes and condos together, with their combined sales.
+  const [rows, sold, other, soldBoth] = await Promise.all([
     allListings(base).catch(() => []),
     api.getSoldStats(base).catch(() => null),
-    mode === 'top' && otherSet.has(citySlug)
-      ? allListings({ ...base, propertyType: otherType }).catch(() => null)
-      : null,
+    mode === 'top' ? allListings({ ...base, propertyType: otherType }).catch(() => null) : null,
+    mode === 'top' ? api.getSoldStats({ ...base, propertyType: 'Home,Condo' }).catch(() => null) : null,
   ]);
   const listings = rows.filter((l) => l.status === 'Active' && typeof l.price === 'number' && l.price > 0);
   // Counted the same way as this box's own listings, so the two boxes agree.
@@ -271,11 +271,36 @@ export async function PropertyAtAGlance({ citySlug, cityName, asOf, propertyType
       </section>
     );
   }
+  // "{Town} real estate, {date}" line (2026-12-01, per Ryan): ChatGPT answered
+  // "melbourne beach homes for sale" from Momentum Realty's dated listing
+  // report (homes + condos + townhouses, median asking, median sold). Same
+  // summary here, from our listings, dated today.
+  const otherActive = other ? other.filter((l) => l.status === 'Active' && typeof l.price === 'number' && l.price > 0) : [];
+  const both = [...listings, ...otherActive];
+  const homesN = isCondo ? otherActive.length : listings.length;
+  const condosN = isCondo ? listings.length : otherActive.length;
+  const dollars = (n) => `$${Math.round(n).toLocaleString('en-US')}`;
+  const bothPrices = both.map((l) => l.price).sort((a, b) => a - b);
+  const marketLine =
+    both.length >= 3 && homesN > 0 && condosN > 0
+      ? `${both.length} homes and condos are for sale (${homesN} single-family ${v(homesN, 'homes', 'home')}, ${condosN} ${v(condosN, 'condos and townhouses', 'condo or townhouse')}), from ${dollars(bothPrices[0])} to ${dollars(bothPrices[bothPrices.length - 1])}, with a median asking price of ${dollars(median(bothPrices))}.` +
+        (soldBoth?.count >= 3 && soldBoth.medianPrice
+          ? ` In the past 12 months, ${soldBoth.count.toLocaleString('en-US')} sold at a median of ${dollars(soldBoth.medianPrice)}.`
+          : '')
+      : null;
   return (
     <section className="hibc-prices" aria-labelledby={headingId}>
       <h2 id={headingId} className="hibc-prices__title">
         {cityName} {noun.Many} at a Glance
       </h2>
+      {marketLine && (
+        <p className="glance-lead" style={{ marginTop: 0 }}>
+          <strong>
+            {cityName} real estate, {asOf}:
+          </strong>{' '}
+          {marketLine}
+        </p>
+      )}
       <p className="glance-lead">
         <strong>
           {all.count} {v(all.count, noun.many, noun.one)}
@@ -289,7 +314,7 @@ export async function PropertyAtAGlance({ citySlug, cityName, asOf, propertyType
               sold.medianSaleToListPct != null ? `, at ${sold.medianSaleToListPct}% of asking` : ''
             }.`
           : ''}
-        {otherCount > 0 ? (
+        {otherCount > 0 && !marketLine ? (
           <>
             {' '}Counting {isCondo ? 'single-family homes' : 'condos'} too, {(all.count + otherCount).toLocaleString('en-US')} homes
             and condos are for sale in {cityName} (
