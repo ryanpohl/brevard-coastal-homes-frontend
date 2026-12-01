@@ -552,6 +552,7 @@ function AdelaideForSaleTable({ snapshot, asOf }) {
                   <th scope="col">Price</th>
                   <th scope="col">Beds / baths</th>
                   <th scope="col">Sq ft</th>
+                  <th scope="col">Price / sq ft</th>
                   <th scope="col">Built</th>
                 </tr>
               </thead>
@@ -566,6 +567,7 @@ function AdelaideForSaleTable({ snapshot, asOf }) {
                       {l.beds ?? '—'} / {l.baths ?? '—'}
                     </td>
                     <td>{l.sqft ? l.sqft.toLocaleString('en-US') : '—'}</td>
+                    <td>{l.sqft > 0 ? `$${Math.round(l.price / l.sqft).toLocaleString('en-US')}` : '—'}</td>
                     <td>{l.yearBuilt || '—'}</td>
                   </tr>
                 ))}
