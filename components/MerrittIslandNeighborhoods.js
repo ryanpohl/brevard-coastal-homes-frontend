@@ -13,6 +13,20 @@ import { SOUTH_MERRITT_ISLAND_LAT_MAX } from '@/lib/constants';
  */
 const BASE = { city: 'merritt-island', propertyType: 'Home' };
 const CB = { city: 'cocoa-beach', propertyType: 'Home' };
+const SB = { city: 'satellite-beach', propertyType: 'Home' };
+// Satellite Beach (2026-12-01, per Ryan: ChatGPT named Waterway Estates,
+// Satellite Beach Estates, South Patrick Shores and Eau Gallie Shores from
+// Movoto and Momentum). The busiest home subdivisions in the MLS.
+export const SATELLITE_BEACH_NEIGHBORHOODS = [
+  { key: 'tortoise-island', name: 'Tortoise Island', href: '/neighborhoods/tortoise-island', filter: { ...SB, subdivisionLike: 'Tortoise Island' } },
+  { key: 'montecito', name: 'Montecito', href: '/neighborhoods/montecito', filter: { ...SB, subdivisionLike: 'Montecito' } },
+  { key: 'waterway-estates', name: 'Waterway Estates', filter: { ...SB, subdivisionLike: 'Waterway Estates' } },
+  { key: 'michigan-beach', name: 'Michigan Beach', filter: { ...SB, subdivisionLike: 'Michigan Beach' } },
+  { key: 'south-patrick-shores', name: 'South Patrick Shores', filter: { ...SB, subdivisionLike: 'South Patrick Shores,S Patrick Shores' } },
+  { key: 'eau-gallie-shores', name: 'Eau Gallie Shores', filter: { ...SB, subdivisionLike: 'Eau Gallie Shores' } },
+  { key: 'villa-del-mar', name: 'Villa Del Mar', filter: { ...SB, subdivisionLike: 'Villa Del Mar' } },
+  { key: 'satellite-beach-estates', name: 'Satellite Beach Estates', filter: { ...SB, subdivisionLike: 'Satellite Beach Estates' } },
+];
 // Cocoa Beach (2026-12-01, per Ryan: ChatGPT named Cocoa Isles, Venetian Way,
 // River Isles and South Cocoa Beach from other sites).
 export const COCOA_BEACH_NEIGHBORHOODS = [
