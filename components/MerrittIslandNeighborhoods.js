@@ -1,0 +1,105 @@
+import Link from 'next/link';
+import * as api from '@/lib/api';
+import { allListings } from '@/components/CondosAtAGlance';
+import { SOUTH_MERRITT_ISLAND_LAT_MAX } from '@/lib/constants';
+
+/**
+ * "Merritt Island Neighborhoods Compared" (2026-12-01, per Ryan). ChatGPT's
+ * answer to "merritt island homes for sale" named Diana Shores, Catalina Isle
+ * Estates, Villa de Palmas, Indian Bay Estates and Newfound Harbor from other
+ * sites; this table covers them live from the MLS: homes for sale now, the
+ * median sale over the past 12 months, how many of the past two years' sales
+ * were on the water, and when the homes were built.
+ */
+const BASE = { city: 'merritt-island', propertyType: 'Home' };
+export const MERRITT_ISLAND_NEIGHBORHOODS = [
+  { key: 'diana-shores', name: 'Diana Shores', filter: { ...BASE, subdivisionLike: 'Diana Shores' } },
+  { key: 'catalina-isle', name: 'Catalina Isle Estates', filter: { ...BASE, subdivisionLike: 'Catalina Isle' } },
+  { key: 'villa-de-palmas', name: 'Villa de Palmas / Sykes Cove', filter: { ...BASE, subdivisionLike: 'Villa De Palmas' } },
+  { key: 'indian-bay', name: 'Indian Bay Estates', filter: { ...BASE, subdivisionLike: 'Indian Bay Estates' } },
+  { key: 'merritt-ridge', name: 'Merritt Ridge', filter: { ...BASE, subdivisionLike: 'Merritt Ridge' } },
+  {
+    key: 'south-merritt-island',
+    name: 'South Merritt Island',
+    href: '/neighborhoods/south-merritt-island',
+    filter: { ...BASE, latMax: SOUTH_MERRITT_ISLAND_LAT_MAX },
+  },
+];
+
+const short = (n) => (n >= 999500 ? `$${parseFloat((n / 1e6).toFixed(2))}M` : `$${Math.round(n / 1000)}K`);
+const median = (xs) => {
+  const s = [...xs].sort((a, b) => a - b);
+  return s.length ? s[Math.floor((s.length - 1) / 2)] : null;
+};
+
+export default async function MerrittIslandNeighborhoods({ asOf }) {
+  const rows = (
+    await Promise.all(
+      MERRITT_ISLAND_NEIGHBORHOODS.map(async (n) => {
+        const [active, sold2] = await Promise.all([
+          allListings(n.filter).catch(() => []),
+          allListings({ ...n.filter, status: 'Sold', closedWithinDays: 730 }).catch(() => []),
+        ]);
+        const forSale = active.filter((l) => l.status === 'Active' && l.price > 0);
+        const yearAgo = Date.now() - 365 * 864e5;
+        const sold12 = sold2.filter((l) => l.closeDate && Date.parse(l.closeDate) >= yearAgo && (l.closePrice || l.price) > 0);
+        const all = [...forSale, ...sold2];
+        const onWater = all.filter((l) => l.waterfront === 'Riverfront' || l.waterfront === 'Oceanfront').length;
+        const years = all.map((l) => l.yearBuilt).filter((y) => y > 1900).sort((a, b) => a - b);
+        return {
+          ...n,
+          count: forSale.length,
+          low: forSale.length ? Math.min(...forSale.map((l) => l.price)) : null,
+          high: forSale.length ? Math.max(...forSale.map((l) => l.price)) : null,
+          soldN: sold12.length,
+          soldMed: sold12.length >= 3 ? median(sold12.map((l) => l.closePrice || l.price)) : null,
+          waterPct: all.length >= 5 ? Math.round((onWater / all.length) * 100) : null,
+          built: years.length >= 3 ? [years[Math.floor(years.length * 0.1)], years[Math.ceil(years.length * 0.9) - 1]] : null,
+        };
+      })
+    )
+  ).filter((r) => r.count > 0 || r.soldN > 0);
+  if (rows.length < 3) return null;
+  rows.sort((a, b) => (b.soldMed || 0) - (a.soldMed || 0));
+
+  return (
+    <section className="hibc-prices" aria-labelledby="mi-neighborhoods-heading">
+      <h2 id="mi-neighborhoods-heading" className="hibc-prices__title">
+        Merritt Island Neighborhoods Compared
+      </h2>
+      <p className="glance-lead">
+        Single-family homes in Merritt Island&rsquo;s best-known neighborhoods, from the highest to the lowest median sale
+        price over the past 12 months, with how many of the past two years&rsquo; listings and sales were on the water
+        (riverfront or on a canal to the river) and when most of the homes were built.
+      </p>
+      <div className="glance-table-wrap">
+        <table className="hibc-prices__table glance-table">
+          <thead>
+            <tr>
+              <th scope="col">Neighborhood</th>
+              <th scope="col">For sale now</th>
+              <th scope="col">Median sold, past 12 months</th>
+              <th scope="col">On the water</th>
+              <th scope="col">Mostly built</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.key}>
+                <th scope="row">{r.href ? <Link href={r.href}>{r.name}</Link> : r.name}</th>
+                <td>{r.count > 0 ? `${r.count}, ${r.low === r.high ? short(r.low) : `${short(r.low)}–${short(r.high)}`}` : '—'}</td>
+                <td>{r.soldMed ? `${short(r.soldMed)} (${r.soldN} sold)` : r.soldN ? `${r.soldN} sold` : '—'}</td>
+                <td>{r.waterPct != null ? `${r.waterPct}%` : '—'}</td>
+                <td>{r.built ? (r.built[0] === r.built[1] ? r.built[0] : `${r.built[0]}–${r.built[1]}`) : '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="hibc-prices__note">
+        Single-family homes from the Space Coast MLS as of {asOf}. &ldquo;On the water&rdquo; counts homes the MLS lists as
+        riverfront (including canal-front with river access) among the past two years&rsquo; listings and sales.
+      </p>
+    </section>
+  );
+}

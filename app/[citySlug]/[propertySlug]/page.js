@@ -59,6 +59,8 @@ import CondosAtAGlance, { CONDO_GLANCE_CITIES, HOME_GLANCE_CITIES, PropertyAtAGl
 import NeighborhoodsCompared, { MELBOURNE_BEACH_NEIGHBORHOODS, MB_BUILDING_DISTANCES } from '@/components/NeighborhoodsCompared';
 import LivingInMelbourneBeach, { livingMelbourneBeachQa } from '@/components/LivingInMelbourneBeach';
 import LivingInVieraWest, { livingVieraWestQa } from '@/components/LivingInVieraWest';
+import MerrittIslandNeighborhoods from '@/components/MerrittIslandNeighborhoods';
+import LivingOnMerrittIsland, { livingMerrittIslandQa } from '@/components/LivingOnMerrittIsland';
 import { airportFaq } from '@/lib/airports';
 import SoldReportSignup from '@/components/SoldReportSignup';
 import LivingInCapeCanaveral, { TO_COVE_MI, livingCapeCanaveralQa } from '@/components/LivingInCapeCanaveral';
@@ -1057,7 +1059,9 @@ export default async function CityListingsPage({ params, searchParams: searchPar
           ? livingCocoaBeachQa()
           : citySlug === 'viera-west' && propertySlug === 'homes-for-sale'
             ? livingVieraWestQa()
-            : [];
+            : citySlug === 'merritt-island' && propertySlug === 'homes-for-sale'
+              ? livingMerrittIslandQa()
+              : [];
   const COVERED_BY_LIVING =
     citySlug === 'melbourne-beach' && propertySlug === 'homes-for-sale'
       ? ['What flood zones are in Melbourne Beach?', 'Is Melbourne Beach on a barrier island?']
@@ -1405,6 +1409,9 @@ export default async function CityListingsPage({ params, searchParams: searchPar
         {citySlug === 'melbourne-beach' && propertySlug === 'homes-for-sale' && <LivingInMelbourneBeach />}
         {/* Living in Viera West Q&A + distances (2026-11-30, per Ryan). */}
         {citySlug === 'viera-west' && propertySlug === 'homes-for-sale' && <LivingInVieraWest />}
+        {/* Merritt Island neighborhoods compared + Living Q&A (2026-12-01, per Ryan). */}
+        {citySlug === 'merritt-island' && propertySlug === 'homes-for-sale' && <MerrittIslandNeighborhoods asOf={asOf} />}
+        {citySlug === 'merritt-island' && propertySlug === 'homes-for-sale' && <LivingOnMerrittIsland />}
         {/* Relocation guide as a gentle pop-up offer (2026-10-13) — PageEmailPrompt.js. */}
         {GUIDE_TOWNS[citySlug] && <PageEmailPrompt townSlug={citySlug} townName={GUIDE_TOWNS[citySlug]} />}
       </div>
