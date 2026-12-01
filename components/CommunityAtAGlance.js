@@ -1,4 +1,5 @@
 import * as api from '@/lib/api';
+import { rangeSentence } from '@/lib/rangeSentence';
 
 /**
  * Generic "{Community} at a Glance" box (2026-11-27, per Ryan's AI-visibility
@@ -54,12 +55,16 @@ export default async function CommunityAtAGlance({ name, filter, asOf, types, fa
     .filter((f) => f != null);
   const hoaLow = fees.length ? Math.min(...fees) : null;
   const hoaHigh = fees.length ? Math.max(...fees) : null;
+  // One quotable range sentence on top (2026-12-01) — lib/rangeSentence.js.
+  const noun = (r) => (r.type === 'Home' ? 'homes' : r.type === 'Land' ? 'lots' : /\s/.test(r.many) ? 'condos' : r.many);
+  const lead = rangeSentence(name, rows.map((r) => ({ noun: noun(r), count: r.count, low: r.low, high: r.high })));
 
   return (
     <section className="hibc-prices" aria-labelledby="community-glance-heading">
       <h2 id="community-glance-heading" className="hibc-prices__title">
         {name} at a Glance
       </h2>
+      {lead && <p className="glance-lead" style={{ marginTop: 0 }}>{lead}</p>}
       <ul className="glance-stats">
         {rows.length ? (
           rows.map((r) => (

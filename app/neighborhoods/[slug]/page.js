@@ -58,6 +58,7 @@ import BuilderIncentivesSignup from '@/components/BuilderIncentivesSignup';
 import CommunityAtAGlance from '@/components/CommunityAtAGlance';
 import CondoBuildingDirectory from '@/components/CondoBuildingDirectory';
 import { airportFaq, listingsCenter, MELBOURNE_BEACH_COMMUNITY_SLUGS } from '@/lib/airports';
+import { rangeSentence } from '@/lib/rangeSentence';
 import LivingInVieraWest, { VIERA_WEST_DISTANCE_SLUGS, livingVieraWestQa } from '@/components/LivingInVieraWest';
 import { guideSlugForPage } from '@/lib/neighborhoodGuides';
 
@@ -484,6 +485,12 @@ function AdelaideAtAGlance({ snapshot, asOf, mode = 'top' }) {
       <h2 id="adelaide-glance-heading" className="hibc-prices__title">
         Adelaide at a Glance
       </h2>
+      <p className="glance-lead" style={{ marginTop: 0 }}>
+        {rangeSentence('Adelaide', [
+          homes && { noun: 'homes', count: homes.count, low: homes.low, high: homes.high },
+          lots && { noun: 'lots', count: lots.count, low: lots.low, high: lots.high },
+        ])}
+      </p>
       <ul className="glance-stats">
         {homes && homes.count > 0 && (
           <li>
@@ -615,6 +622,12 @@ function AripekaAtAGlance({ snapshot, sold, asOf, mode = 'top' }) {
       <h2 id="aripeka-glance-heading" className="hibc-prices__title">
         Aripeka at Viera at a Glance
       </h2>
+      <p className="glance-lead" style={{ marginTop: 0 }}>
+        {rangeSentence('Aripeka at Viera', [
+          homes && { noun: 'homes', count: homes.count, low: homes.low, high: homes.high },
+          lots && { noun: 'lots', count: lots.count, low: lots.low, high: lots.high },
+        ])}
+      </p>
       <ul className="glance-stats">
         {homes && homes.count > 0 && (
           <li>
