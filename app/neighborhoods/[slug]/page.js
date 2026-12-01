@@ -534,48 +534,50 @@ function AdelaideAtAGlance({ snapshot, asOf, mode = 'top' }) {
 
 // The "Adelaide homes for sale now" table, below the listings (2026-11-27,
 // per Ryan: option B, so phones reach the listings sooner).
-function AdelaideForSaleTable({ snapshot, asOf }) {
-  const list = snapshot?.homesForSale || [];
+// "{Community} Homes for Sale Now" table (2026-11-27 for Adelaide; price per
+// sq ft added 2026-12-01, per Ryan; Harbor Island Beach Club added the same
+// day, with homes and condos in separate tables).
+function ForSaleTable({ snapshot, asOf, name, slug, condos = false }) {
+  const list = (condos ? snapshot?.condosForSale : snapshot?.homesForSale) || [];
   if (!list.length) return null;
   const money = (n) => `$${n.toLocaleString('en-US')}`;
   const street = (a) => String(a || '').split(',')[0];
+  const headingId = `${slug}-${condos ? 'condos' : 'homes'}-forsale-heading`;
   return (
-    <section className="hibc-prices" aria-labelledby="adelaide-forsale-heading">
-      {list.length > 0 && (
-        <>
-          <h2 id="adelaide-forsale-heading" className="hibc-prices__title">Adelaide Homes for Sale Now</h2>
-          <div className="glance-table-wrap">
-            <table className="hibc-prices__table glance-table">
-              <thead>
-                <tr>
-                  <th scope="col">Address</th>
-                  <th scope="col">Price</th>
-                  <th scope="col">Beds / baths</th>
-                  <th scope="col">Sq ft</th>
-                  <th scope="col">Price / sq ft</th>
-                  <th scope="col">Built</th>
-                </tr>
-              </thead>
-              <tbody>
-                {list.map((l) => (
-                  <tr key={l.id}>
-                    <th scope="row">
-                      <Link href={`/listings/${l.id}`}>{street(l.address)}</Link>
-                    </th>
-                    <td>{money(l.price)}</td>
-                    <td>
-                      {l.beds ?? '—'} / {l.baths ?? '—'}
-                    </td>
-                    <td>{l.sqft ? l.sqft.toLocaleString('en-US') : '—'}</td>
-                    <td>{l.sqft > 0 ? `$${Math.round(l.price / l.sqft).toLocaleString('en-US')}` : '—'}</td>
-                    <td>{l.yearBuilt || '—'}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </>
-      )}
+    <section className="hibc-prices" aria-labelledby={headingId}>
+      <h2 id={headingId} className="hibc-prices__title">
+        {name} {condos ? 'Condos' : 'Homes'} for Sale Now
+      </h2>
+      <div className="glance-table-wrap">
+        <table className="hibc-prices__table glance-table">
+          <thead>
+            <tr>
+              <th scope="col">Address</th>
+              <th scope="col">Price</th>
+              <th scope="col">Beds / baths</th>
+              <th scope="col">Sq ft</th>
+              <th scope="col">Price / sq ft</th>
+              <th scope="col">Built</th>
+            </tr>
+          </thead>
+          <tbody>
+            {list.map((l) => (
+              <tr key={l.id}>
+                <th scope="row">
+                  <Link href={`/listings/${l.id}`}>{street(l.address)}</Link>
+                </th>
+                <td>{money(l.price)}</td>
+                <td>
+                  {l.beds ?? '—'} / {l.baths ?? '—'}
+                </td>
+                <td>{l.sqft ? l.sqft.toLocaleString('en-US') : '—'}</td>
+                <td>{l.sqft > 0 ? `$${Math.round(l.price / l.sqft).toLocaleString('en-US')}` : '—'}</td>
+                <td>{l.yearBuilt || '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <p className="hibc-prices__note">From current MLS listings as of {asOf}.</p>
     </section>
   );
@@ -1575,13 +1577,22 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
       }
       // Homes for sale now, highest price first (2026-11-27, for Adelaide's
       // "At a Glance" table, which AI answers quote).
-      const homesForSale = (data.results || [])
-        .filter((l) => l.propertyType === 'Home' && l.status === 'Active' && typeof l.price === 'number' && l.price > 0)
+      const forSaleRow = (l) => ({ id: l.id, type: l.propertyType, address: l.address, price: l.price, beds: l.beds, baths: l.baths, sqft: l.sqft, yearBuilt: l.yearBuilt });
+      const activeNow = (data.results || []).filter((l) => l.status === 'Active' && typeof l.price === 'number' && l.price > 0);
+      const homesForSale = activeNow
+        .filter((l) => l.propertyType === 'Home')
         .sort((a, b) => b.price - a.price)
         .slice(0, 10)
-        .map((l) => ({ id: l.id, address: l.address, price: l.price, beds: l.beds, baths: l.baths, sqft: l.sqft, yearBuilt: l.yearBuilt }));
+        .map(forSaleRow);
+      // Condos for sale now (2026-12-01, for Harbor Island Beach Club's condo table).
+      const condosForSale = activeNow
+        .filter((l) => l.propertyType === 'Condo')
+        .sort((a, b) => b.price - a.price)
+        .slice(0, 15)
+        .map(forSaleRow);
       communitySnapshot = {
         homesForSale,
+        condosForSale,
         hoaByType,
         // Condo buildings with units for sale (2026-11-09, per Ryan's Cocoa
         // Village AI screenshot, which named the buildings from other sites).
@@ -3219,7 +3230,13 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
           <HibcPricesHoa snapshot={communitySnapshot} sold={hibcSold} asOf={snapshotUpdated} mode="details" />
         )}
         {slug === 'aripeka' && <AripekaBuilderPrices />}
-        {slug === 'adelaide' && <AdelaideForSaleTable snapshot={communitySnapshot} asOf={snapshotUpdated} />}
+        {slug === 'adelaide' && <ForSaleTable snapshot={communitySnapshot} asOf={snapshotUpdated} name="Adelaide" slug="adelaide" />}
+        {isHarborIslandBeachClub && (
+          <>
+            <ForSaleTable snapshot={communitySnapshot} asOf={snapshotUpdated} name="Harbor Island Beach Club" slug="hibc" />
+            <ForSaleTable snapshot={communitySnapshot} asOf={snapshotUpdated} name="Harbor Island Beach Club" slug="hibc" condos />
+          </>
+        )}
         {slug === 'adelaide' && <AdelaideBuilderPrices />}
         {showsVieraBuilderPrices(slug) && <VieraBuilderPrices slug={slug} />}
         {slug === DEL_WEBB_VIERA_SLUG && <DelWebbVieraPrices />}
