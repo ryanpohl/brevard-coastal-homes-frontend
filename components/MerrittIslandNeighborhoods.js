@@ -14,6 +14,20 @@ import { SOUTH_MERRITT_ISLAND_LAT_MAX } from '@/lib/constants';
 const BASE = { city: 'merritt-island', propertyType: 'Home' };
 const CB = { city: 'cocoa-beach', propertyType: 'Home' };
 const SB = { city: 'satellite-beach', propertyType: 'Home' };
+const IN = { city: 'indialantic', propertyType: 'Home' };
+// Indialantic (2026-12-01, per Ryan: ChatGPT named Indialantic by the Sea,
+// Ocean Side Village, Rio Villa, Highland Groves and The Sanctuary from 7 Waves).
+export const INDIALANTIC_NEIGHBORHOODS = [
+  { key: 'indialantic-by-the-sea', name: 'Indialantic by the Sea', filter: { ...IN, subdivisionLike: 'Indialantic By The Sea' } },
+  { key: 'rio-villa', name: 'Rio Villa', filter: { ...IN, subdivisionLike: 'Rio Villa' } },
+  { key: 'oceanside-village', name: 'Ocean Side Village', filter: { ...IN, subdivisionLike: 'Oceanside Village,Ocean Side Village' } },
+  { key: 'sanctuary', name: 'The Sanctuary', filter: { ...IN, subdivisionLike: 'Sanctuary' } },
+  { key: 'ocean-park', name: 'Ocean Park', filter: { ...IN, subdivisionLike: 'Ocean Park' } },
+  { key: 'stuart-terrace', name: 'Stuart Terrace', filter: { ...IN, subdivisionLike: 'Stuart Terrace' } },
+  { key: 'indialantic-heights', name: 'Indialantic Heights', filter: { ...IN, subdivisionLike: 'Indialantic Heights' } },
+  { key: 'cloisters', name: 'The Cloisters', filter: { ...IN, subdivisionLike: 'Cloisters' } },
+  { key: 'rio-lindo', name: 'Rio Lindo', filter: { ...IN, subdivisionLike: 'Rio Lindo' } },
+];
 // Satellite Beach (2026-12-01, per Ryan: ChatGPT named Waterway Estates,
 // Satellite Beach Estates, South Patrick Shores and Eau Gallie Shores from
 // Movoto and Momentum). The busiest home subdivisions in the MLS.
