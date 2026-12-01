@@ -59,7 +59,7 @@ import CondosAtAGlance, { CONDO_GLANCE_CITIES, HOME_GLANCE_CITIES, PropertyAtAGl
 import NeighborhoodsCompared, { MELBOURNE_BEACH_NEIGHBORHOODS, MB_BUILDING_DISTANCES } from '@/components/NeighborhoodsCompared';
 import LivingInMelbourneBeach, { livingMelbourneBeachQa } from '@/components/LivingInMelbourneBeach';
 import LivingInVieraWest, { livingVieraWestQa } from '@/components/LivingInVieraWest';
-import MerrittIslandNeighborhoods from '@/components/MerrittIslandNeighborhoods';
+import MerrittIslandNeighborhoods, { TownNeighborhoodsCompared, COCOA_BEACH_NEIGHBORHOODS } from '@/components/MerrittIslandNeighborhoods';
 import LivingOnMerrittIsland, { livingMerrittIslandQa } from '@/components/LivingOnMerrittIsland';
 import { airportFaq } from '@/lib/airports';
 import SoldReportSignup from '@/components/SoldReportSignup';
@@ -1412,6 +1412,9 @@ export default async function CityListingsPage({ params, searchParams: searchPar
         {/* Merritt Island neighborhoods compared + Living Q&A (2026-12-01, per Ryan). */}
         {citySlug === 'merritt-island' && propertySlug === 'homes-for-sale' && <MerrittIslandNeighborhoods asOf={asOf} />}
         {citySlug === 'merritt-island' && propertySlug === 'homes-for-sale' && <LivingOnMerrittIsland />}
+        {citySlug === 'cocoa-beach' && propertySlug === 'homes-for-sale' && (
+          <TownNeighborhoodsCompared cityName="Cocoa Beach" list={COCOA_BEACH_NEIGHBORHOODS} asOf={asOf} />
+        )}
         {/* Relocation guide as a gentle pop-up offer (2026-10-13) — PageEmailPrompt.js. */}
         {GUIDE_TOWNS[citySlug] && <PageEmailPrompt townSlug={citySlug} townName={GUIDE_TOWNS[citySlug]} />}
       </div>
