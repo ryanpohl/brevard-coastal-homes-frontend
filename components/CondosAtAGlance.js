@@ -1,5 +1,6 @@
 import * as api from '@/lib/api';
 import { cityListingsQueryParams } from '@/lib/constants';
+import { hoaMonthlyTotal } from '@/lib/siteConstants';
 
 /**
  * "{City} Condos/Homes at a Glance" (2026-11-27, per Ryan: "our #1 priority
@@ -61,7 +62,7 @@ function rentalBucket(raw) {
 function group(listings) {
   const prices = listings.map((l) => l.price);
   const fees = listings
-    .map((l) => (PER_MONTH[l.assocFeeFrequency] && l.assocFee > 0 ? l.assocFee * PER_MONTH[l.assocFeeFrequency] : null))
+    .map((l) => (PER_MONTH[l.assocFeeFrequency] && l.assocFee > 0 ? hoaMonthlyTotal(l) : null))
     .filter((f) => f != null);
   return {
     count: listings.length,

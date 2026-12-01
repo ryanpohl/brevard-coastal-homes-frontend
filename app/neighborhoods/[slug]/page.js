@@ -59,6 +59,7 @@ import CommunityAtAGlance from '@/components/CommunityAtAGlance';
 import CondoBuildingDirectory from '@/components/CondoBuildingDirectory';
 import { airportFaq, listingsCenter, MELBOURNE_BEACH_COMMUNITY_SLUGS } from '@/lib/airports';
 import { rangeSentence } from '@/lib/rangeSentence';
+import { hoaMonthlyTotal } from '@/lib/siteConstants';
 import LivingInVieraWest, { VIERA_WEST_DISTANCE_SLUGS, livingVieraWestQa } from '@/components/LivingInVieraWest';
 import { guideSlugForPage } from '@/lib/neighborhoodGuides';
 
@@ -1553,7 +1554,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
       for (const l of data.results || []) {
         const per = PER_MONTH[l.assocFeeFrequency];
         if (!per || typeof l.assocFee !== 'number' || l.assocFee <= 0 || !l.propertyType) continue;
-        const fee = Math.round(l.assocFee * per);
+        const fee = hoaMonthlyTotal(l) || Math.round(l.assocFee * per);
         const h = (hoaByType[l.propertyType] ||= { low: fee, high: fee, raw: {} });
         h.low = Math.min(h.low, fee);
         h.high = Math.max(h.high, fee);
@@ -2131,7 +2132,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
       const fees = (sold.results || [])
         .map((l) => {
           const k = PER_MONTH[String(l.assocFeeFrequency || '').toLowerCase()];
-          return l.assocFee > 0 && k ? Math.round(l.assocFee * k) : null;
+          return l.assocFee > 0 && k ? hoaMonthlyTotal(l) || Math.round(l.assocFee * k) : null;
         })
         .filter(Boolean)
         .sort((a, b) => a - b);

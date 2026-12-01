@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { formatPrice, formatAssocFee } from '@/lib/siteConstants';
+import { formatPrice, formatHoaLine } from '@/lib/siteConstants';
 
 const GOOGLE_MAPS_API_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
 
@@ -138,7 +138,7 @@ export default function ListingMap({ center, listings = [], zoom = 12, height = 
         : '';
 
     const assocFeeLine = showAssocFee
-      ? `<div style="font-size: 12px; font-weight: 600; color: #1c2b30; margin-top: 2px;">HOA ${escapeHtml(formatAssocFee(listing.assocFee, listing.assocFeeFrequency))}</div>`
+      ? `<div style="font-size: 12px; font-weight: 600; color: #1c2b30; margin-top: 2px;">HOA ${escapeHtml(formatHoaLine(listing))}</div>`
       : '';
 
     // "Year Built" (2026-08-26) — kept in sync with ListingCard.js's own

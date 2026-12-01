@@ -9,6 +9,7 @@ import { HomeAlertSignup, InfoSheetRequest } from '@/components/ListingAlertSign
 import ListingQuestionButtons from '@/components/ListingQuestionButtons';
 import MortgageCalculator from '@/components/MortgageCalculator';
 import { homeKind, monthlyHoa } from '@/lib/mortgage';
+import { hoaMonthlyTotal } from '@/lib/siteConstants';
 import { listingPhotoAlt } from '@/lib/listingPhotoAlt';
 import PropertyGallery from '@/components/PropertyGallery';
 import OpenHouseBanner from '@/components/OpenHouseBanner';
@@ -413,7 +414,7 @@ export default async function ListingDetailPage({ params }) {
                   compact
                   price={listing.price}
                   kind={homeKind(listing.propertyType, listing.yearBuilt)}
-                  hoaMonth={monthlyHoa(listing.assocFee, listing.assocFeeFrequency)}
+                  hoaMonth={hoaMonthlyTotal(listing) || monthlyHoa(listing.assocFee, listing.assocFeeFrequency)}
                 />
               )}
               {/* Seller lead on sold homes (2026-10-18, per Ryan): people
@@ -446,6 +447,12 @@ export default async function ListingDetailPage({ params }) {
                              <>
                {listing.assocFee != null && <StatItem value={formatPrice(listing.assocFee)} label="Assoc Fee" big />}
                {listing.assocFeeFrequency && <StatItem value={listing.assocFeeFrequency} label="Assoc Fee Freq" big />}
+               {listing.assocFee2 > 0 && (
+                 <StatItem value={formatPrice(listing.assocFee2)} label={`2nd Assoc Fee${listing.assocFee2Frequency ? ` (${listing.assocFee2Frequency})` : ''}`} big />
+               )}
+               {listing.assocFee2 > 0 && hoaMonthlyTotal(listing) && (
+                 <StatItem value={`${formatPrice(hoaMonthlyTotal(listing))}/mo`} label="Total HOA" big />
+               )}
                </>
                            ) : (
                              <StatItem value={PROPERTY_TYPE_LABEL[listing.propertyType] || listing.propertyType} label="Type" big />

@@ -6,7 +6,7 @@ import { listingPhotoAlt } from '@/lib/listingPhotoAlt';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { formatPrice, formatAssocFee, isPricePerSqftPlausible, soldPricePerSqft, formatSoldDate } from '@/lib/siteConstants';
+import { formatPrice, formatHoaLine, isPricePerSqftPlausible, soldPricePerSqft, formatSoldDate } from '@/lib/siteConstants';
 import { useAuth } from '@/lib/auth-context';
 import * as api from '@/lib/api';
 import CardAlertButton from './CardAlertButton';
@@ -366,7 +366,7 @@ export default function ListingCard({ listing, onHoverChange, priority = false, 
 </p>
 {showAssocFee && (
             <p style={{ fontSize: 13, fontWeight: 600, color: 'var(--color-ink)', marginBottom: 4 }}>
-            HOA {formatAssocFee(listing.assocFee, listing.assocFeeFrequency)}
+            HOA {formatHoaLine(listing)}
 </p>
         )}
         <p style={{ fontSize: 13, color: 'var(--color-muted)', marginBottom: 8 }}>{listing.address}</p>

@@ -1,5 +1,6 @@
 import * as api from '@/lib/api';
 import { rangeSentence } from '@/lib/rangeSentence';
+import { hoaMonthlyTotal } from '@/lib/siteConstants';
 
 /**
  * Generic "{Community} at a Glance" box (2026-11-27, per Ryan's AI-visibility
@@ -51,7 +52,7 @@ export default async function CommunityAtAGlance({ name, filter, asOf, types, fa
     })
     .filter(Boolean);
   const fees = listings
-    .map((l) => (PER_MONTH[l.assocFeeFrequency] && l.assocFee > 0 ? l.assocFee * PER_MONTH[l.assocFeeFrequency] : null))
+    .map((l) => (PER_MONTH[l.assocFeeFrequency] && l.assocFee > 0 ? hoaMonthlyTotal(l) : null))
     .filter((f) => f != null);
   const hoaLow = fees.length ? Math.min(...fees) : null;
   const hoaHigh = fees.length ? Math.max(...fees) : null;
