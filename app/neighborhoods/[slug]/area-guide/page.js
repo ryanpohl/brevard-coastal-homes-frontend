@@ -43,7 +43,7 @@ import { showsVieraBuilderPrices } from '@/lib/vieraBuilders';
 // intact to coincidentally match their own already-thin/small counts.
 function getListingsFilterParams(slug) {
   const subCommunity = VIERA_BUILDERS_SUB_COMMUNITIES.find((c) => c.slug === slug);
-  if (subCommunity) return { subdivision: subCommunity.name };
+  if (subCommunity) return { subdivisionLike: subCommunity.name };
   if (slug === 'aquarina') return AQUARINA_LISTINGS_FILTER;
   if (slug === 'tortoise-island') return { subdivision: TORTOISE_ISLAND_SUBDIVISION_NAMES.join(',') };
   if (slug === 'summer-lakes') return { subdivision: SUMMER_LAKES_SUBDIVISION_NAMES.join(',') };

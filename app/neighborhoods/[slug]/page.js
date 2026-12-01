@@ -1154,7 +1154,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
   const listingsFilterParams = landingPage
     ? neighborhoodLandingFilter(slug)
     : subCommunity
-    ? { subdivision: subCommunity.name }
+    ? { subdivisionLike: subCommunity.name }
     : isVieraBuildersCommunitiesVieraWest
       ? { subdivision: searchParams.subdivision || VIERA_BUILDERS_HUB_SUBDIVISIONS.join(',') }
       : isBeachWoods
@@ -1641,6 +1641,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
             ],
     },
     'reeling-park': {
+      soldLead: true,
       name: "Reeling Park",
       filter: listingsFilterParams,
       asOf: snapshotUpdated,
@@ -1691,7 +1692,40 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
               </>,
             ],
     },
+    'farallon-fields': {
+      soldLead: true,
+      name: "Farallon Fields",
+      filter: listingsFilterParams,
+      asOf: snapshotUpdated,
+      types: [{ type: 'Home', one: 'home', many: 'homes' }],
+      facts: [
+              <>
+                <strong>A new-construction Viera Builders community</strong> of single-family homes in Viera West
+                (Melbourne, FL 32940), with a gated section. Viera Builders plans start at $517,400 (Charlotte, 1,721 sq
+                ft) and run to $905,400 (Renwick); the gated section starts at $761,400 (Raiford), as of November 2026.
+              </>,
+              <>
+                <strong>Model home:</strong> 3025 Karelian Drive, Melbourne (one of three Farallon Fields models; contact
+                Ryan before you visit).
+              </>,
+            ],
+    },
+    'crossmolina': {
+      soldLead: true,
+      name: "Crossmolina",
+      filter: listingsFilterParams,
+      asOf: snapshotUpdated,
+      types: [{ type: 'Home', one: 'home', many: 'homes' }],
+      facts: [
+              <>
+                <strong>A Viera Builders community in Viera West</strong> (Melbourne, FL 32940) whose homesites are sold
+                out. As of November 2026, two finished Morgan homes with water views were left, at $624,540 and $699,300
+                (1,960 sq ft, 3 bedrooms, 2.5 baths); after those, homes here are resales. There is no model home.
+              </>,
+            ],
+    },
     'laurasia': {
+      soldLead: true,
       name: "Laurasia",
       filter: listingsFilterParams,
       asOf: snapshotUpdated,
@@ -1740,6 +1774,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
             ],
     },
     'atlin-cove': {
+      soldLead: true,
       name: "Atlin Cove",
       filter: listingsFilterParams,
       asOf: snapshotUpdated,
@@ -1838,6 +1873,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
             ],
     },
     'avalonia': {
+      soldLead: true,
       name: "Avalonia",
       filter: listingsFilterParams,
       asOf: snapshotUpdated,
@@ -1876,7 +1912,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
     const entries = await Promise.all(
       [...VIERA_BUILDERS_SUB_COMMUNITIES, ...VIERA_BUILDERS_GRID_EXTRAS].map(async (c) => {
         try {
-          const data = await api.getListings({ subdivision: c.name, pageSize: 1 });
+          const data = await api.getListings({ subdivisionLike: c.name, pageSize: 1 });
           return [c.slug, typeof data.total === 'number' ? data.total : null];
         } catch {
           return [c.slug, null];

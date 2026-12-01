@@ -20,7 +20,7 @@ const money = (n) => `$${Math.round(n).toLocaleString('en-US')}`;
 // numbers and the first fact above the listings; 'details' shows the other
 // facts in an "About {name}: Key Facts" section below the listings, so phones
 // reach the listings sooner while Google and AI tools still read every fact.
-export default async function CommunityAtAGlance({ name, filter, asOf, types, facts = [], hideHoaRange = false, mode = 'top' }) {
+export default async function CommunityAtAGlance({ name, filter, asOf, types, facts = [], hideHoaRange = false, mode = 'top', soldLead = false }) {
   if (mode === 'details') {
     const rest = facts.slice(1);
     if (!rest.length) return null;
@@ -59,13 +59,25 @@ export default async function CommunityAtAGlance({ name, filter, asOf, types, fa
   // One quotable range sentence on top (2026-12-01) — lib/rangeSentence.js.
   const noun = (r) => (r.type === 'Home' ? 'homes' : r.type === 'Land' ? 'lots' : /\s/.test(r.many) ? 'condos' : r.many);
   const lead = rangeSentence(name, rows.map((r) => ({ noun: noun(r), count: r.count, low: r.low, high: r.high })));
+  // Sold pace, for new-construction communities (2026-12-01, per Ryan): ChatGPT
+  // listed 12 Laurasia homes "for sale" that had all sold or gone pending; this
+  // says plainly how many sell and that the for-sale count above is current.
+  const dollars = (n) => `$${Math.round(n).toLocaleString('en-US')}`;
+  const soldLine =
+    soldLead && sold?.count >= 3 && sold.medianPrice
+      ? `${sold.count} ${name} homes sold in the past 12 months, at a median of ${dollars(sold.medianPrice)}, so homes here sell quickly; the homes listed for sale here are current as of ${asOf}.`
+      : null;
 
   return (
     <section className="hibc-prices" aria-labelledby="community-glance-heading">
       <h2 id="community-glance-heading" className="hibc-prices__title">
         {name} at a Glance
       </h2>
-      {lead && <p className="glance-lead" style={{ marginTop: 0 }}>{lead}</p>}
+      {(lead || soldLine) && (
+        <p className="glance-lead" style={{ marginTop: 0 }}>
+          {[lead, soldLine].filter(Boolean).join(' ')}
+        </p>
+      )}
       <ul className="glance-stats">
         {rows.length ? (
           rows.map((r) => (
