@@ -121,6 +121,14 @@ export default function Nav({ cities = [], neighborhoods = [] }) {
   // Closes on every route change (Nav persists across client navigation).
   const [mobileOpen, setMobileOpen] = useState(false);
   const [neighborhoodTab, setNeighborhoodTab] = useState(NEIGHBORHOOD_NAV_GROUPS[0].label);
+  // Hover switches tabs only after a short pause (2026-12-01, per Ryan: moving
+  // the mouse down to Adelaide crossed the Mainland tab and switched the menu).
+  const tabHoverTimer = useRef(null);
+  const hoverTab = (label) => {
+    clearTimeout(tabHoverTimer.current);
+    tabHoverTimer.current = setTimeout(() => setNeighborhoodTab(label), 300);
+  };
+  const leaveTab = () => clearTimeout(tabHoverTimer.current);
   const pathname = usePathname();
   useEffect(() => {
     setMobileOpen(false);
@@ -520,9 +528,13 @@ export default function Nav({ cities = [], neighborhoods = [] }) {
                           role="tab"
                           aria-selected={g.label === group.label}
                           className={`nav-tab${g.label === group.label ? ' is-active' : ''}`}
-                          onMouseEnter={() => supportsHover() && setNeighborhoodTab(g.label)}
+                          onMouseEnter={() => supportsHover() && hoverTab(g.label)}
+                          onMouseLeave={leaveTab}
                           onFocus={() => setNeighborhoodTab(g.label)}
-                          onClick={() => setNeighborhoodTab(g.label)}
+                          onClick={() => {
+                            leaveTab();
+                            setNeighborhoodTab(g.label);
+                          }}
                         >
                           {g.label}
                         </button>
