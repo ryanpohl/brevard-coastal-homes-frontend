@@ -1,3 +1,4 @@
+import { AGENT_FIRST_VISIT } from '@/lib/agentFirstVisit';
 import { ARIPEKA_BUILDERS, ARIPEKA_BUILDERS_AS_OF } from '@/lib/aripekaBuilders';
 
 /**
@@ -38,8 +39,8 @@ export default function AripekaBuilderPrices() {
       </div>
       <p className="aripeka-builders__note">
         From each builder, {ARIPEKA_BUILDERS_AS_OF}. Build time is from contract to move-in. Prices and plans change, so ask
-        Ryan for current numbers, and contact Ryan before your first visit to a builder’s model home so he can represent you
-        at no cost to you.
+        Ryan for current numbers.{' '}
+        <strong>{AGENT_FIRST_VISIT}</strong>
       </p>
     </section>
   );

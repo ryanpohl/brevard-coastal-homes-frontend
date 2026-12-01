@@ -1,3 +1,4 @@
+import { AGENT_FIRST_VISIT } from '@/lib/agentFirstVisit';
 import Link from 'next/link';
 import {
   VIERA_BUILDERS_PRICES,
@@ -97,8 +98,8 @@ export default function VieraBuilderPrices({ slug }) {
       <p className="aripeka-builders__note">
         Prices from Viera Builders, {VIERA_BUILDERS_AS_OF}: base prices for each plan’s standard elevation (other
         elevations, options and lot premiums add to the price) and promo prices on its quick move-in list. Prices and
-        availability change often, so ask Ryan for current numbers, and contact Ryan before your first visit to a Viera
-        Builders model so he can represent you at no cost to you.
+        availability change often, so ask Ryan for current numbers.{' '}
+        <strong>{AGENT_FIRST_VISIT}</strong>
       </p>
     </section>
   );
