@@ -61,6 +61,7 @@ import LivingInMelbourneBeach, { livingMelbourneBeachQa } from '@/components/Liv
 import LivingInVieraWest, { livingVieraWestQa } from '@/components/LivingInVieraWest';
 import MerrittIslandNeighborhoods, { TownNeighborhoodsCompared, COCOA_BEACH_NEIGHBORHOODS, SATELLITE_BEACH_NEIGHBORHOODS, INDIALANTIC_NEIGHBORHOODS, VIERA_WEST_NEIGHBORHOODS, INDIAN_HARBOUR_BEACH_NEIGHBORHOODS, VIERA_NEIGHBORHOODS } from '@/components/MerrittIslandNeighborhoods';
 import LivingOnMerrittIsland, { livingMerrittIslandQa } from '@/components/LivingOnMerrittIsland';
+import LivingInSatelliteBeach, { livingSatelliteBeachQa } from '@/components/LivingInSatelliteBeach';
 import { airportFaq } from '@/lib/airports';
 import SoldReportSignup from '@/components/SoldReportSignup';
 import LivingInCapeCanaveral, { TO_COVE_MI, livingCapeCanaveralQa } from '@/components/LivingInCapeCanaveral';
@@ -1061,7 +1062,9 @@ export default async function CityListingsPage({ params, searchParams: searchPar
             ? livingVieraWestQa()
             : citySlug === 'merritt-island' && propertySlug === 'homes-for-sale'
               ? livingMerrittIslandQa()
-              : [];
+              : citySlug === 'satellite-beach' && propertySlug === 'homes-for-sale'
+                ? livingSatelliteBeachQa()
+                : [];
   const COVERED_BY_LIVING =
     citySlug === 'melbourne-beach' && propertySlug === 'homes-for-sale'
       ? ['What flood zones are in Melbourne Beach?', 'Is Melbourne Beach on a barrier island?']
@@ -1421,6 +1424,7 @@ export default async function CityListingsPage({ params, searchParams: searchPar
         {citySlug === 'satellite-beach' && propertySlug === 'homes-for-sale' && (
           <TownNeighborhoodsCompared cityName="Satellite Beach" list={SATELLITE_BEACH_NEIGHBORHOODS} asOf={asOf} />
         )}
+        {citySlug === 'satellite-beach' && propertySlug === 'homes-for-sale' && <LivingInSatelliteBeach />}
         {citySlug === 'viera' && propertySlug === 'homes-for-sale' && (
           <TownNeighborhoodsCompared cityName="Viera" list={VIERA_NEIGHBORHOODS} asOf={asOf} showWater={false} />
         )}
