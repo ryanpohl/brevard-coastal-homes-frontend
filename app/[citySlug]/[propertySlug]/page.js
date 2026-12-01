@@ -59,7 +59,7 @@ import CondosAtAGlance, { CONDO_GLANCE_CITIES, HOME_GLANCE_CITIES, PropertyAtAGl
 import NeighborhoodsCompared, { MELBOURNE_BEACH_NEIGHBORHOODS, MB_BUILDING_DISTANCES } from '@/components/NeighborhoodsCompared';
 import LivingInMelbourneBeach, { livingMelbourneBeachQa } from '@/components/LivingInMelbourneBeach';
 import LivingInVieraWest, { livingVieraWestQa } from '@/components/LivingInVieraWest';
-import MerrittIslandNeighborhoods, { TownNeighborhoodsCompared, COCOA_BEACH_NEIGHBORHOODS, SATELLITE_BEACH_NEIGHBORHOODS, INDIALANTIC_NEIGHBORHOODS, VIERA_WEST_NEIGHBORHOODS, INDIAN_HARBOUR_BEACH_NEIGHBORHOODS } from '@/components/MerrittIslandNeighborhoods';
+import MerrittIslandNeighborhoods, { TownNeighborhoodsCompared, COCOA_BEACH_NEIGHBORHOODS, SATELLITE_BEACH_NEIGHBORHOODS, INDIALANTIC_NEIGHBORHOODS, VIERA_WEST_NEIGHBORHOODS, INDIAN_HARBOUR_BEACH_NEIGHBORHOODS, VIERA_NEIGHBORHOODS } from '@/components/MerrittIslandNeighborhoods';
 import LivingOnMerrittIsland, { livingMerrittIslandQa } from '@/components/LivingOnMerrittIsland';
 import { airportFaq } from '@/lib/airports';
 import SoldReportSignup from '@/components/SoldReportSignup';
@@ -1420,6 +1420,9 @@ export default async function CityListingsPage({ params, searchParams: searchPar
         )}
         {citySlug === 'satellite-beach' && propertySlug === 'homes-for-sale' && (
           <TownNeighborhoodsCompared cityName="Satellite Beach" list={SATELLITE_BEACH_NEIGHBORHOODS} asOf={asOf} />
+        )}
+        {citySlug === 'viera' && propertySlug === 'homes-for-sale' && (
+          <TownNeighborhoodsCompared cityName="Viera" list={VIERA_NEIGHBORHOODS} asOf={asOf} showWater={false} />
         )}
         {citySlug === 'indian-harbour-beach' && propertySlug === 'homes-for-sale' && (
           <TownNeighborhoodsCompared cityName="Indian Harbour Beach" list={INDIAN_HARBOUR_BEACH_NEIGHBORHOODS} asOf={asOf} />

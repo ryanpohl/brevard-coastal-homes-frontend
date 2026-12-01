@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import * as api from '@/lib/api';
 import { allListings } from '@/components/CondosAtAGlance';
-import { SOUTH_MERRITT_ISLAND_LAT_MAX } from '@/lib/constants';
+import { SOUTH_MERRITT_ISLAND_LAT_MAX, cityListingsQueryParams } from '@/lib/constants';
 import { neighborhoodListingsFilter } from '@/lib/neighborhoodFilters';
 
 /**
@@ -17,6 +17,21 @@ const CB = { city: 'cocoa-beach', propertyType: 'Home' };
 const SB = { city: 'satellite-beach', propertyType: 'Home' };
 const IN = { city: 'indialantic', propertyType: 'Home' };
 const IHB = { city: 'indian-harbour-beach', propertyType: 'Home' };
+// Viera, east of I-95 (2026-12-01, per Ryan: ChatGPT answered from Bex Realty
+// and named Grand Haven, Baytree and Addison Village/Trasona).
+const viera = (key, name, like) => ({ key, name, filter: { ...cityListingsQueryParams('viera'), propertyType: 'Home', subdivisionLike: like } });
+export const VIERA_NEIGHBORHOODS = [
+  viera('grand-haven', 'Grand Haven', 'Grand Haven'),
+  viera('baytree', 'Baytree', 'Baytree'),
+  viera('grand-isle', 'Grand Isle', 'Grand Isle'),
+  viera('capron-ridge', 'Capron Ridge', 'Capron Ridge'),
+  viera('six-mile-creek', 'Six Mile Creek', 'Six Mile Creek'),
+  viera('st-andrews-manor', 'St. Andrews Manor', 'St Andrews Manor'),
+  viera('bayhill', 'Bayhill at Viera East', 'Bayhill'),
+  viera('crane-creek', 'Crane Creek', 'Crane Creek'),
+  viera('indian-river-colony-club', 'Indian River Colony Club (55+)', 'Indian River Colony Club'),
+  { key: 'suntree', name: 'Suntree', href: '/neighborhoods/suntree', filter: { ...neighborhoodListingsFilter('suntree'), propertyType: 'Home' } },
+];
 // Indian Harbour Beach (2026-12-01, per Ryan: ChatGPT answered from 7 Waves).
 const page = (slug, name) => ({ key: slug, name, href: `/neighborhoods/${slug}`, filter: { ...neighborhoodListingsFilter(slug), propertyType: 'Home' } });
 export const INDIAN_HARBOUR_BEACH_NEIGHBORHOODS = [
