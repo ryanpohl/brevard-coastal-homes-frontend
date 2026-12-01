@@ -1872,6 +1872,46 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
               </>,
             ],
     },
+    'diana-shores': {
+      soldLead: true,
+      name: "Diana Shores",
+      filter: listingsFilterParams,
+      asOf: snapshotUpdated,
+      types: [{ type: 'Home', one: 'home', many: 'homes' }],
+      facts: [
+              <>
+                <strong>A canal-front neighborhood on Merritt Island</strong> (FL 32953) with access to the Banana River:
+                about two-thirds of recent listings and sales were on the water, with seawalls, docks and boat lifts.
+                Homes are mostly 1960s–1970s pool homes of about 1,500–2,300 sq ft, with no mandatory HOA.
+              </>,
+              <>
+                <strong>Schools:</strong> Mila Elementary, Jefferson Middle and Merritt Island High. About 15 minutes to
+                Cocoa Beach and Port Canaveral.
+              </>,
+            ],
+    },
+    'cocoa-isles': {
+      soldLead: true,
+      name: "Cocoa Isles",
+      filter: listingsFilterParams,
+      asOf: snapshotUpdated,
+      types: [
+        { type: 'Home', one: 'home', many: 'homes' },
+        { type: 'Condo', one: 'condo', many: 'condos' },
+      ],
+      facts: [
+              <>
+                <strong>A canal-front neighborhood on the river side of Cocoa Beach</strong> (FL 32931) with access to the
+                Banana River, a few minutes from the beach: about half of recent listings and sales were on the water,
+                with seawalls, docks and boat lifts. Homes date mostly from about 1959 to 1980, many remodeled, at about
+                1,400–3,600 sq ft, with no HOA.
+              </>,
+              <>
+                <strong>Schools:</strong> Roosevelt or Cape View Elementary and Cocoa Beach Jr./Sr. High. Near the Cocoa
+                Beach Country Club, Ron Jon Surf Shop and downtown Cocoa Beach.
+              </>,
+            ],
+    },
     'avalonia': {
       soldLead: true,
       name: "Avalonia",

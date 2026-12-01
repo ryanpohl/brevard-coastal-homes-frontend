@@ -16,7 +16,7 @@ const CB = { city: 'cocoa-beach', propertyType: 'Home' };
 // Cocoa Beach (2026-12-01, per Ryan: ChatGPT named Cocoa Isles, Venetian Way,
 // River Isles and South Cocoa Beach from other sites).
 export const COCOA_BEACH_NEIGHBORHOODS = [
-  { key: 'cocoa-isles', name: 'Cocoa Isles', filter: { ...CB, subdivisionLike: 'Cocoa Isles' } },
+  { key: 'cocoa-isles', name: 'Cocoa Isles', href: '/neighborhoods/cocoa-isles', filter: { ...CB, subdivisionLike: 'Cocoa Isles' } },
   { key: 'venetian-way', name: 'Venetian Way', filter: { ...CB, subdivisionLike: 'Venetian Way' } },
   { key: 'river-isles', name: 'River Isles', filter: { ...CB, subdivisionLike: 'River Isles' } },
   { key: 'avon-by-the-sea', name: 'Avon by the Sea', filter: { ...CB, subdivisionLike: 'Avon By The Sea' } },
@@ -25,7 +25,7 @@ export const COCOA_BEACH_NEIGHBORHOODS = [
   { key: 'yacht-haven', name: 'Yacht Haven', filter: { ...CB, subdivisionLike: 'Yacht Haven' } },
 ];
 export const MERRITT_ISLAND_NEIGHBORHOODS = [
-  { key: 'diana-shores', name: 'Diana Shores', filter: { ...BASE, subdivisionLike: 'Diana Shores' } },
+  { key: 'diana-shores', name: 'Diana Shores', href: '/neighborhoods/diana-shores', filter: { ...BASE, subdivisionLike: 'Diana Shores' } },
   { key: 'catalina-isle', name: 'Catalina Isle Estates', filter: { ...BASE, subdivisionLike: 'Catalina Isle' } },
   { key: 'villa-de-palmas', name: 'Villa de Palmas / Sykes Cove', filter: { ...BASE, subdivisionLike: 'Villa De Palmas' } },
   { key: 'indian-bay', name: 'Indian Bay Estates', filter: { ...BASE, subdivisionLike: 'Indian Bay Estates' } },
