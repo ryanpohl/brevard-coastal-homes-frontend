@@ -1872,6 +1872,41 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
               </>,
             ],
     },
+    'waterway-estates': {
+      soldLead: true,
+      name: "Waterway Estates",
+      filter: listingsFilterParams,
+      asOf: snapshotUpdated,
+      types: [{ type: 'Home', one: 'home', many: 'homes' }],
+      facts: [
+              <>
+                <strong>A canal neighborhood on the river side of Satellite Beach</strong> (FL 32937) with access to the
+                Banana River: about four in five recent listings and sales were canal-front, with seawalls, docks and
+                boat lifts. Homes are mostly 1960s pool homes of about 1,330–2,400 sq ft, with no mandatory HOA.
+              </>,
+              <>
+                <strong>Schools:</strong> Sea Park or Holland Elementary, DeLaura Middle and Satellite High. A few
+                minutes to the beach across A1A.
+              </>,
+            ],
+    },
+    'villa-de-palmas': {
+      soldLead: true,
+      name: "Villa de Palmas",
+      filter: listingsFilterParams,
+      asOf: snapshotUpdated,
+      types: [{ type: 'Home', one: 'home', many: 'homes' }],
+      facts: [
+              <>
+                <strong>Pool homes on Merritt Island</strong> (FL 32953) along Sykes Creek, with canal-front homes in the
+                Sykes Cove section: about two in five recent listings and sales were on the water. Homes date from the
+                late 1960s to the late 1990s, about 1,750–2,950 sq ft; many pay an HOA of about $525–$550 a year.
+              </>,
+              <>
+                <strong>Schools:</strong> Carroll Elementary, Jefferson Middle and Merritt Island High.
+              </>,
+            ],
+    },
     'diana-shores': {
       soldLead: true,
       name: "Diana Shores",

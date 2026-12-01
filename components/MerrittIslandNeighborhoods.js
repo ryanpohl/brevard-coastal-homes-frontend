@@ -83,7 +83,7 @@ export const INDIALANTIC_NEIGHBORHOODS = [
 export const SATELLITE_BEACH_NEIGHBORHOODS = [
   { key: 'tortoise-island', name: 'Tortoise Island', href: '/neighborhoods/tortoise-island', filter: { ...SB, subdivisionLike: 'Tortoise Island' } },
   { key: 'montecito', name: 'Montecito', href: '/neighborhoods/montecito', filter: { ...SB, subdivisionLike: 'Montecito' } },
-  { key: 'waterway-estates', name: 'Waterway Estates', filter: { ...SB, subdivisionLike: 'Waterway Estates' } },
+  { key: 'waterway-estates', name: 'Waterway Estates', href: '/neighborhoods/waterway-estates', filter: { ...SB, subdivisionLike: 'Waterway Estates' } },
   { key: 'michigan-beach', name: 'Michigan Beach', filter: { ...SB, subdivisionLike: 'Michigan Beach' } },
   { key: 'south-patrick-shores', name: 'South Patrick Shores', filter: { ...SB, subdivisionLike: 'South Patrick Shores,S Patrick Shores' } },
   { key: 'eau-gallie-shores', name: 'Eau Gallie Shores', filter: { ...SB, subdivisionLike: 'Eau Gallie Shores' } },
@@ -104,7 +104,7 @@ export const COCOA_BEACH_NEIGHBORHOODS = [
 export const MERRITT_ISLAND_NEIGHBORHOODS = [
   { key: 'diana-shores', name: 'Diana Shores', href: '/neighborhoods/diana-shores', filter: { ...BASE, subdivisionLike: 'Diana Shores' } },
   { key: 'catalina-isle', name: 'Catalina Isle Estates', filter: { ...BASE, subdivisionLike: 'Catalina Isle' } },
-  { key: 'villa-de-palmas', name: 'Villa de Palmas / Sykes Cove', filter: { ...BASE, subdivisionLike: 'Villa De Palmas' } },
+  { key: 'villa-de-palmas', name: 'Villa de Palmas / Sykes Cove', href: '/neighborhoods/villa-de-palmas', filter: { ...BASE, subdivisionLike: 'Villa De Palmas' } },
   { key: 'indian-bay', name: 'Indian Bay Estates', filter: { ...BASE, subdivisionLike: 'Indian Bay Estates' } },
   { key: 'merritt-ridge', name: 'Merritt Ridge', filter: { ...BASE, subdivisionLike: 'Merritt Ridge' } },
   {
