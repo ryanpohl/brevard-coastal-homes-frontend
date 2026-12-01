@@ -62,6 +62,8 @@ import LivingInVieraWest, { livingVieraWestQa } from '@/components/LivingInViera
 import MerrittIslandNeighborhoods, { TownNeighborhoodsCompared, COCOA_BEACH_NEIGHBORHOODS, SATELLITE_BEACH_NEIGHBORHOODS, INDIALANTIC_NEIGHBORHOODS, VIERA_WEST_NEIGHBORHOODS, INDIAN_HARBOUR_BEACH_NEIGHBORHOODS, VIERA_NEIGHBORHOODS } from '@/components/MerrittIslandNeighborhoods';
 import LivingOnMerrittIsland, { livingMerrittIslandQa } from '@/components/LivingOnMerrittIsland';
 import LivingInSatelliteBeach, { livingSatelliteBeachQa } from '@/components/LivingInSatelliteBeach';
+import LivingInIndialantic, { livingIndialanticQa } from '@/components/LivingInIndialantic';
+import LivingInIndianHarbourBeach, { livingIndianHarbourBeachQa } from '@/components/LivingInIndianHarbourBeach';
 import { airportFaq } from '@/lib/airports';
 import SoldReportSignup from '@/components/SoldReportSignup';
 import LivingInCapeCanaveral, { TO_COVE_MI, livingCapeCanaveralQa } from '@/components/LivingInCapeCanaveral';
@@ -1064,7 +1066,11 @@ export default async function CityListingsPage({ params, searchParams: searchPar
               ? livingMerrittIslandQa()
               : citySlug === 'satellite-beach' && propertySlug === 'homes-for-sale'
                 ? livingSatelliteBeachQa()
-                : [];
+                : citySlug === 'indialantic' && propertySlug === 'homes-for-sale'
+                  ? livingIndialanticQa()
+                  : citySlug === 'indian-harbour-beach' && propertySlug === 'homes-for-sale'
+                    ? livingIndianHarbourBeachQa()
+                    : [];
   const COVERED_BY_LIVING =
     citySlug === 'melbourne-beach' && propertySlug === 'homes-for-sale'
       ? ['What flood zones are in Melbourne Beach?', 'Is Melbourne Beach on a barrier island?']
@@ -1431,9 +1437,11 @@ export default async function CityListingsPage({ params, searchParams: searchPar
         {citySlug === 'indian-harbour-beach' && propertySlug === 'homes-for-sale' && (
           <TownNeighborhoodsCompared cityName="Indian Harbour Beach" list={INDIAN_HARBOUR_BEACH_NEIGHBORHOODS} asOf={asOf} />
         )}
+        {citySlug === 'indian-harbour-beach' && propertySlug === 'homes-for-sale' && <LivingInIndianHarbourBeach />}
         {citySlug === 'indialantic' && propertySlug === 'homes-for-sale' && (
           <TownNeighborhoodsCompared cityName="Indialantic" list={INDIALANTIC_NEIGHBORHOODS} asOf={asOf} />
         )}
+        {citySlug === 'indialantic' && propertySlug === 'homes-for-sale' && <LivingInIndialantic />}
         {/* Relocation guide as a gentle pop-up offer (2026-10-13) — PageEmailPrompt.js. */}
         {GUIDE_TOWNS[citySlug] && <PageEmailPrompt townSlug={citySlug} townName={GUIDE_TOWNS[citySlug]} />}
       </div>
