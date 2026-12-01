@@ -1872,6 +1872,45 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
               </>,
             ],
     },
+    'catalina-isle': {
+      soldLead: true,
+      name: "Catalina Isle Estates",
+      filter: listingsFilterParams,
+      asOf: snapshotUpdated,
+      types: [{ type: 'Home', one: 'home', many: 'homes' }],
+      facts: [
+              <>
+                <strong>A 1960s canal neighborhood on Merritt Island</strong> (FL 32953): a little over half of recent
+                listings and sales were canal-front, with docks and boat lifts on canals off Sykes Creek. Homes are about
+                1,200–1,900 sq ft, with no mandatory HOA, among the more affordable waterfront homes on the island.
+              </>,
+              <>
+                <strong>Schools:</strong> Audubon Elementary, Jefferson Middle and Merritt Island High.
+              </>,
+            ],
+    },
+    'indialantic-by-the-sea': {
+      soldLead: true,
+      name: "Indialantic by the Sea",
+      filter: listingsFilterParams,
+      asOf: snapshotUpdated,
+      types: [
+        { type: 'Home', one: 'home', many: 'homes' },
+        { type: 'Condo', one: 'condo', many: 'condos' },
+      ],
+      facts: [
+              <>
+                <strong>The original, walkable town grid of Indialantic</strong> (FL 32903) between the river and the
+                ocean around 5th Avenue: a short walk or bike ride to the beach, the Indialantic Boardwalk and the
+                restaurants on 5th and Miramar. Homes range from 1950s beach cottages to new construction; most have no
+                HOA.
+              </>,
+              <>
+                <strong>Schools:</strong> Indialantic Elementary, Hoover Middle and Melbourne High. About 10 minutes to
+                downtown Melbourne and Holmes Regional Medical Center.
+              </>,
+            ],
+    },
     'waterway-estates': {
       soldLead: true,
       name: "Waterway Estates",

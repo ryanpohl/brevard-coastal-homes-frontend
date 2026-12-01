@@ -67,7 +67,7 @@ export const VIERA_WEST_NEIGHBORHOODS = [
 // Indialantic (2026-12-01, per Ryan: ChatGPT named Indialantic by the Sea,
 // Ocean Side Village, Rio Villa, Highland Groves and The Sanctuary from 7 Waves).
 export const INDIALANTIC_NEIGHBORHOODS = [
-  { key: 'indialantic-by-the-sea', name: 'Indialantic by the Sea', filter: { ...IN, subdivisionLike: 'Indialantic By The Sea' } },
+  { key: 'indialantic-by-the-sea', name: 'Indialantic by the Sea', href: '/neighborhoods/indialantic-by-the-sea', filter: { ...IN, subdivisionLike: 'Indialantic By The Sea' } },
   { key: 'rio-villa', name: 'Rio Villa', filter: { ...IN, subdivisionLike: 'Rio Villa' } },
   { key: 'oceanside-village', name: 'Ocean Side Village', filter: { ...IN, subdivisionLike: 'Oceanside Village,Ocean Side Village' } },
   { key: 'sanctuary', name: 'The Sanctuary', filter: { ...IN, subdivisionLike: 'Sanctuary' } },
@@ -103,7 +103,7 @@ export const COCOA_BEACH_NEIGHBORHOODS = [
 ];
 export const MERRITT_ISLAND_NEIGHBORHOODS = [
   { key: 'diana-shores', name: 'Diana Shores', href: '/neighborhoods/diana-shores', filter: { ...BASE, subdivisionLike: 'Diana Shores' } },
-  { key: 'catalina-isle', name: 'Catalina Isle Estates', filter: { ...BASE, subdivisionLike: 'Catalina Isle' } },
+  { key: 'catalina-isle', name: 'Catalina Isle Estates', href: '/neighborhoods/catalina-isle', filter: { ...BASE, subdivisionLike: 'Catalina Isle' } },
   { key: 'villa-de-palmas', name: 'Villa de Palmas / Sykes Cove', href: '/neighborhoods/villa-de-palmas', filter: { ...BASE, subdivisionLike: 'Villa De Palmas' } },
   { key: 'indian-bay', name: 'Indian Bay Estates', filter: { ...BASE, subdivisionLike: 'Indian Bay Estates' } },
   { key: 'merritt-ridge', name: 'Merritt Ridge', filter: { ...BASE, subdivisionLike: 'Merritt Ridge' } },
