@@ -16,6 +16,19 @@ const BASE = { city: 'merritt-island', propertyType: 'Home' };
 const CB = { city: 'cocoa-beach', propertyType: 'Home' };
 const SB = { city: 'satellite-beach', propertyType: 'Home' };
 const IN = { city: 'indialantic', propertyType: 'Home' };
+const IHB = { city: 'indian-harbour-beach', propertyType: 'Home' };
+// Indian Harbour Beach (2026-12-01, per Ryan: ChatGPT answered from 7 Waves).
+const page = (slug, name) => ({ key: slug, name, href: `/neighborhoods/${slug}`, filter: { ...neighborhoodListingsFilter(slug), propertyType: 'Home' } });
+export const INDIAN_HARBOUR_BEACH_NEIGHBORHOODS = [
+  page('lansing-island', 'Lansing Island'),
+  page('harbour-isles', 'Harbour Isles'),
+  page('harbour-lights', 'Harbour Lights'),
+  { key: 'golden-beach-estates', name: 'Golden Beach Estates', filter: { ...IHB, subdivisionLike: 'Golden Beach Estates' } },
+  { key: 'seacoast-shores', name: 'Seacoast Shores', filter: { ...IHB, subdivisionLike: 'Seacoast Shores' } },
+  { key: 'martesia', name: 'Martesia', filter: { ...IHB, subdivisionLike: 'Martesia' } },
+  { key: 'windward-cove', name: 'Windward Cove', filter: { ...IHB, subdivisionLike: 'Windward Cove' } },
+  { key: 'bay-village', name: 'Bay Village', filter: { ...IHB, subdivisionLike: 'Bay Village' } },
+];
 // Viera West (2026-12-01, per Ryan): our own neighborhood pages, by price.
 // Homes and villas (villas are listed as condos), so Avalonia and Pangea Park count.
 const vw = (slug, name) => ({ key: slug, name, href: `/neighborhoods/${slug}`, filter: { ...neighborhoodListingsFilter(slug), propertyType: 'Home,Condo' } });
