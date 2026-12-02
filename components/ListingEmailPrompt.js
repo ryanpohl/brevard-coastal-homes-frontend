@@ -38,6 +38,13 @@ import { promptAllowed, promptForced, snoozePrompts, watchExitIntent } from '@/l
 // (always a first visit) never sees it. The closable box still shows on the
 // 3rd listing. ?signupbox=required forces the required box (testing).
 const REQUIRED_AT = 6;
+// Once per 12 hours (2026-12-02, per Ryan: it showed on every listing after
+// the 6th). The required box shows on the 6th different listing viewed within
+// 12 hours; after it shows, the visitor can go back and keep browsing for the
+// rest of that 12 hours, and the count starts over: the next day it shows
+// again on their 6th listing.
+const REQUIRED_WINDOW_MS = 12 * 60 * 60 * 1000;
+const REQUIRED_SHOWN_KEY = 'bch-required-shown-at';
 const GATE_KEY = 'bch-signup-box-step';
 const SESSION_KEY = 'bch-session-listings';
 
@@ -96,6 +103,15 @@ function writeJson(key, value) {
   }
 }
 
+// Different listings viewed in the last 12 hours, counting only views since
+// the required box last showed.
+function recentViewsForRequired() {
+  const now = Date.now();
+  const shownAt = Number(readJson(REQUIRED_SHOWN_KEY, 0)) || 0;
+  const since = Math.max(now - REQUIRED_WINDOW_MS, shownAt);
+  return { count: readJson(VIEWS_KEY, []).filter((v) => v && v.t > since).length, shownAt, now };
+}
+
 // Records this listing view; returns how many different listings were viewed in the window.
 function countView(listingId) {
   const now = Date.now();
@@ -126,7 +142,10 @@ export default function ListingEmailPrompt({ listingId, address, status }) {
     const shown = Number(readJson(GATE_KEY, 0)) || 0;
     const step = nextGateStep(viewed < shown ? 0 : shown);
     const eligible = !signedUp && !isWatchedHome(listingId) && inSession >= 2;
-    if (requiredForced() || (eligible && viewed >= REQUIRED_AT)) {
+    const recent = recentViewsForRequired();
+    const requiredDue = eligible && recent.count >= REQUIRED_AT && recent.now - recent.shownAt >= REQUIRED_WINDOW_MS;
+    if (requiredForced() || requiredDue) {
+      if (!requiredForced()) writeJson(REQUIRED_SHOWN_KEY, recent.now);
       const t = setTimeout(() => {
         setRequired(true);
         setGate(true);
