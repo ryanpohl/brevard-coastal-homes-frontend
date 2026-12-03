@@ -150,6 +150,20 @@ export default async function ListingDetailPage({ params }) {
   const community = listingCommunity(listing, neighborhoods);
   const cityArea = listingCityArea(listing);
   const crumbCitySlug = community?.citySlug || cityArea?.slug;
+  // New listings like this one (2026-12-03, per Ryan): a signup-box signup
+  // also starts alerts for similar homes in this community or town, the same
+  // alert the /alerts/similar page creates.
+  const similarBand = similarHomesBand(listing);
+  const similarArea = community || cityArea;
+  const similarAlert =
+    similarBand && similarArea
+      ? {
+          label: `${similarBand.bedsLabel}${similarArea.name} ${similarBand.noun}, ${shortPrice(similarBand.priceMin)}–${shortPrice(similarBand.priceMax)}`,
+          pagePath: similarArea.path,
+          filter: { ...similarArea.filter, ...similarBand.filter },
+          areaName: similarArea.name,
+        }
+      : null;
   const crumbCity = cities.find((c) => c.slug === crumbCitySlug);
   const breadcrumbs = [
     { name: 'Home', href: '/' },
@@ -558,6 +572,7 @@ export default async function ListingDetailPage({ params }) {
         {/* Rendered on every listing so sold homes count toward the 3 views;
             it only ever shows on Active / Pending homes. */}
         <ListingEmailPrompt
+          similarAlert={similarAlert}
           listingId={listing.id}
           address={listing.address}
           status={listing.statusLabel === 'Contingent' ? 'Contingent' : listing.status}

@@ -121,7 +121,7 @@ function countView(listingId) {
   return views.length;
 }
 
-export default function ListingEmailPrompt({ listingId, address, status }) {
+export default function ListingEmailPrompt({ listingId, address, status, similarAlert = null }) {
   const { user, promptSignIn } = useAuth();
   const [show, setShow] = useState(false);
   const [exit, setExit] = useState(false);
@@ -202,7 +202,8 @@ export default function ListingEmailPrompt({ listingId, address, status }) {
     e.preventDefault();
     setState({ sending: true, error: '', done: false });
     try {
-      await api.watchHome(listingId, email.trim(), required ? 'signup_box_required' : gate ? 'signup_box' : 'email_prompt');
+      const similar = gate && similarAlert ? { label: similarAlert.label, pagePath: similarAlert.pagePath, filter: similarAlert.filter } : null;
+      await api.watchHome(listingId, email.trim(), required ? 'signup_box_required' : gate ? 'signup_box' : 'email_prompt', similar);
       rememberAlertEmail(email);
       rememberWatchedHome(listingId);
       setState({ sending: false, error: '', done: true });
@@ -242,12 +243,21 @@ export default function ListingEmailPrompt({ listingId, address, status }) {
             <form onSubmit={submit}>
               <div className="email-prompt__kicker">Free signup</div>
               <div className="email-prompt__title">
-                {required ? 'Sign up free to keep browsing' : 'Be the First to Know When the Price Drops'}
+                {required ? 'Sign up free to keep browsing' : similarAlert ? 'Be the First to Know About New Listings' : 'Be the First to Know When the Price Drops'}
               </div>
               {/* Benefit lines (2026-12-03, per Ryan's example from another
                   site): what signing up gets them. Only what the site does
                   today: home alerts, the report, and one-tap bells. */}
               <ul className="signup-box__benefits">
+                {similarAlert && (
+                  <li>
+                    <span aria-hidden="true">🏠</span>
+                    <span>
+                      <strong>New listings like this one</strong> &mdash; new {similarAlert.label.replace(/,.*$/, '')} the day
+                      they hit the market
+                    </span>
+                  </li>
+                )}
                 <li>
                   <span aria-hidden="true">📉</span>
                   <span>
@@ -259,12 +269,6 @@ export default function ListingEmailPrompt({ listingId, address, status }) {
                   <span aria-hidden="true">📄</span>
                   <span>
                     <strong>The full property report</strong> &mdash; taxes, HOA, lot size and schools, in your inbox
-                  </span>
-                </li>
-                <li>
-                  <span aria-hidden="true">🔔</span>
-                  <span>
-                    <strong>One-tap alerts on any home</strong> &mdash; tap the bell on any listing to follow it too
                   </span>
                 </li>
               </ul>
