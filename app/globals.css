@@ -3846,3 +3846,8 @@ body.signup-required .mobile-contact-bar {
    (.faq-item, + / − on the right); the question stays an h3. */
 .qa-acc { margin-top: 4px; }
 .qa-acc__item h3 { font: inherit; margin: 0; color: inherit; }
+
+/* Signup box benefit lines (2026-12-03). */
+.signup-box__benefits { list-style: none; margin: 4px 0 10px; padding: 0; display: grid; gap: 8px; }
+.signup-box__benefits li { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; line-height: 1.45; color: var(--color-ink); text-align: left; }
+.signup-box__benefits li > span:first-child { flex: none; font-size: 18px; line-height: 1.2; }

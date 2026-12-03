@@ -241,14 +241,34 @@ export default function ListingEmailPrompt({ listingId, address, status }) {
           ) : (
             <form onSubmit={submit}>
               <div className="email-prompt__kicker">Free signup</div>
-              <div className="email-prompt__title">{required ? 'Sign up free to keep browsing' : 'Don’t miss the right home'}</div>
-              <p className="email-prompt__text">
-                {required
-                  ? 'Enter your email to keep viewing homes. '
-                  : 'Sign up with just your email. '}
-                We&rsquo;ll send you the full report on {address} (taxes, HOA, lot size, schools) and let you know{' '}
-                {underContract ? 'if it comes back on the market' : 'the moment its price drops or it goes under contract'}.
-              </p>
+              <div className="email-prompt__title">
+                {required ? 'Sign up free to keep browsing' : 'Be the First to Know When the Price Drops'}
+              </div>
+              {/* Benefit lines (2026-12-03, per Ryan's example from another
+                  site): what signing up gets them. Only what the site does
+                  today: home alerts, the report, and one-tap bells. */}
+              <ul className="signup-box__benefits">
+                <li>
+                  <span aria-hidden="true">📉</span>
+                  <span>
+                    <strong>Price drop and status alerts</strong> &mdash; the moment {address.split(',')[0]}{' '}
+                    {underContract ? 'comes back on the market' : 'drops its price or goes under contract'}
+                  </span>
+                </li>
+                <li>
+                  <span aria-hidden="true">📄</span>
+                  <span>
+                    <strong>The full property report</strong> &mdash; taxes, HOA, lot size and schools, in your inbox
+                  </span>
+                </li>
+                <li>
+                  <span aria-hidden="true">🔔</span>
+                  <span>
+                    <strong>One-tap alerts on any home</strong> &mdash; tap the bell on any listing to follow it too
+                  </span>
+                </li>
+              </ul>
+              {required && <p className="email-prompt__text">Enter your email to keep viewing homes.</p>}
               <div className="email-prompt__row">
                 <input
                   type="email"
@@ -285,7 +305,7 @@ export default function ListingEmailPrompt({ listingId, address, status }) {
                 </p>
               ) : (
                 <button type="button" className="signup-box__continue" onClick={dismiss}>
-                  Continue browsing
+                  No thanks
                 </button>
               )}
             </form>

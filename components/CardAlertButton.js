@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom';
 import { useAuth } from '@/lib/auth-context';
 import * as api from '@/lib/api';
 import { useFavoriteIds } from '@/lib/favoriteIds';
-import { forgetWatchedHome, isWatchedHome, rememberAlertEmail, rememberWatchedHome, rememberedAlertEmail } from '@/lib/alertMemory';
+import { forgetAlertEmail, forgetWatchedHome, isWatchedHome, rememberAlertEmail, rememberWatchedHome, rememberedAlertEmail } from '@/lib/alertMemory';
 
 /**
  * 🔔 button on each listing card, next to the heart (2026-10-10, per Ryan):
@@ -118,7 +118,31 @@ export default function CardAlertButton({ listing, large = false }) {
     }
   }
 
-  async function subscribe(address) {
+  // "Use a different email" on the one-tap confirmation (2026-12-03, per
+  // Ryan): undoes the alert under the remembered email, forgets that email on
+  // this device and asks for another one.
+  async function switchEmail(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    const from = stopOffer?.switchFrom;
+    setStopOffer(null);
+    setToast('');
+    if (from) {
+      try {
+        await api.stopWatchingHome(listing.id, from);
+      } catch {
+        // Already stopped or never saved: nothing to undo.
+      }
+    }
+    forgetAlertEmail();
+    forgetWatchedHome(listing.id);
+    setWatching(false);
+    setEmail('');
+    setState({ sending: false, error: '' });
+    setPopup(true);
+  }
+
+  async function subscribe(address, remembered = false) {
     setState({ sending: true, error: '' });
     try {
       await api.watchHome(listing.id, address, large ? 'photo_bell' : 'card_bell');
@@ -127,7 +151,7 @@ export default function CardAlertButton({ listing, large = false }) {
       setWatching(true);
       setPopup(false);
       setState({ sending: false, error: '' });
-      showToast(`🔔 Watching ${shortAddress(listing.address)} — alerts go to ${address}`);
+      showToast(`🔔 Watching ${shortAddress(listing.address)} — alerts go to ${address}`, remembered ? { switchFrom: address } : null);
     } catch (err) {
       setState({ sending: false, error: err.message || 'Something went wrong. Please try again.' });
       setPopup(true);
@@ -146,7 +170,7 @@ export default function CardAlertButton({ listing, large = false }) {
     }
     const known = user?.email || rememberedAlertEmail();
     if (known) {
-      subscribe(known);
+      subscribe(known, !user);
       return;
     }
     setEmail('');
@@ -229,11 +253,15 @@ export default function CardAlertButton({ listing, large = false }) {
         createPortal(
           <div className="card-alert-toast" role="status" onClick={(e) => e.stopPropagation()}>
             {toast}
-            {stopOffer && (
+            {stopOffer?.switchFrom ? (
+              <button type="button" className="card-alert-toast__action" onClick={switchEmail}>
+                Use a different email
+              </button>
+            ) : stopOffer ? (
               <button type="button" className="card-alert-toast__action" onClick={stopAlerts}>
                 Stop alerts
               </button>
-            )}
+            ) : null}
           </div>,
           document.body
         )}
