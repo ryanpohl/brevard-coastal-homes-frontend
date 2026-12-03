@@ -339,7 +339,7 @@ export default async function ListingDetailPage({ params }) {
             <div style={{ position: 'absolute', top: 14, right: 14, display: 'flex', gap: 8 }}>
               <ShareHomeButton listingId={listing.id} address={listing.address} size={44} />
               {/* Price-drop bell, same as the listing cards (2026-10-29, per Ryan) — not on sold or off-market homes. */}
-              {(listing.status === 'Active' || listing.status === 'Pending') && <CardAlertButton listing={listing} large />}
+              {(listing.status === 'Active' || listing.status === 'Pending') && <CardAlertButton listing={listing} large similarAlert={similarAlert} />}
               <FavoriteButton
                 listingId={listing.id}
                 initialFavorited={listing.isFavorited}

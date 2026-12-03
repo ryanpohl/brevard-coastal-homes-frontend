@@ -6,6 +6,22 @@ import { useAuth } from '@/lib/auth-context';
 import * as api from '@/lib/api';
 import { useFavoriteIds } from '@/lib/favoriteIds';
 import { forgetAlertEmail, forgetWatchedHome, isWatchedHome, rememberAlertEmail, rememberWatchedHome, rememberedAlertEmail } from '@/lib/alertMemory';
+import { similarHomesBand, shortPrice } from '@/lib/similarHomes';
+
+// New listings like this one from the bell too (2026-12-03, per Ryan). The
+// listing page passes its community-level alert; cards use the home's town
+// (the special Viera / Viera West areas and Melbourne Beach have their own
+// filters, so cards there skip it).
+function cardSimilarAlert(listing) {
+  const band = similarHomesBand(listing);
+  const city = listing.city;
+  if (!band || !city?.slug || ['viera', 'viera-west', 'melbourne-beach'].includes(city.slug)) return null;
+  return {
+    label: `${band.bedsLabel}${city.name} ${band.noun}, ${shortPrice(band.priceMin)}–${shortPrice(band.priceMax)}`,
+    pagePath: `/${city.slug}`,
+    filter: { city: city.slug, ...band.filter },
+  };
+}
 
 /**
  * 🔔 button on each listing card, next to the heart (2026-10-10, per Ryan):
@@ -31,7 +47,7 @@ function shortAddress(address) {
 
 // `large` (2026-10-29, per Ryan): the bigger round bell on a listing
 // page's photo, next to the share icon and heart — same signup.
-export default function CardAlertButton({ listing, large = false }) {
+export default function CardAlertButton({ listing, large = false, similarAlert = null }) {
   const { user } = useAuth();
   const favoriteIds = useFavoriteIds();
   const [watching, setWatching] = useState(false);
@@ -145,7 +161,8 @@ export default function CardAlertButton({ listing, large = false }) {
   async function subscribe(address, remembered = false) {
     setState({ sending: true, error: '' });
     try {
-      await api.watchHome(listing.id, address, large ? 'photo_bell' : 'card_bell');
+      const sim = similarAlert || cardSimilarAlert(listing);
+      await api.watchHome(listing.id, address, large ? 'photo_bell' : 'card_bell', sim ? { label: sim.label, pagePath: sim.pagePath, filter: sim.filter } : null);
       rememberAlertEmail(address);
       rememberWatchedHome(listing.id);
       setWatching(true);
@@ -229,6 +246,10 @@ export default function CardAlertButton({ listing, large = false }) {
                 {underContract
                   ? 'if it comes back on the market or when it sells.'
                   : 'if the price drops, it goes under contract, or it sells.'}{' '}
+                {(() => {
+                  const sim = similarAlert || cardSimilarAlert(listing);
+                  return sim ? <>You&rsquo;ll also get new {sim.label.replace(/,.*$/, '')} the day they hit the market. </> : null;
+                })()}
                 No account needed &mdash; unsubscribe anytime.
               </p>
               <input
