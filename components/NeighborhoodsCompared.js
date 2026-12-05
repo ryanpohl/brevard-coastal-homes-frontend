@@ -22,11 +22,10 @@ export const MELBOURNE_BEACH_NEIGHBORHOODS = [
   { slug: 'crystal-lakes', publix: 8.2, inlet: 8.9, name: 'Crystal Lakes', setting: 'Canals and riverfront', bestFor: 'Boaters: deepwater canals to the Indian River, beach access across A1A' },
   { slug: 'melbourne-shores', publix: 9.9, inlet: 7.2, name: 'Melbourne Shores', setting: 'Ocean to river', bestFor: 'A private ocean park plus a river park with a fishing pier and boat ramp' },
   { slug: 'floridana-beach', publix: 11.5, inlet: 5.6, name: 'Floridana Beach', setting: 'River to ocean', bestFor: 'A quiet, residential street grid with deeded beach access' },
-  // Island Shores (2026-12-01, per Ryan: ChatGPT recommends it); no page of
-  // its own, so it has its own filter and no link.
+  // Island Shores (2026-12-01, per Ryan: ChatGPT recommends it); its own
+  // page since 2026-12-05.
   {
     slug: 'island-shores',
-    noPage: true,
     filter: { city: 'melbourne-beach', subdivisionLike: 'Island Shores' },
     publix: 1.4,
     inlet: 15.8,

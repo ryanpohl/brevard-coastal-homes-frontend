@@ -65,7 +65,9 @@ export default async function CommunityAtAGlance({ name, filter, asOf, types, fa
   const dollars = (n) => `$${Math.round(n).toLocaleString('en-US')}`;
   const soldLine =
     soldLead && sold?.count >= 3 && sold.medianPrice
-      ? `${sold.count} ${name} homes sold in the past 12 months, at a median of ${dollars(sold.medianPrice)}, so homes here sell quickly; the homes listed for sale here are current as of ${asOf}.`
+      ? rows.length
+        ? `${sold.count} ${name} homes sold in the past 12 months, at a median of ${dollars(sold.medianPrice)}, so homes here sell quickly; the homes listed for sale here are current as of ${asOf}.`
+        : `${sold.count} ${name} homes sold in the past 12 months, at a median of ${dollars(sold.medianPrice)}; none are listed for sale as of ${asOf}, so new listings here go quickly.`
       : null;
 
   return (

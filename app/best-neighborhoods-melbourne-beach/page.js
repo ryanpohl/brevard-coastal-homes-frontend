@@ -61,6 +61,12 @@ const PICKS = [
     why: 'Canal-front and riverfront homes with deep-water canals to the Indian River, and beach access across A1A.',
   },
   {
+    label: 'Best for walking to the beach and town',
+    slug: 'island-shores',
+    name: 'Island Shores',
+    why: 'Single-family homes on big lots between US 192 and Ocean Avenue, most with no HOA, a few blocks from the beach and a short bike or golf-cart ride to Ryckman Park, the pier and the restaurants on Ocean Avenue.',
+  },
+  {
     label: 'Best for a quieter beach life',
     slug: 'floridana-beach',
     name: 'Floridana Beach',
@@ -71,7 +77,7 @@ const PICKS = [
 const FAQ_ITEMS = [
   {
     q: 'What is the best neighborhood in Melbourne Beach, FL?',
-    a: 'It depends on what you want. Aquarina is the best all-around choice for most buyers: gated, ocean to river, with golf and a beach club and homes from condos to riverfront estates. Harbor Island Beach Club is best for newer homes with a beach club closer to town, Beach Woods is the best gated value, and Sunnyland Beach and Crystal Lakes are best for boaters. The table on this page shows current prices and recent sales for each, live from the MLS.',
+    a: 'It depends on what you want. Aquarina is the best all-around choice for most buyers: gated, ocean to river, with golf and a beach club and homes from condos to riverfront estates. Harbor Island Beach Club is best for newer homes with a beach club closer to town, Island Shores is best for walking to the beach and town without an HOA, Beach Woods is the best gated value, and Sunnyland Beach and Crystal Lakes are best for boaters. The table on this page shows current prices and recent sales for each, live from the MLS.',
   },
   {
     q: 'What are the gated communities in Melbourne Beach?',

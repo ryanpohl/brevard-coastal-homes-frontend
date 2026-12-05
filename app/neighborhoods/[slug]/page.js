@@ -1924,6 +1924,24 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
               </>,
             ],
     },
+    'island-shores': {
+      soldLead: true,
+      name: "Island Shores",
+      filter: listingsFilterParams,
+      asOf: snapshotUpdated,
+      types: [{ type: 'Home', one: 'home', many: 'homes' }],
+      facts: [
+              <>
+                <strong>Single-family homes on big lots near the center of Melbourne Beach</strong> (FL 32951), between
+                US 192 and Ocean Avenue: mostly 1950s&ndash;1970s pool homes of about 1,250&ndash;2,700 sq ft on lots of a
+                third to half an acre, plus a few new homes. A few blocks to the beach; most homes have no mandatory HOA.
+              </>,
+              <>
+                <strong>Schools:</strong> Gemini Elementary, Hoover Middle and Melbourne High. About 1.4 miles to the
+                Publix in Indialantic and a short ride to Ryckman Park, the pier and Ocean Avenue.
+              </>,
+            ],
+    },
     'waterway-estates': {
       soldLead: true,
       name: "Waterway Estates",
