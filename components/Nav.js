@@ -1,5 +1,6 @@
 'use client';
 
+import TextQrButton from '@/components/TextQrButton';
 import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -314,7 +315,7 @@ export default function Nav({ cities = [], neighborhoods = [] }) {
           borderBottom: '1px solid var(--color-border-light)',
         }}
       >
-        Showings &amp; Questions: Call or Text{' '}
+        Showings &amp; Questions: Call or <TextQrButton place="header">Text</TextQrButton>{' '}
         <a href="tel:+13213507661" style={{ color: 'inherit', textDecoration: 'none' }}>
           321-350-7661
         </a>

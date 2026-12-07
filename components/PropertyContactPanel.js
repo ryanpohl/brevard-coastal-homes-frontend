@@ -1,5 +1,6 @@
 'use client';
 
+import TextQrButton from '@/components/TextQrButton';
 import { useEffect, useMemo, useState } from 'react';
 import { useAuth } from '@/lib/auth-context';
 import * as api from '@/lib/api';
@@ -320,7 +321,7 @@ function RequestShowingForm({ listingId, listingAddress, dateOptions, user, form
         <span style={{ fontSize: 11, color: 'var(--color-muted-light)', letterSpacing: 1, textTransform: 'uppercase' }}>Or</span>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, fontSize: 14, color: 'var(--color-ink)' }}>
           <span style={{ fontWeight: 700, fontSize: 15 }}>Set Up by Phone</span>
-          <span style={{ color: 'var(--color-muted)', fontSize: 12 }}>(Call or Text)</span>
+          <span style={{ color: 'var(--color-muted)', fontSize: 12 }}>(Call or <TextQrButton place="showing_panel">Text</TextQrButton>)</span>
           <a href="tel:+13213507661" style={{ fontWeight: 700, color: 'var(--color-gold-text)', textDecoration: 'none' }}>321-350-7661</a>
         </div>
       </div>

@@ -14,7 +14,7 @@ const PHONE = '+13213507661';
 export const CONTACT_PHONE = PHONE;
 const DEFAULT_MESSAGE = 'Hi Ryan, I found your website and have a real estate question.';
 
-const MessageContext = createContext({ message: DEFAULT_MESSAGE, setMessage: () => {} });
+export const MessageContext = createContext({ message: DEFAULT_MESSAGE, setMessage: () => {} });
 
 export function ContactBarProvider({ children }) {
   const [message, setMessage] = useState(DEFAULT_MESSAGE);
