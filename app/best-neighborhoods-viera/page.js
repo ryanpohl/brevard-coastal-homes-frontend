@@ -134,7 +134,8 @@ export default function BestNeighborhoodsVieraPage() {
 
       <p style={{ fontSize: 16, lineHeight: 1.6, margin: '20px 0 28px' }}>
         See all <Link href="/viera-west/homes-for-sale">Viera West homes for sale</Link> and{' '}
-        <Link href="/viera/homes-for-sale">Viera homes for sale</Link>, or compare Viera with the beach towns in our{' '}
+        <Link href="/viera/homes-for-sale">Viera homes for sale</Link>, the{' '}
+        <Link href="/best-neighborhoods-melbourne">best neighborhoods in Melbourne</Link>, or compare Viera with the beach towns in our{' '}
         <Link href="/moving-to-brevard">Moving to Brevard County guide</Link>. Questions about a neighborhood or a
         builder? Call or text Ryan Pohl at <a href="tel:+13213507661">321-350-7661</a>.
       </p>

@@ -78,7 +78,7 @@ const FITS = [
   ['Commute to Kennedy Space Center', [['Merritt Island', '/merritt-island'], ['Rockledge', '/rockledge']]],
   ['Commute to the Melbourne tech corridor', [['Melbourne', '/melbourne'], ['Viera', '/viera'], ['Indialantic', '/indialantic']]],
   ['Oceanfront condo or second home', [['Cocoa Beach', '/cocoa-beach/condos-for-sale'], ['Cape Canaveral', '/cape-canaveral/condos-for-sale'], ['Satellite Beach', '/satellite-beach/condos-for-sale']]],
-  ['Most home for the money', [['Melbourne', '/melbourne'], ['Rockledge', '/rockledge']]],
+  ['Most home for the money', [['Melbourne', '/melbourne'], ['Rockledge', '/rockledge'], ['best Melbourne neighborhoods', '/best-neighborhoods-melbourne']]],
 ];
 
 const MIN_SALES = 5;

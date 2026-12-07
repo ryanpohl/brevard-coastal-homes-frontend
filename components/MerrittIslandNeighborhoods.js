@@ -127,7 +127,7 @@ export default function MerrittIslandNeighborhoods({ asOf }) {
   return <TownNeighborhoodsCompared cityName="Merritt Island" list={MERRITT_ISLAND_NEIGHBORHOODS} asOf={asOf} />;
 }
 
-export async function TownNeighborhoodsCompared({ cityName, list, asOf, showWater = true, bestHref }) {
+export async function TownNeighborhoodsCompared({ cityName, list, asOf, showWater = true, bestHref, heading, lead, minRows = 3 }) {
   const headingId = `${cityName.toLowerCase().replace(/[^a-z]+/g, '-')}-neighborhoods-heading`;
   // A few at a time (2026-12-01): 15 neighborhoods at once timed some out.
   const inBatches = async (items, fn, size = 4) => {
@@ -162,15 +162,15 @@ export async function TownNeighborhoodsCompared({ cityName, list, asOf, showWate
       }
     )
   ).filter((r) => r.count > 0 || r.soldN > 0);
-  if (rows.length < 3) return null;
+  if (rows.length < minRows) return null;
   rows.sort((a, b) => (b.soldMed || 0) - (a.soldMed || 0));
 
   return (
     <section className="hibc-prices" aria-labelledby={headingId}>
       <h2 id={headingId} className="hibc-prices__title">
-        {cityName} Neighborhoods Compared
+        {heading || `${cityName} Neighborhoods Compared`}
       </h2>
-      <p className="glance-lead">
+      {lead ? <p className="glance-lead">{lead}</p> : <p className="glance-lead">
         {showWater ? 'Single-family homes' : 'Homes and villas'} in {cityName}&rsquo;s best-known neighborhoods, from the highest to the lowest median sale
         price over the past 12 months{showWater ? ', with how many of the past two years’ listings and sales were on the water (riverfront or on a canal to the river)' : ''} and when most of the homes were built.
         {bestHref && (
@@ -178,7 +178,7 @@ export async function TownNeighborhoodsCompared({ cityName, list, asOf, showWate
             {' '}See also <Link href={bestHref}>our picks for the best neighborhoods in Viera</Link>.
           </>
         )}
-      </p>
+      </p>}
       <div className="glance-table-wrap">
         <table className="hibc-prices__table glance-table">
           <thead>
