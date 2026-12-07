@@ -77,7 +77,7 @@ const FITS = [
   ['55+ active-adult communities', [['Del Webb, Heritage Isle and Bridgewater in Viera', '/best-neighborhoods-viera']]],
   ['Commute to Kennedy Space Center', [['Merritt Island', '/merritt-island'], ['Rockledge', '/rockledge']]],
   ['Commute to the Melbourne tech corridor', [['Melbourne', '/melbourne'], ['Viera', '/viera'], ['Indialantic', '/indialantic']]],
-  ['Oceanfront condo or second home', [['Cocoa Beach', '/cocoa-beach/condos-for-sale'], ['Cape Canaveral', '/cape-canaveral/condos-for-sale'], ['Satellite Beach', '/satellite-beach/condos-for-sale']]],
+  ['Oceanfront condo or second home', [['best Cocoa Beach condos', '/best-condos-cocoa-beach'], ['Cocoa Beach', '/cocoa-beach/condos-for-sale'], ['Cape Canaveral', '/cape-canaveral/condos-for-sale'], ['Satellite Beach', '/satellite-beach/condos-for-sale']]],
   ['Most home for the money', [['Melbourne', '/melbourne'], ['Rockledge', '/rockledge'], ['best Melbourne neighborhoods', '/best-neighborhoods-melbourne']]],
 ];
 

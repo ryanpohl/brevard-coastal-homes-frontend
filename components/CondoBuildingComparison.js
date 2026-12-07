@@ -10,7 +10,7 @@ const short = (n) => (n >= 1000000 ? `$${(n / 1000000).toFixed(n >= 10000000 ? 0
 
 // `distances` (2026-11-30, per Ryan): optional { slug: miles } and a column
 // label, e.g. Cape Canaveral's miles to the Cove at Port Canaveral.
-export default function CondoBuildingComparison({ rows, citySlug, cityName, oceanfrontOnly = false, distances = null, distanceLabel = '' }) {
+export default function CondoBuildingComparison({ rows, citySlug, cityName, oceanfrontOnly = false, distances = null, distanceLabel = '', bestHref = null }) {
   if (!rows || !rows.length) return null;
   const what = oceanfrontOnly ? 'oceanfront condo buildings' : 'condo buildings';
   return (
@@ -21,6 +21,11 @@ export default function CondoBuildingComparison({ rows, citySlug, cityName, ocea
       <p className="market-report-sub">
         How {cityName}&rsquo;s most active {what} compare right now: listings for sale, asking prices, what units sold for over
         the last 12 months, typical HOA fees and the usual minimum rental term. Updated hourly from the MLS.
+        {bestHref && (
+          <>
+            {' '}See also <Link href={bestHref}>our picks for the best condo buildings in {cityName}</Link>.
+          </>
+        )}
       </p>
       <p className="condo-compare-hint">Swipe the table to see prices, HOA fees and rental rules &rarr;</p>
       <div className="condo-compare">

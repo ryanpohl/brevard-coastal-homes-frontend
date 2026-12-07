@@ -120,6 +120,7 @@ export default async function sitemap() {
     { url: `${SITE_URL}/best-neighborhoods-viera`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${SITE_URL}/best-neighborhoods-melbourne`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${SITE_URL}/best-neighborhoods-merritt-island`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${SITE_URL}/best-condos-cocoa-beach`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     // Moving to Brevard County relocation guide (2026-09-25, per Ryan) —
     // fifth evergreen guide page, see app/moving-to-brevard/page.js. Same
     // priority tier as the other guides.

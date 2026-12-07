@@ -1468,6 +1468,7 @@ export default async function CityListingsPage({ params, searchParams: searchPar
         oceanfrontOnly={comparisonOceanfront}
         distances={citySlug === 'cape-canaveral' ? TO_COVE_MI : citySlug === 'cocoa-beach' && !comparisonOceanfront ? COCOA_LANDMARK_DISTANCES : citySlug === 'melbourne-beach' && !comparisonOceanfront ? MB_BUILDING_DISTANCES : null}
         distanceLabel={citySlug === 'cape-canaveral' ? 'To the Cove (Port Canaveral)' : citySlug === 'melbourne-beach' ? 'To Publix & Sebastian Inlet' : 'To Ron Jon & the Pier'}
+        bestHref={citySlug === 'cocoa-beach' ? '/best-condos-cocoa-beach' : null}
       />
 
       {/* Condo building directory (2026-10-08, per Ryan) — Condos page only;
