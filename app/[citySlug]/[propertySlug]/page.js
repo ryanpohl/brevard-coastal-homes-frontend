@@ -1433,7 +1433,7 @@ export default async function CityListingsPage({ params, searchParams: searchPar
         {citySlug === 'melbourne-beach' && propertySlug === 'homes-for-sale' && <LivingInMelbourneBeach />}
         {/* Living in Viera West Q&A + distances (2026-11-30, per Ryan). */}
         {citySlug === 'viera-west' && propertySlug === 'homes-for-sale' && (
-          <TownNeighborhoodsCompared cityName="Viera West" list={VIERA_WEST_NEIGHBORHOODS} asOf={asOf} showWater={false} />
+          <TownNeighborhoodsCompared cityName="Viera West" list={VIERA_WEST_NEIGHBORHOODS} asOf={asOf} showWater={false} bestHref="/best-neighborhoods-viera" />
         )}
         {citySlug === 'viera-west' && propertySlug === 'homes-for-sale' && <LivingInVieraWest />}
         {/* Merritt Island neighborhoods compared + Living Q&A (2026-12-01, per Ryan). */}
@@ -1447,7 +1447,7 @@ export default async function CityListingsPage({ params, searchParams: searchPar
         )}
         {citySlug === 'satellite-beach' && propertySlug === 'homes-for-sale' && <LivingInSatelliteBeach />}
         {citySlug === 'viera' && propertySlug === 'homes-for-sale' && (
-          <TownNeighborhoodsCompared cityName="Viera" list={VIERA_NEIGHBORHOODS} asOf={asOf} showWater={false} />
+          <TownNeighborhoodsCompared cityName="Viera" list={VIERA_NEIGHBORHOODS} asOf={asOf} showWater={false} bestHref="/best-neighborhoods-viera" />
         )}
         {citySlug === 'indian-harbour-beach' && propertySlug === 'homes-for-sale' && (
           <TownNeighborhoodsCompared cityName="Indian Harbour Beach" list={INDIAN_HARBOUR_BEACH_NEIGHBORHOODS} asOf={asOf} />

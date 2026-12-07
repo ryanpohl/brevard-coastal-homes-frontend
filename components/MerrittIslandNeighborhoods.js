@@ -62,6 +62,8 @@ export const VIERA_WEST_NEIGHBORHOODS = [
   vw('summer-lakes', 'Summer Lakes'),
   vw('pangea-park', 'Pangea Park'),
   vw('avalonia', 'Avalonia'),
+  vw('arrivas-village', 'Arrivas Village'),
+  vw('strom-park', 'Strom Park'),
   { key: 'trasona', name: 'Trasona', filter: { subdivisionLike: 'Trasona', propertyType: 'Home,Condo' } },
 ];
 // Indialantic (2026-12-01, per Ryan: ChatGPT named Indialantic by the Sea,
@@ -125,7 +127,7 @@ export default function MerrittIslandNeighborhoods({ asOf }) {
   return <TownNeighborhoodsCompared cityName="Merritt Island" list={MERRITT_ISLAND_NEIGHBORHOODS} asOf={asOf} />;
 }
 
-export async function TownNeighborhoodsCompared({ cityName, list, asOf, showWater = true }) {
+export async function TownNeighborhoodsCompared({ cityName, list, asOf, showWater = true, bestHref }) {
   const headingId = `${cityName.toLowerCase().replace(/[^a-z]+/g, '-')}-neighborhoods-heading`;
   // A few at a time (2026-12-01): 15 neighborhoods at once timed some out.
   const inBatches = async (items, fn, size = 4) => {
@@ -171,6 +173,11 @@ export async function TownNeighborhoodsCompared({ cityName, list, asOf, showWate
       <p className="glance-lead">
         {showWater ? 'Single-family homes' : 'Homes and villas'} in {cityName}&rsquo;s best-known neighborhoods, from the highest to the lowest median sale
         price over the past 12 months{showWater ? ', with how many of the past two years’ listings and sales were on the water (riverfront or on a canal to the river)' : ''} and when most of the homes were built.
+        {bestHref && (
+          <>
+            {' '}See also <Link href={bestHref}>our picks for the best neighborhoods in Viera</Link>.
+          </>
+        )}
       </p>
       <div className="glance-table-wrap">
         <table className="hibc-prices__table glance-table">

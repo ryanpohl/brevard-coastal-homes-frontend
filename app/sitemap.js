@@ -117,6 +117,7 @@ export default async function sitemap() {
     { url: `${SITE_URL}/florida-closing-costs`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${SITE_URL}/florida-condo-laws`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${SITE_URL}/best-neighborhoods-melbourne-beach`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${SITE_URL}/best-neighborhoods-viera`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
     // Moving to Brevard County relocation guide (2026-09-25, per Ryan) —
     // fifth evergreen guide page, see app/moving-to-brevard/page.js. Same
     // priority tier as the other guides.
