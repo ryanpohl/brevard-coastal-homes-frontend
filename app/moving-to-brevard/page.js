@@ -72,7 +72,7 @@ const FITS = [
   ['Walk to the beach, surf-town energy', [['Cocoa Beach', '/cocoa-beach'], ['Indialantic', '/indialantic']]],
   ['Quiet, low-rise beach living', [['Melbourne Beach', '/melbourne-beach'], ['Satellite Beach', '/satellite-beach']]],
   ['Established family neighborhoods by the beach', [['Satellite Beach', '/satellite-beach'], ['Indian Harbour Beach', '/indian-harbour-beach']]],
-  ['Boating and waterfront without the ocean price', [['Merritt Island', '/merritt-island']]],
+  ['Boating and waterfront without the ocean price', [['Merritt Island', '/merritt-island'], ['best Merritt Island neighborhoods', '/best-neighborhoods-merritt-island']]],
   ['New construction and newer schools', [['Viera', '/viera'], ['Viera West', '/viera-west'], ['best Viera neighborhoods', '/best-neighborhoods-viera']]],
   ['55+ active-adult communities', [['Del Webb, Heritage Isle and Bridgewater in Viera', '/best-neighborhoods-viera']]],
   ['Commute to Kennedy Space Center', [['Merritt Island', '/merritt-island'], ['Rockledge', '/rockledge']]],

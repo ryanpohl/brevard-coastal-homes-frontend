@@ -124,10 +124,10 @@ const median = (xs) => {
 };
 
 export default function MerrittIslandNeighborhoods({ asOf }) {
-  return <TownNeighborhoodsCompared cityName="Merritt Island" list={MERRITT_ISLAND_NEIGHBORHOODS} asOf={asOf} />;
+  return <TownNeighborhoodsCompared cityName="Merritt Island" list={MERRITT_ISLAND_NEIGHBORHOODS} asOf={asOf} bestHref="/best-neighborhoods-merritt-island" bestName="Merritt Island" />;
 }
 
-export async function TownNeighborhoodsCompared({ cityName, list, asOf, showWater = true, bestHref, heading, lead, minRows = 3 }) {
+export async function TownNeighborhoodsCompared({ cityName, list, asOf, showWater = true, bestHref, bestName = 'Viera', heading, lead, minRows = 3 }) {
   const headingId = `${cityName.toLowerCase().replace(/[^a-z]+/g, '-')}-neighborhoods-heading`;
   // A few at a time (2026-12-01): 15 neighborhoods at once timed some out.
   const inBatches = async (items, fn, size = 4) => {
@@ -139,10 +139,10 @@ export async function TownNeighborhoodsCompared({ cityName, list, asOf, showWate
     await inBatches(
       list,
       async (n) => {
-        const [active, sold2] = await Promise.all([
-          allListings(n.filter).catch(() => []),
-          allListings({ ...n.filter, status: 'Sold', closedWithinDays: 730 }).catch(() => []),
-        ]);
+        // One more try after a failure (2026-12-07): during a busy build some
+        // requests time out even after lib/api.js's retries, leaving blanks.
+        const again = (params) => allListings(params).catch(() => allListings(params)).catch(() => []);
+        const [active, sold2] = await Promise.all([again(n.filter), again({ ...n.filter, status: 'Sold', closedWithinDays: 730 })]);
         const forSale = active.filter((l) => l.status === 'Active' && l.price > 0);
         const yearAgo = Date.now() - 365 * 864e5;
         const sold12 = sold2.filter((l) => l.closeDate && Date.parse(l.closeDate) >= yearAgo && (l.closePrice || l.price) > 0);
@@ -175,7 +175,7 @@ export async function TownNeighborhoodsCompared({ cityName, list, asOf, showWate
         price over the past 12 months{showWater ? ', with how many of the past two years’ listings and sales were on the water (riverfront or on a canal to the river)' : ''} and when most of the homes were built.
         {bestHref && (
           <>
-            {' '}See also <Link href={bestHref}>our picks for the best neighborhoods in Viera</Link>.
+            {' '}See also <Link href={bestHref}>our picks for the best neighborhoods in {bestName}</Link>.
           </>
         )}
       </p>}
