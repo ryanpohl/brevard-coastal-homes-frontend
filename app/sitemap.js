@@ -120,7 +120,7 @@ export default async function sitemap() {
     // Moving to Brevard County relocation guide (2026-09-25, per Ryan) —
     // fifth evergreen guide page, see app/moving-to-brevard/page.js. Same
     // priority tier as the other guides.
-    { url: `${SITE_URL}/moving-to-brevard`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${SITE_URL}/moving-to-brevard`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     // Free relocation guide landing page (2026-10-11), see app/brevard-relocation-guide.
     { url: `${SITE_URL}/brevard-relocation-guide`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
     // Mortgage calculator (2026-10-11), see app/mortgage-calculator.

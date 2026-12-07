@@ -3867,3 +3867,10 @@ body.signup-required .mobile-contact-bar {
 .signup-box__benefits { list-style: none; margin: 4px 0 10px; padding: 0; display: grid; gap: 8px; }
 .signup-box__benefits li { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; line-height: 1.45; color: var(--color-ink); text-align: left; }
 .signup-box__benefits li > span:first-child { flex: none; font-size: 18px; line-height: 1.2; }
+
+/* Moving to Brevard tables (2026-12-07) */
+.moving-table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}
+.moving-table th,.moving-table td{text-align:left;padding:9px 10px;border-bottom:1px solid #e5e1d3;vertical-align:top}
+.moving-table th{font-size:13px;text-transform:uppercase;letter-spacing:.4px;color:var(--color-muted);background:#f7f4ea}
+.moving-table td:nth-child(3),.moving-table td:nth-child(4){white-space:nowrap}
+.moving-table a{color:inherit;font-weight:600}
