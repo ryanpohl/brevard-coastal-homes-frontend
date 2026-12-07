@@ -599,6 +599,7 @@ function MakeOfferModal({ listingId, listingAddress, onClose }) {
 const ASK_PRESETS = {
   available: { heading: 'Is This Home Still Available?', message: (address) => `Is ${address} still available?` },
   offers: { heading: 'Have There Been Any Other Offers?', message: (address) => `Have there been any other offers on ${address}?` },
+  video: { heading: 'Can I Get a Video Tour?', message: (address) => `Could you do a FaceTime or video tour of ${address}?` },
 };
 
 function AskQuestionModal({ listingId, listingAddress, user, preset = null, onClose }) {

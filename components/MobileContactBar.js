@@ -11,6 +11,7 @@ import { createContext, useContext, useEffect, useState } from 'react';
  * MLS# through <ContactBarMessage>, so Ryan knows which home it's about.
  */
 const PHONE = '+13213507661';
+export const CONTACT_PHONE = PHONE;
 const DEFAULT_MESSAGE = 'Hi Ryan, I found your website and have a real estate question.';
 
 const MessageContext = createContext({ message: DEFAULT_MESSAGE, setMessage: () => {} });

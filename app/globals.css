@@ -3036,6 +3036,22 @@ textarea:focus {
   color: #fff;
 }
 
+/* Phones text the question instead of opening the popup (2026-12-07). */
+a.availability-btn {
+  text-decoration: none;
+}
+.ask-phone {
+  display: none;
+}
+@media (max-width: 720px) {
+  .ask-desktop {
+    display: none;
+  }
+  .listing-questions .ask-phone {
+    display: inline-flex;
+  }
+}
+
 /* Card over the last listing photo (PropertyGallery.js, 2026-10-18). */
 .gallery-end-card {
   position: absolute;

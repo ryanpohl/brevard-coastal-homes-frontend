@@ -386,7 +386,7 @@ export default async function ListingDetailPage({ params }) {
               {(listing.status === 'Active' || listing.status === 'Pending') && <InfoSheetRequest listingId={listing.id} />}
               {/* Ready-made questions (2026-10-18, per Ryan). */}
               {listing.status === 'Active' && (
-                <ListingQuestionButtons />
+                <ListingQuestionButtons address={listing.address} mlsNumber={listing.mlsNumber} />
               )}
   </div>
             <div className="listing-price-col" style={{ textAlign: 'right' }}>
@@ -578,7 +578,7 @@ export default async function ListingDetailPage({ params }) {
           status={listing.statusLabel === 'Contingent' ? 'Contingent' : listing.status}
         />
         <ContactBarMessage
-          message={`Hi Ryan, I'm interested in ${listing.address}${listing.mlsNumber ? ` (MLS# ${listing.mlsNumber})` : ''}. `}
+          message={`Hi Ryan, I'm interested in ${listing.address}${listing.mlsNumber ? ` (MLS# ${listing.mlsNumber})` : ''}.${listing.status === 'Active' ? ' Is it still available?' : ''}`}
         />
         <PropertyContactPanel
           listingId={listing.id}

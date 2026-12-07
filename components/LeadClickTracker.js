@@ -14,6 +14,9 @@ import { recordVisitSource } from '@/lib/leadSource';
  * line on lead notification emails — see lib/leadSource.js.
  */
 function placeOf(el) {
+  // The ready-made question texts on listings (2026-12-07): which question.
+  const labeled = el.closest('[data-text-label]');
+  if (labeled) return labeled.getAttribute('data-text-label');
   if (el.closest('.mobile-contact-bar')) return 'mobile_bar';
   if (el.closest('.sticky-contact-bar')) return 'top_bar';
   if (el.closest('.nav-phone-strip')) return 'header';
