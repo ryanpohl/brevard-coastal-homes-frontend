@@ -365,18 +365,18 @@ function RequestShowingForm({ listingId, listingAddress, dateOptions, user, form
       <input placeholder="Name" required value={form.name} onChange={(e) => update('name', e.target.value)} style={{ ...inputStyle, marginBottom: 10 }} />
       <input
         type="email"
-        placeholder="Email"
-        required
+        placeholder="Email (or just phone)"
+        required={!(form.phone || '').trim()}
         value={form.email}
         onChange={(e) => update('email', e.target.value)}
         style={{ ...inputStyle, marginBottom: 10 }}
       />
-      {/* Phone required on Request Showing and Make an Offer (2026-10-13,
-          per Ryan: he calls or texts these right away). */}
+      {/* Email OR phone, whichever they prefer (2026-12-07, per Ryan: make
+          reaching out as easy as possible). Make an Offer still asks for both. */}
       <input
         type="tel"
-        required
-        placeholder="Mobile Phone"
+        required={!(form.email || '').trim()}
+        placeholder="Mobile Phone (or just email)"
         value={form.phone}
         onChange={(e) => update('phone', e.target.value)}
         style={{ ...inputStyle, marginBottom: 10 }}
@@ -699,12 +699,12 @@ function AskQuestionModal({ listingId, listingAddress, user, preset = null, onCl
             )}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 10, marginBottom: 10 }}>
               <input placeholder="Name" required value={form.name} onChange={(e) => update('name', e.target.value)} style={inputStyle} />
-              <input type="tel" placeholder="Phone (optional)" value={form.phone} onChange={(e) => update('phone', e.target.value)} style={inputStyle} />
+              <input type="tel" placeholder="Phone (or just email)" required={!(form.email || '').trim()} value={form.phone} onChange={(e) => update('phone', e.target.value)} style={inputStyle} />
             </div>
             <input
               type="email"
-              placeholder="Email"
-              required
+              placeholder="Email (or just phone)"
+              required={!(form.phone || '').trim()}
               value={form.email}
               onChange={(e) => update('email', e.target.value)}
               style={{ ...inputStyle, marginBottom: 10 }}

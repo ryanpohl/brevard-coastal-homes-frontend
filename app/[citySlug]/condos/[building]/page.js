@@ -21,6 +21,7 @@ import BrokerageNote from '@/components/BrokerageNote';
 import NeighborhoodGuideStrip from '@/components/NeighborhoodGuideStrip';
 import { condoGuideForTown } from '@/lib/neighborhoodGuides';
 import { formatMiles, nearbyFor } from '@/lib/nearby';
+import { ContactBarMessage } from '@/components/MobileContactBar';
 
 // Condo building page (2026-10-08, per Ryan): /{city}/condos/{building} —
 // see lib/condoBuildings.js for which buildings and why. Live from the MLS:
@@ -148,6 +149,8 @@ export default async function CondoBuildingPage({ params }) {
 
   return (
     <div>
+      {/* Page-specific starter text for the phone Text bar (2026-12-07, per Ryan: make reaching out as easy as possible). */}
+      <ContactBarMessage message={`Hi Ryan, I'm interested in condos at ${name} in ${cityName}. Can you help?`} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       <div className="container" style={{ padding: '28px clamp(16px, 4vw, 56px) 8px', maxWidth: 1100 }}>
         <nav style={{ fontSize: 14, color: 'var(--color-muted-dark)', marginBottom: 12 }}>

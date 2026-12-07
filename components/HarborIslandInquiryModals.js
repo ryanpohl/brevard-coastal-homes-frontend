@@ -274,7 +274,9 @@ export default function HarborIslandInquiryModals({ areaLabel = 'Harbor Island B
                     style={{ flex: 1 }}
                   />
                   <input
-                    placeholder="Phone (optional)"
+                    type="tel"
+                    placeholder="Phone (or just email)"
+                    required={!(form.email || '').trim()}
                     value={form.phone}
                     onChange={(e) => update('phone', e.target.value)}
                     style={{ flex: 1 }}
@@ -283,8 +285,8 @@ export default function HarborIslandInquiryModals({ areaLabel = 'Harbor Island B
 
                 <input
                   type="email"
-                  placeholder="Email"
-                  required
+                  placeholder="Email (or just phone)"
+                  required={!(form.phone || '').trim()}
                   value={form.email}
                   onChange={(e) => update('email', e.target.value)}
                 />

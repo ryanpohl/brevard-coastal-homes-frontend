@@ -78,8 +78,8 @@ export default function ContactForm({ showContactPreference = false, initialMess
         </div>
       )}
       <input placeholder="Full name" required value={form.name} onChange={(e) => update('name', e.target.value)} />
-      <input type="email" placeholder="Email" required value={form.email} onChange={(e) => update('email', e.target.value)} />
-      <input placeholder="Phone (optional)" value={form.phone} onChange={(e) => update('phone', e.target.value)} />
+      <input type="email" placeholder="Email (or just phone)" required={!(form.phone || '').trim()} value={form.email} onChange={(e) => update('email', e.target.value)} />
+      <input type="tel" placeholder="Phone (or just email)" required={!(form.email || '').trim()} value={form.phone} onChange={(e) => update('phone', e.target.value)} />
       <textarea
         rows={5}
         placeholder="How can we help?"

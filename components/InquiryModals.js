@@ -190,15 +190,15 @@ export default function InquiryModals({
                 <input placeholder="Full name" required value={form.name} onChange={(e) => update('name', e.target.value)} />
                 <input
                   type="email"
-                  placeholder="Email"
-                  required
+                  placeholder="Email (or just phone)"
+                  required={!(form.phone || '').trim()}
                   value={form.email}
                   onChange={(e) => update('email', e.target.value)}
                 />
                 <input
                   type="tel"
-                  placeholder={open === 'schedule' ? 'Mobile phone' : 'Phone (optional)'}
-                  required={open === 'schedule'}
+                  placeholder={open === 'schedule' ? 'Mobile phone (or just email)' : 'Phone (or just email)'}
+                  required={!(form.email || '').trim()}
                   value={form.phone}
                   onChange={(e) => update('phone', e.target.value)}
                 />

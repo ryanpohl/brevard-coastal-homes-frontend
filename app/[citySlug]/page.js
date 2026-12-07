@@ -25,6 +25,7 @@ import ContactUsTrigger from '@/components/ContactUsTrigger';
 import Faq from '@/components/Faq';
 import { formatPrice } from '@/lib/siteConstants';
 import { listingPreviewPhoto, withSocialPreview } from '@/lib/socialPreview';
+import { ContactBarMessage } from '@/components/MobileContactBar';
 
 // Matches the reference design's "1-30 of 34 Homes" pagination — the
 // backend defaults to 24 if this isn't passed. Same value as the sibling
@@ -301,6 +302,8 @@ export default async function CityAllListingsPage({ params, searchParams: search
 
   return (
     <div>
+      {/* Page-specific starter text for the phone Text bar (2026-12-07, per Ryan: make reaching out as easy as possible). */}
+      {city?.name && <ContactBarMessage message={`Hi Ryan, I'm looking at homes in ${city.name}. Can you help?`} />}
       {pageJsonLd.length > 0 && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd) }} />
       )}

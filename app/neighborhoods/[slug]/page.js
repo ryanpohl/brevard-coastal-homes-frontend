@@ -92,6 +92,7 @@ import { getNeighborhoodMarketStats, showsNeighborhoodMarketStats } from '@/lib/
 import { getRecentlySold, showsRecentlySold } from '@/lib/recentlySold';
 import { neighborhoodListingsFilter } from '@/lib/neighborhoodFilters';
 import { listingPreviewPhoto, withSocialPreview } from '@/lib/socialPreview';
+import { ContactBarMessage } from '@/components/MobileContactBar';
 // Prefilled message for the Aripeka off-MLS lots link (2026-10-12, per Ryan).
 const ARIPEKA_LOTS_MESSAGE = "Hi Ryan, please send me the full list of Aripeka lots that aren't currently on the MLS.";
 
@@ -2359,6 +2360,12 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
 
   return (
     <div>
+      {/* Page-specific starter text for the phone Text bar (2026-12-07, per Ryan: make reaching out as easy as possible). */}
+      {neighborhood?.name && (
+        <ContactBarMessage
+          message={`Hi Ryan, I'm looking at homes in ${neighborhood.name}${neighborhood.city?.name && neighborhood.city.name !== neighborhood.name ? `, ${neighborhood.city.name}` : ''}. Can you help?`}
+        />
+      )}
       {combinedJsonLd.length > 0 && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(combinedJsonLd) }} />
       )}

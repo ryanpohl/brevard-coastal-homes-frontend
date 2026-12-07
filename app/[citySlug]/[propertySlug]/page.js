@@ -68,6 +68,7 @@ import { airportFaq } from '@/lib/airports';
 import SoldReportSignup from '@/components/SoldReportSignup';
 import LivingInCapeCanaveral, { TO_COVE_MI, livingCapeCanaveralQa } from '@/components/LivingInCapeCanaveral';
 import LivingInCocoaBeach, { COCOA_LANDMARK_DISTANCES, livingCocoaBeachQa } from '@/components/LivingInCocoaBeach';
+import { ContactBarMessage } from '@/components/MobileContactBar';
 
 // City page intro copy (2026-09-16, per Ryan, pasting one template and
 // asking for it on every city page, with the city name and property type
@@ -1164,6 +1165,20 @@ export default async function CityListingsPage({ params, searchParams: searchPar
 
   return (
     <div>
+      {/* Page-specific starter text for the phone Text bar (2026-12-07, per Ryan: make reaching out as easy as possible). */}
+      {city?.name && (
+        <ContactBarMessage
+          message={`Hi Ryan, I'm looking at ${
+            isOceanfrontCombined
+              ? 'oceanfront homes and condos'
+              : isRiverfrontCombined
+                ? 'riverfront homes'
+                : waterLand
+                  ? 'waterfront lots'
+                  : `${isOceanfront ? 'oceanfront ' : ''}${{ Home: 'homes', Condo: 'condos', Land: 'land' }[propertyType] || 'homes'}`
+          } in ${city.name}. Can you help?`}
+        />
+      )}
       {combinedJsonLd.length > 0 && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(combinedJsonLd) }} />
       )}
