@@ -71,6 +71,22 @@ import LivingInCocoaBeach, { COCOA_LANDMARK_DISTANCES, livingCocoaBeachQa } from
 import { ContactBarMessage } from '@/components/MobileContactBar';
 import HomeSearchRequest from '@/components/HomeSearchRequest';
 
+// Towns with the "Tell Ryan what you're looking for" box on their Homes and
+// Condos pages (2026-12-08, per Ryan). true = beach town (asks oceanfront or not).
+const SEARCH_BOX_TOWNS = {
+  'cocoa-beach': true,
+  'cape-canaveral': true,
+  'satellite-beach': true,
+  'indian-harbour-beach': true,
+  indialantic: true,
+  'melbourne-beach': true,
+  'merritt-island': false,
+  melbourne: false,
+  rockledge: false,
+  viera: false,
+  'viera-west': false,
+};
+
 // City page intro copy (2026-09-16, per Ryan, pasting one template and
 // asking for it on every city page, with the city name and property type
 // swapped in: "Discover homes for sale in Cocoa Beach, Florida, and let us
@@ -1404,18 +1420,25 @@ export default async function CityListingsPage({ params, searchParams: searchPar
             sub={`Be the first to know when an oceanfront ${isOceanfrontCombined ? 'home or condo' : propertyType === 'Condo' ? 'condo' : 'home'} is listed in ${city.name} or drops its price.`}
           />
         )}
-        {townAlert && (
+        {/* "Tell Ryan what you're looking for" (2026-12-08, per Ryan): price,
+            bedrooms and, in the beach towns, oceanfront or not, in place of
+            the plain email alert box. Email sign-ups still get the alerts. */}
+        {townAlert && SEARCH_BOX_TOWNS[citySlug] !== undefined ? (
+          <HomeSearchRequest
+            cityName={city.name}
+            kind={townAlert.kind}
+            oceanfront={SEARCH_BOX_TOWNS[citySlug]}
+            baseFilter={townAlert.filter}
+            place={`${citySlug.replace(/-/g, '_')}_${townAlert.kind}_search`}
+          />
+        ) : townAlert ? (
           <ListingAlertSignup
             label={city.name}
             kind={townAlert.kind}
             filter={townAlert.filter}
             title={`Get new ${townAlert.label} & price drops by email`}
           />
-        )}
-        {/* Budget + kind of home request (2026-12-08, per Ryan): Melbourne Beach first. */}
-        {citySlug === 'melbourne-beach' && propertySlug === 'homes-for-sale' && townAlert && (
-          <HomeSearchRequest cityName={city.name} baseFilter={townAlert.filter} place="melbourne_beach_search" />
-        )}
+        ) : null}
         {/* Free relocation guide offer, opening with this town (2026-10-11). */}
         <RelocationGuidePromo townSlug={citySlug} />
         {/* Details halves of the town "at a Glance" boxes (2026-11-28, per Ryan:
