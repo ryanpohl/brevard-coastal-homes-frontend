@@ -1219,6 +1219,21 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
     // Backend unreachable or no matches — render an empty grid rather than crashing.
   }
 
+  // One short line above the listings (2026-12-08, per Ryan: declutter): how
+  // many are for sale and, when they all fit on this page, the price range.
+  const glanceLine = (() => {
+    if (!total) return null;
+    const k = (n) => (n >= 1e6 ? `$${Number((n / 1e6).toFixed(2))}M` : `$${Math.round(n / 1000)}K`);
+    // Some pages also show recent sales in the grid (Adelaide), so only
+    // active listings count, and only when they all fit on this page.
+    const active = results.filter((l) => l.status === 'Active');
+    if (results.length < total) return active.length === results.length ? { count: total, range: '' } : null;
+    if (!active.length) return null;
+    const prices = active.map((l) => l.price).filter((x) => typeof x === 'number' && x > 0).sort((a, b) => a - b);
+    const range = prices.length >= 2 ? `${k(prices[0])}–${k(prices[prices.length - 1])}` : prices.length === 1 ? k(prices[0]) : '';
+    return { count: active.length, range };
+  })();
+
   // Adelaide (per Ryan, 2026-08-05) gets its own Price/Beds/Baths dropdown
   // options — a higher-end community than the site-wide defaults fit — and
   // hides Property Type entirely. See lib/constants.js's ADELAIDE_* exports.
@@ -2628,16 +2643,11 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
         {isHarborIslandBeachClub && (
           <div style={{ marginBottom: 12 }}>
             <CommunityFacts slug={slug} />
-            <HibcPricesHoa snapshot={communitySnapshot} sold={hibcSold} asOf={snapshotUpdated} />
             {/* Trimmed 2026-10-28 (per Ryan: less text above the listings). */}
+            {/* One sentence (2026-12-08, per Ryan: declutter above the listings). */}
             <p style={{ fontSize: 18, lineHeight: 1.6, color: 'var(--color-muted-dark)' }}>
-              Looking for a home or condo in Harbor Island Beach Club? We&rsquo;ll find available properties, set up
-              private showings and negotiate on your behalf. Nightly rentals are allowed here, which is uncommon in
-              the Melbourne Beach area and a draw for investors and second-home buyers.{' '}
-              <strong>
-                <ContactUsTrigger>Contact Us Today</ContactUsTrigger>
-              </strong>{' '}
-              to begin your search.
+              Nightly rentals are allowed here, which is uncommon in the Melbourne Beach area and a draw for investors
+              and second-home buyers.
             </p>
             {/* Foreclosures link moved here 2026-09-27, per Ryan (comparing
                 it against the "Contact Us Today" link above it): it used
@@ -2664,6 +2674,8 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
                 treatment it needed down in the button row. */}
             {/* Foreclosures callout (2026-10-27, per Ryan) — same tinted box as
                 Aripeka's builder lots, so the offer reads as its own thing. */}
+            {/* Condos and main page only (2026-12-08, per Ryan: no single-family foreclosures here). */}
+            {!(hasExplicitPropertyTypeFilter && primaryType === 'Home') && (
             <div className="lots-callout">
               <div className="lots-callout__label">Bank-Owned Condos</div>
               <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--color-ink)', margin: 0 }}>
@@ -2676,6 +2688,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
                 </strong>
               </p>
             </div>
+            )}
             {/* Reciprocal Homes<->Condos cross-link (per Ryan, 2026-09-20):
                 the Condo-filtered variant of this page links to the
                 Home-filtered variant, and vice versa, so a visitor on one
@@ -2754,7 +2767,6 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
             "Lots" link) now gets its own "land and lots" copy instead. */}
         {isAripeka && primaryType !== 'Land' && (
           <div style={{ marginBottom: 12 }}>
-            <AripekaAtAGlance snapshot={communitySnapshot} sold={marketStats?.sold} asOf={snapshotUpdated} />
             {/* Trimmed 2026-10-28 (per Ryan: too much text above the listings);
                 the longer builder copy is in the About section below. */}
             {/* One short line (2026-11-28, per Ryan: too much above the listings on
@@ -2869,7 +2881,6 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
         {isAdelaide && (
           <div style={{ marginBottom: 12 }}>
             <CommunityFacts slug={slug} />
-            <AdelaideAtAGlance snapshot={communitySnapshot} asOf={snapshotUpdated} />
             {/* Trimmed 2026-10-28 (per Ryan: too much text above the listings);
                 the longer builder copy is in the About section below. */}
             {/* One short line (2026-11-28, per Ryan); model-tour card moved below the listings. */}
@@ -3058,7 +3069,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
             above the results count. */}
         {/* GUIDE_LINK_BELOW pages link the guide from the About section
             below the listings instead (2026-10-27, per Ryan). */}
-        {showAreaGuideLink && !GUIDE_LINK_BELOW.has(slug) && (
+        {false && showAreaGuideLink && !GUIDE_LINK_BELOW.has(slug) && (
           <p style={{ fontSize: 15, marginBottom: 12 }}>
             <Link href={`/neighborhoods/${slug}/area-guide`} style={{ color: '#000', textDecoration: 'underline' }}>
               {neighborhood.name} Area Guide →
@@ -3068,7 +3079,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
         {/* Sibling neighborhood links (2026-10-05, per Ryan) — e.g. "Other
             Melbourne Beach neighborhoods: ..." on each Melbourne Beach
             neighborhood page; see siblingNeighborhoodLinks. */}
-        {siblingLinks && !SIBLING_LINKS_BELOW.has(slug) && (
+        {false && siblingLinks && !SIBLING_LINKS_BELOW.has(slug) && (
           <NeighborhoodLinkRow cityName={`Other ${siblingLinks.cityName}`} links={siblingLinks.links} />
         )}
         {/* Relocation guide near the top (2026-11-13) — GuideStrip.js. */}
@@ -3092,25 +3103,15 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
             numbers plus the facts already in its About text. */}
         {/* Community "at a Glance" boxes (2026-11-27): props in glanceProps
             above; the details half renders below the listings. */}
-        {glanceProps && <CommunityAtAGlance {...glanceProps} />}
-        {/* Adelaide: builder incentives signup in place of the guide strip
-            (2026-11-26, per Ryan) — see BuilderIncentivesSignup.js. */}
-        {/* Aripeka too (2026-11-26, per Ryan: "can you do this for aripeka
-            too"), except its Lots view, which keeps the guide strip. */}
-        {/* Viera Builders' community pages too (2026-11-26, per Ryan: "can you
-            do this for viera builders too"), except their Lots views. */}
-        {slug === 'adelaide' || (slug === 'aripeka' && primaryType !== 'Land') ? (
-          <BuilderIncentivesSignup label={neighborhood.name} filter={alertFilter} />
-        ) : guideSlugForPage(slug) === 'viera-builders' && primaryType !== 'Land' && !INCENTIVES_SOLD_OUT.has(slug) ? (
-          <BuilderIncentivesSignup label={neighborhood.name} filter={alertFilter} builder="Viera Builders" />
-        ) : guideSlugForPage(slug) ? (
-          <NeighborhoodGuideStrip slug={guideSlugForPage(slug)} label={neighborhood.name} filter={alertFilter} />
-        ) : (
-          <GuideStrip townSlug={GUIDE_TOWN_FOR_NEIGHBORHOOD[slug] || neighborhood.city?.slug} />
+        {/* One short line above the listings (2026-12-08, per Ryan: declutter).
+            The full "at a Glance" box, the guide offer and the links moved below. */}
+        {glanceLine && (
+          <p className="glance-line">
+            <strong>{glanceLine.count} for sale</strong>
+            {glanceLine.range ? `, ${glanceLine.range}` : ''}.{' '}
+            <a href="#community-glance">Prices &amp; details ↓</a>
+          </p>
         )}
-        <p style={{ fontSize: 13, color: 'var(--color-muted)', marginBottom: 12 }}>
-          {total} result{total === 1 ? '' : 's'}
-        </p>
       </div>
 
       <FilterBar
@@ -3252,6 +3253,9 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
         )}
         {isAdelaide && <ModelTourLine name="Adelaide" />}
         {/* Details halves of the "at a Glance" boxes (2026-11-27). */}
+        {/* Full "at a Glance" boxes, moved below the listings 2026-12-08 (per Ryan). */}
+        <div id="community-glance" />
+        {glanceProps && <CommunityAtAGlance {...glanceProps} />}
         {glanceProps && <CommunityAtAGlance {...glanceProps} mode="details" />}
         {/* Cocoa Village condo buildings (2026-11-28). */}
         {slug === 'cocoa-village' && (
@@ -3262,12 +3266,19 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
             intro="Riverfront and walk-to-the-village condo buildings in Cocoa Village with their own pages: listings, recent sales, HOA fees and rental rules."
           />
         )}
+        {slug === 'adelaide' && <AdelaideAtAGlance snapshot={communitySnapshot} asOf={snapshotUpdated} />}
         {slug === 'adelaide' && <AdelaideAtAGlance snapshot={communitySnapshot} asOf={snapshotUpdated} mode="details" />}
         {isAripeka && primaryType !== 'Land' && (
-          <AripekaAtAGlance snapshot={communitySnapshot} sold={marketStats?.sold} asOf={snapshotUpdated} mode="details" />
+          <>
+            <AripekaAtAGlance snapshot={communitySnapshot} sold={marketStats?.sold} asOf={snapshotUpdated} />
+            <AripekaAtAGlance snapshot={communitySnapshot} sold={marketStats?.sold} asOf={snapshotUpdated} mode="details" />
+          </>
         )}
         {isHarborIslandBeachClub && (
-          <HibcPricesHoa snapshot={communitySnapshot} sold={hibcSold} asOf={snapshotUpdated} mode="details" />
+          <>
+            <HibcPricesHoa snapshot={communitySnapshot} sold={hibcSold} asOf={snapshotUpdated} />
+            <HibcPricesHoa snapshot={communitySnapshot} sold={hibcSold} asOf={snapshotUpdated} mode="details" />
+          </>
         )}
         {slug === 'aripeka' && <AripekaBuilderPrices />}
         {slug === 'adelaide' && <ForSaleTable snapshot={communitySnapshot} asOf={snapshotUpdated} name="Adelaide" slug="adelaide" />}
@@ -3283,6 +3294,26 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
         {/* Living in Viera West Q&A + distances (2026-11-30, per Ryan). */}
         {(VIERA_WEST_DISTANCE_SLUGS.includes(slug) || slug === 'viera-builders-communities-viera-west') && (
           <LivingInVieraWest slug={slug} />
+        )}
+        {/* Guide offer and links, moved below the listings 2026-12-08 (per Ryan:
+            declutter). Adelaide and Aripeka builder-incentive boxes removed the
+            same day (per Ryan: those builders don't offer incentives). */}
+        {guideSlugForPage(slug) === 'viera-builders' && primaryType !== 'Land' && !INCENTIVES_SOLD_OUT.has(slug) ? (
+          <BuilderIncentivesSignup label={neighborhood.name} filter={alertFilter} builder="Viera Builders" />
+        ) : guideSlugForPage(slug) ? (
+          <NeighborhoodGuideStrip slug={guideSlugForPage(slug)} label={neighborhood.name} filter={alertFilter} />
+        ) : (
+          <GuideStrip townSlug={GUIDE_TOWN_FOR_NEIGHBORHOOD[slug] || neighborhood.city?.slug} />
+        )}
+        {showAreaGuideLink && !GUIDE_LINK_BELOW.has(slug) && (
+          <p style={{ fontSize: 15, margin: '12px 0' }}>
+            <Link href={`/neighborhoods/${slug}/area-guide`} style={{ color: '#000', textDecoration: 'underline' }}>
+              {neighborhood.name} Area Guide →
+            </Link>
+          </p>
+        )}
+        {siblingLinks && !SIBLING_LINKS_BELOW.has(slug) && (
+          <NeighborhoodLinkRow cityName={`Other ${siblingLinks.cityName}`} links={siblingLinks.links} />
         )}
         {/* Same alerts as a gentle pop-up offer (2026-10-13) — PageEmailPrompt.js. */}
         <PageEmailPrompt label={neighborhood.name} kind={alertKind} filter={alertFilter} />

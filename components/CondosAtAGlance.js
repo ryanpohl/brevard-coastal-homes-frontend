@@ -191,6 +191,19 @@ export async function PropertyAtAGlance({ citySlug, cityName, asOf, propertyType
 
   const headingId = `${noun.many}-glance-heading`;
   const detailsId = `${noun.many}-details-heading`;
+  // 'line' (2026-12-08, per Ryan: declutter above the listings): one short
+  // line on top; the full "at a Glance" box renders below the listings.
+  if (mode === 'line') {
+    return (
+      <p className="glance-line">
+        <strong>
+          {all.count} {v(all.count, noun.many, noun.one)} for sale
+        </strong>
+        , {short(all.low)}–{short(all.high)}, median {short(all.median)}.{' '}
+        <a href={`#${headingId}`}>Prices &amp; market details ↓</a>
+      </p>
+    );
+  }
   if (mode === 'details') {
     return (
       <section className="hibc-prices" aria-labelledby={detailsId}>

@@ -1237,7 +1237,7 @@ export default async function CityListingsPage({ params, searchParams: searchPar
             18px/muted-dark 2-paragraph styling throughout, for visual
             consistency across every listing page on the site. */}
         <div style={{ marginBottom: 12 }}>
-          <p style={{ fontSize: 18, lineHeight: 1.6, color: 'var(--color-muted-dark)', marginBottom: 12 }}>
+          <p style={{ fontSize: 18, lineHeight: 1.6, color: 'var(--color-muted-dark)', marginBottom: 0 }}>
             {pageSeo?.intro || (
               <>
                 Discover {introTypeNoun} for sale in {city.name}, Florida, and let us make your {introSearchNoun}{' '}
@@ -1246,111 +1246,18 @@ export default async function CityListingsPage({ params, searchParams: searchPar
               </>
             )}
           </p>
-          <p style={{ fontSize: 18, lineHeight: 1.6, color: 'var(--color-muted-dark)' }}>
-            Start your {city.name} {introSearchNoun} search today.{' '}
-            <strong>
-              <ContactUsTrigger>Contact Us Today</ContactUsTrigger>
-            </strong>{' '}
-            to get started.
-          </p>
+          {/* "Start your search today. Contact Us Today" line dropped 2026-12-08
+              (per Ryan: declutter above the listings); the Call/Text bar covers it. */}
         </div>
-        {/* Oceanfront "at a Glance" (2026-11-27) — live MLS numbers by type,
-            see components/OceanfrontAtAGlance.js. */}
-        {OCEANFRONT_GLANCE_CITIES.has(citySlug) &&
-          (isOceanfront || isOceanfrontCombined || waterLand?.waterfront === 'Oceanfront') && (
-            <OceanfrontAtAGlance citySlug={citySlug} cityName={city.name} asOf={asOf} />
-          )}
-        {/* Condos "at a Glance" (2026-11-27) — see components/CondosAtAGlance.js. */}
+        {/* Above the listings, one short line (2026-12-08, per Ryan: declutter
+            above the listings). The full "at a Glance" boxes, the area guide and
+            neighborhood links and the guide offer moved below the listings. */}
         {CONDO_GLANCE_CITIES.has(citySlug) && propertySlug === 'condos-for-sale' && (
-          <CondosAtAGlance citySlug={citySlug} cityName={city.name} asOf={asOf} showBuildingsLink={Boolean(condoComparison?.length)} />
+          <CondosAtAGlance citySlug={citySlug} cityName={city.name} asOf={asOf} mode="line" />
         )}
-        {/* Homes "at a Glance" (2026-11-27). */}
         {HOME_GLANCE_CITIES.has(citySlug) && propertySlug === 'homes-for-sale' && (
-          <PropertyAtAGlance
-            citySlug={citySlug}
-            cityName={city.name}
-            asOf={asOf}
-            propertyType="Home"
-            extra={homeGlanceExtra}
-          />
+          <PropertyAtAGlance citySlug={citySlug} cityName={city.name} asOf={asOf} propertyType="Home" mode="line" />
         )}
-        {/* Area Guide link (2026-09-24, per Ryan: "Add a link to the top of
-            the page... right under the intro text" — a single small text
-            link, not a third button, per his "very easy to navigate
-            without a lot of text" instruction, so it adds no visual weight
-            to the listings page itself. */}
-        {showAreaGuideLink && (
-          <p style={{ fontSize: 15, marginBottom: 12 }}>
-            <Link href={`/${citySlug}/area-guide`} style={{ color: '#000', textDecoration: 'underline' }}>
-              {city.name} Area Guide →
-            </Link>
-          </p>
-        )}
-        <NeighborhoodLinkRow cityName={city.name} links={CITY_NEIGHBORHOOD_LINKS[citySlug]} />
-        {/* Oceanfront cross-link (2026-09-26, per Ryan) — see
-            showOceanfrontCrossLink's own comment above. Descriptive link
-            text ("See Oceanfront Condos For Sale") rather than the "Click
-            Here" Ryan first suggested, matching every other link's style on
-            this page/site (better for SEO and for anyone using a screen
-            reader, where link text needs to make sense out of context) —
-            Ryan said to use whatever wording works best. */}
-        {showOceanfrontCrossLink && (
-          <p style={{ fontSize: 15, marginBottom: 12 }}>
-            Looking for oceanfront {propertyType === 'Condo' ? 'condos' : 'homes'} in {city.name}?{' '}
-            <Link
-              href={`/${citySlug}/${OCEANFRONT_PROPERTY_TYPE_TO_SLUG[propertyType]}`}
-              style={{ color: '#000', textDecoration: 'underline' }}
-            >
-              See Oceanfront {propertyType === 'Condo' ? 'Condos' : 'Homes'} For Sale →
-            </Link>
-          </p>
-        )}
-        {/* Condo-community cross-links (per Ryan, 2026-09-19 — see
-            isMelbourneBeachCondos's comment above). Started with just Beach
-            Woods (the new /neighborhoods/beach-woods page), then extended
-            same day to also link Harbor Island Beach Club's and Aquarina's
-            own Condo-filtered views (?propertyType=Condo, per Ryan's exact
-            URLs) from this same page. Aquarina is a real Melbourne Beach
-            neighborhood, so that one's a natural fit; Harbor Island Beach
-            Club is actually seeded under Indian Harbour Beach (see
-            NEIGHBORHOODS in the backend's seed.js) — linked here anyway
-            since Ryan asked for it by name/URL specifically, not because it
-            shares Melbourne Beach as its city.
-            One combined sentence with all 3 links, not three separate
-            paragraphs or the bold grid style used for the Viera Builders
-            sibling links — this is a short "see also" list pointing off
-            this page to related communities, not a cluster of sibling pages
-            linking to each other, so the lighter treatment (matching the
-            Adelaide/Aripeka/etc. "Contact Us Today" paragraph styling
-            already on this same page) fits better than a big call-to-action
-            block would. Order is Harbor Island Beach Club, then Aquarina,
-            then Beach Woods last, per Ryan's explicit reorder request
-            (2026-09-19, same day) — originally Beach Woods was listed
-            first. */}
-        {/* The "Looking for a specific community?" sentence (Harbor Island
-            Beach Club, Aquarina, Beach Woods) moved into the Melbourne Beach
-            Condo Communities & Buildings directory below the listings
-            (2026-10-08, per Ryan) — see lib/condoBuildings.js. */}
-        {/* Relocation guide near the top (2026-11-13) — GuideStrip.js. */}
-        {/* Condo pages offer the town's condo guide (2026-11-14). */}
-        {propertyType === 'Condo' && condoGuideForTown(citySlug) ? (
-          <NeighborhoodGuideStrip
-            slug={condoGuideForTown(citySlug)}
-            label={(oceanfrontAlert || townAlert)?.label || `${city.name} condos`}
-            filter={(oceanfrontAlert || townAlert)?.filter || { ...cityListingsQueryParams(citySlug), propertyType }}
-          />
-        ) : NEIGHBORHOOD_GUIDES[citySlug] ? (
-          <NeighborhoodGuideStrip
-            slug={citySlug}
-            label={(oceanfrontAlert || townAlert)?.label || `${city.name} ${propertyType === 'Land' ? 'land' : 'homes'}`}
-            filter={(oceanfrontAlert || townAlert)?.filter || { ...cityListingsQueryParams(citySlug), propertyType }}
-          />
-        ) : (
-          GUIDE_TOWNS[citySlug] && <GuideStrip townSlug={citySlug} />
-        )}
-        <p style={{ fontSize: 13, color: 'var(--color-muted)', marginBottom: 12 }}>
-          {total} result{total === 1 ? '' : 's'}
-        </p>
       </div>
 
       <FilterBar
@@ -1441,6 +1348,27 @@ export default async function CityListingsPage({ params, searchParams: searchPar
         ) : null}
         {/* Free relocation guide offer, opening with this town (2026-10-11). */}
         <RelocationGuidePromo townSlug={citySlug} />
+        {/* Moved from above the listings (2026-12-08, per Ryan: declutter). */}
+        {/* Oceanfront "at a Glance" (2026-11-27) — live MLS numbers by type,
+            see components/OceanfrontAtAGlance.js. */}
+        {OCEANFRONT_GLANCE_CITIES.has(citySlug) &&
+          (isOceanfront || isOceanfrontCombined || waterLand?.waterfront === 'Oceanfront') && (
+            <OceanfrontAtAGlance citySlug={citySlug} cityName={city.name} asOf={asOf} />
+          )}
+        {/* Condos "at a Glance" (2026-11-27) — see components/CondosAtAGlance.js. */}
+        {CONDO_GLANCE_CITIES.has(citySlug) && propertySlug === 'condos-for-sale' && (
+          <CondosAtAGlance citySlug={citySlug} cityName={city.name} asOf={asOf} showBuildingsLink={Boolean(condoComparison?.length)} />
+        )}
+        {/* Homes "at a Glance" (2026-11-27). */}
+        {HOME_GLANCE_CITIES.has(citySlug) && propertySlug === 'homes-for-sale' && (
+          <PropertyAtAGlance
+            citySlug={citySlug}
+            cityName={city.name}
+            asOf={asOf}
+            propertyType="Home"
+            extra={homeGlanceExtra}
+          />
+        )}
         {/* Details halves of the town "at a Glance" boxes (2026-11-28, per Ryan:
             too tall above the listings on phones). */}
         {CONDO_GLANCE_CITIES.has(citySlug) && propertySlug === 'condos-for-sale' && (
@@ -1448,6 +1376,81 @@ export default async function CityListingsPage({ params, searchParams: searchPar
         )}
         {HOME_GLANCE_CITIES.has(citySlug) && propertySlug === 'homes-for-sale' && (
           <PropertyAtAGlance citySlug={citySlug} cityName={city.name} asOf={asOf} propertyType="Home" extra={homeGlanceExtra} mode="details" />
+        )}
+        {/* Area guide, neighborhood links and guide offer (moved below the listings 2026-12-08). */}
+        {/* Area Guide link (2026-09-24, per Ryan: "Add a link to the top of
+            the page... right under the intro text" — a single small text
+            link, not a third button, per his "very easy to navigate
+            without a lot of text" instruction, so it adds no visual weight
+            to the listings page itself. */}
+        {showAreaGuideLink && (
+          <p style={{ fontSize: 15, marginBottom: 12 }}>
+            <Link href={`/${citySlug}/area-guide`} style={{ color: '#000', textDecoration: 'underline' }}>
+              {city.name} Area Guide →
+            </Link>
+          </p>
+        )}
+        <NeighborhoodLinkRow cityName={city.name} links={CITY_NEIGHBORHOOD_LINKS[citySlug]} />
+        {/* Oceanfront cross-link (2026-09-26, per Ryan) — see
+            showOceanfrontCrossLink's own comment above. Descriptive link
+            text ("See Oceanfront Condos For Sale") rather than the "Click
+            Here" Ryan first suggested, matching every other link's style on
+            this page/site (better for SEO and for anyone using a screen
+            reader, where link text needs to make sense out of context) —
+            Ryan said to use whatever wording works best. */}
+        {showOceanfrontCrossLink && (
+          <p style={{ fontSize: 15, marginBottom: 12 }}>
+            Looking for oceanfront {propertyType === 'Condo' ? 'condos' : 'homes'} in {city.name}?{' '}
+            <Link
+              href={`/${citySlug}/${OCEANFRONT_PROPERTY_TYPE_TO_SLUG[propertyType]}`}
+              style={{ color: '#000', textDecoration: 'underline' }}
+            >
+              See Oceanfront {propertyType === 'Condo' ? 'Condos' : 'Homes'} For Sale →
+            </Link>
+          </p>
+        )}
+        {/* Condo-community cross-links (per Ryan, 2026-09-19 — see
+            isMelbourneBeachCondos's comment above). Started with just Beach
+            Woods (the new /neighborhoods/beach-woods page), then extended
+            same day to also link Harbor Island Beach Club's and Aquarina's
+            own Condo-filtered views (?propertyType=Condo, per Ryan's exact
+            URLs) from this same page. Aquarina is a real Melbourne Beach
+            neighborhood, so that one's a natural fit; Harbor Island Beach
+            Club is actually seeded under Indian Harbour Beach (see
+            NEIGHBORHOODS in the backend's seed.js) — linked here anyway
+            since Ryan asked for it by name/URL specifically, not because it
+            shares Melbourne Beach as its city.
+            One combined sentence with all 3 links, not three separate
+            paragraphs or the bold grid style used for the Viera Builders
+            sibling links — this is a short "see also" list pointing off
+            this page to related communities, not a cluster of sibling pages
+            linking to each other, so the lighter treatment (matching the
+            Adelaide/Aripeka/etc. "Contact Us Today" paragraph styling
+            already on this same page) fits better than a big call-to-action
+            block would. Order is Harbor Island Beach Club, then Aquarina,
+            then Beach Woods last, per Ryan's explicit reorder request
+            (2026-09-19, same day) — originally Beach Woods was listed
+            first. */}
+        {/* The "Looking for a specific community?" sentence (Harbor Island
+            Beach Club, Aquarina, Beach Woods) moved into the Melbourne Beach
+            Condo Communities & Buildings directory below the listings
+            (2026-10-08, per Ryan) — see lib/condoBuildings.js. */}
+        {/* Relocation guide near the top (2026-11-13) — GuideStrip.js. */}
+        {/* Condo pages offer the town's condo guide (2026-11-14). */}
+        {propertyType === 'Condo' && condoGuideForTown(citySlug) ? (
+          <NeighborhoodGuideStrip
+            slug={condoGuideForTown(citySlug)}
+            label={(oceanfrontAlert || townAlert)?.label || `${city.name} condos`}
+            filter={(oceanfrontAlert || townAlert)?.filter || { ...cityListingsQueryParams(citySlug), propertyType }}
+          />
+        ) : NEIGHBORHOOD_GUIDES[citySlug] ? (
+          <NeighborhoodGuideStrip
+            slug={citySlug}
+            label={(oceanfrontAlert || townAlert)?.label || `${city.name} ${propertyType === 'Land' ? 'land' : 'homes'}`}
+            filter={(oceanfrontAlert || townAlert)?.filter || { ...cityListingsQueryParams(citySlug), propertyType }}
+          />
+        ) : (
+          GUIDE_TOWNS[citySlug] && <GuideStrip townSlug={citySlug} />
         )}
         {/* Neighborhoods compared (2026-11-29, per Ryan) — NeighborhoodsCompared.js. */}
         {citySlug === 'melbourne-beach' && propertySlug === 'homes-for-sale' && (

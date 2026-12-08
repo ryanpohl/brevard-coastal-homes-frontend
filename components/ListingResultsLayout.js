@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import ListingCard from './ListingCard';
 import ListingMap from './ListingMap';
 import Pagination from './Pagination';
@@ -24,17 +24,41 @@ import Pagination from './Pagination';
 // visitor hasn't filtered, so an empty community doesn't read as broken.
 export default function ListingResultsLayout({ mapCenter, results, mapZoom, resultsLabel, labelExtra, emptyMessage, page, totalPages }) {
     const [hoveredId, setHoveredId] = useState(null);
+    // Phones (2026-12-08, per Ryan: declutter above the listings): the homes
+    // come first and the map opens with a "Show map" button. CSS hides the
+    // map under 900px until it is opened; on a phone it isn't even loaded
+    // until then. Computers keep the map beside the listings.
+    const [phone, setPhone] = useState(false);
+    const [mapOpen, setMapOpen] = useState(false);
+    const mapRef = useRef(null);
+    useEffect(() => {
+      if (mapOpen && phone) mapRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, [mapOpen, phone]);
+    useEffect(() => {
+      const mq = window.matchMedia('(max-width: 899px)');
+      const on = () => setPhone(mq.matches);
+      on();
+      mq.addEventListener?.('change', on);
+      return () => mq.removeEventListener?.('change', on);
+    }, []);
 
   return (
         <div className="listing-page-layout">
-          <div className="listing-page-map">
-            <ListingMap center={mapCenter} listings={results} height="100%" zoom={mapZoom} hoveredListingId={hoveredId} />
+          <div ref={mapRef} className={`listing-page-map${mapOpen ? ' is-open' : ''}`}>
+            {(!phone || mapOpen) && (
+              <ListingMap center={mapCenter} listings={results} height="100%" zoom={mapZoom} hoveredListingId={hoveredId} />
+            )}
     </div>
 
       <div>
             <div className="results-label-row">
               <span>{resultsLabel}</span>
               {labelExtra}
+              {results.length > 0 && (
+                <button type="button" className="map-toggle" aria-expanded={mapOpen} onClick={() => setMapOpen((o) => !o)}>
+                  {mapOpen ? 'Hide map' : 'Show map'}
+                </button>
+              )}
             </div>
 
         <div
