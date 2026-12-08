@@ -1749,7 +1749,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
               <>
                 <strong>A gated, new-construction Viera Builders community</strong> of modern Mediterranean-style homes in
                 Viera, FL 32940, walkable and golf-cart friendly. Viera Builders plans start at $790,400 (Carrington) and
-                run to $971,400 (Altamura II), as of November 2026.
+                run to $971,400 (Altamura II), as of December 2026.
               </>,
               <>
                 <strong>14 one- and two-story plans</strong> in two collections, Inglenook (65-ft lots) and Silverado (75-ft
