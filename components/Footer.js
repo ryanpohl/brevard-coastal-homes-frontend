@@ -283,6 +283,11 @@ export default function Footer({ cities = [], neighborhoods = [] }) {
               Best Cocoa Beach Condos
             </Link>
           </div>
+          <div style={{ marginBottom: 8 }}>
+            <Link href="/best-condos-cape-canaveral" className="footer-link" style={footerLinkStyle}>
+              Best Cape Canaveral Condos
+            </Link>
+          </div>
           {/* Moving to Brevard County relocation guide (2026-09-25, per
               Ryan) — fifth guide in this column, at the ~5-6 threshold
               this column's own top comment flags for swapping to a single
