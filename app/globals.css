@@ -3911,3 +3911,7 @@ body.signup-required .mobile-contact-bar {
 .more-guides__title { font-family: var(--font-inter-tight); font-size: 19px; color: var(--color-ink); margin: 0 0 10px; }
 .more-guides__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px 20px; }
 .more-guides__list a { color: var(--color-ink); text-decoration: underline; text-underline-offset: 3px; font-size: 15.5px; line-height: 1.6; }
+
+/* Adelaide / Aripeka request boxes (2026-12-08) — components/CommunityRequestBox.js. */
+.community-request { margin: 16px 0 20px; }
+.community-request .condo-docs__form .community-request__note { grid-column: 1 / -1; }

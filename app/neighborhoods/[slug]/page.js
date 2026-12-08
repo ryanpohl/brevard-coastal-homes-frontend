@@ -75,6 +75,7 @@ const GUIDE_TOWN_FOR_NEIGHBORHOOD = { 'harbor-island-beach-club': 'melbourne-bea
 const INCENTIVES_SOLD_OUT = new Set(['arrivas-village', 'avalonia']);
 import AripekaBuilderPrices from '@/components/AripekaBuilderPrices';
 import AdelaideBuilderPrices from '@/components/AdelaideBuilderPrices';
+import CommunityRequestBox from '@/components/CommunityRequestBox';
 import { adelaideBuilderFaq } from '@/lib/adelaideBuilders';
 import { ARIPEKA_BUILDERS, ARIPEKA_BUILDERS_AS_OF, aripekaBuilderFaq } from '@/lib/aripekaBuilders';
 import VieraBuilderPrices from '@/components/VieraBuilderPrices';
@@ -3235,6 +3236,8 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
             <ModelTourLine name="Aripeka" />
           </div>
         )}
+        {/* Resale watch box (2026-12-08, per Ryan: most Adelaide buyers want resales). */}
+        {isAdelaide && <CommunityRequestBox community="adelaide" />}
         {isAdelaide && <ModelTourLine name="Adelaide" />}
         {/* Details halves of the "at a Glance" boxes (2026-11-27). */}
         {glanceProps && <CommunityAtAGlance {...glanceProps} mode="details" />}
@@ -3255,6 +3258,8 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
           <HibcPricesHoa snapshot={communitySnapshot} sold={hibcSold} asOf={snapshotUpdated} mode="details" />
         )}
         {slug === 'aripeka' && <AripekaBuilderPrices />}
+        {/* Build request box (2026-12-08, per Ryan: most Aripeka buyers build). */}
+        {slug === 'aripeka' && primaryType !== 'Land' && <CommunityRequestBox community="aripeka" />}
         {slug === 'adelaide' && <ForSaleTable snapshot={communitySnapshot} asOf={snapshotUpdated} name="Adelaide" slug="adelaide" />}
         {isHarborIslandBeachClub && (
           <>
