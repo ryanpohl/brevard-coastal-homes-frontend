@@ -3967,3 +3967,11 @@ body.signup-required .mobile-contact-bar {
   .price-history { text-align: left; }
   .price-history table { margin-left: 0; }
 }
+
+/* Price history on listing cards (2026-12-08). */
+.card-price-history { margin: -2px 0 6px; font-size: 12px; cursor: default; }
+.card-price-history button { background: none; border: 0; padding: 4px 0; font: inherit; font-weight: 600; color: var(--color-ink-dark); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.card-price-history .price-history { margin-top: 0; font-size: 12px; text-align: left; }
+.card-price-history .price-history table { margin: 2px 0 0; width: 100%; }
+.card-price-history .price-history td { padding: 3px 0 3px 8px; }
+.card-price-history__note { color: var(--color-muted-dark); margin: 2px 0 0; }

@@ -10,6 +10,7 @@ import { formatPrice, formatHoaLine, isPricePerSqftPlausible, soldPricePerSqft, 
 import { useAuth } from '@/lib/auth-context';
 import * as api from '@/lib/api';
 import CardAlertButton from './CardAlertButton';
+import { CardPriceHistory } from './PriceHistory';
 import { markFavorite, useFavoriteIds } from '@/lib/favoriteIds';
 import { isWatchedHome } from '@/lib/alertMemory';
 import { shortOpenHouseLabel } from '@/lib/openHouseLabel';
@@ -364,6 +365,7 @@ export default function ListingCard({ listing, onHoverChange, priority = false, 
               </span>
           )}
 </p>
+{priceReduction != null && listing.status !== 'Sold' && <CardPriceHistory listingId={listing.id} />}
 {showAssocFee && (
             <p style={{ fontSize: 13, fontWeight: 600, color: 'var(--color-ink)', marginBottom: 4 }}>
             HOA {formatHoaLine(listing)}
