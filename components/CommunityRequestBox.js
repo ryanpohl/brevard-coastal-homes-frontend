@@ -3,84 +3,115 @@
 import { useState } from 'react';
 import * as api from '@/lib/api';
 import TextQrButton from '@/components/TextQrButton';
+import { usePathname } from 'next/navigation';
+import { rememberAlertEmail } from '@/lib/alertMemory';
 
 /**
- * Community request boxes (2026-12-08, per Ryan): Adelaide buyers mostly want
- * resales ("text me when one lists"); Aripeka buyers mostly want to build
- * (homesites, price lists, build times). Same look and plumbing as the condo
- * documents box (components/CondoDocsRequest.js): "Text Ryan" with a starter
- * text (QR code on a computer), or a short form through the existing
- * ask_question inquiry (GA: question_request). Email OR phone. In the page,
- * never a popup. No financing language: many of these buyers pay cash.
+ * Basic "Get new listings first" box (2026-12-08, per Ryan: new listings in
+ * these communities are rare, so one very basic box, no price points). It
+ * replaces the plain email alert box under the listings on these pages.
+ * "Text Ryan" with a starter text (QR code on a computer), or name plus
+ * phone or email through the existing ask_question inquiry (GA:
+ * question_request). With an email, the visitor also gets the same listing
+ * alert emails. In the page, never a popup. No financing language.
+ *
+ * Harbor Island Beach Club: buyers usually want either a home or a condo
+ * (per Ryan), so its Homes and Condos pages each get their own box, and the
+ * main page asks "Homes or condos?" first.
  */
-const VARIANTS = {
-  adelaide: {
-    title: 'Looking for an Adelaide resale? Get a text from Ryan when one lists',
-    lead: 'Adelaide resales don’t come up often, and the good ones go fast. Tell Ryan what you’re looking for and he’ll text you:',
-    items: [
-      'New Adelaide resales the day they hit the MLS',
-      'What similar Adelaide homes recently sold for, so you know a fair price',
-      'Builder price lists too, if you’re open to building new',
-    ],
-    text: "Hi Ryan, I'm looking for a resale in Adelaide. Can you let me know when one comes up?",
-    tag: 'Adelaide resale watch: please text me when an Adelaide resale that fits comes up.',
-    button: 'Text Me When One Lists',
-    place: 'adelaide_resale',
-  },
-  aripeka: {
-    title: 'Building in Aripeka? Get the available homesites and builder price lists',
-    lead: 'Most Aripeka buyers build. Ryan can get you:',
-    items: [
-      'Homesites still available, including builder lots that aren’t on the MLS',
-      'Each builder’s current price list, plans and build time',
-      'Move-in-ready and nearly finished homes, if you’d rather not wait',
-    ],
-    text: "Hi Ryan, I'm thinking about building in Aripeka. Can you send me the available homesites and builder price lists?",
-    tag: 'Aripeka build request: please send the available homesites, builder price lists and build times.',
-    button: 'Get the Homesites & Price Lists',
-    place: 'aripeka_build',
-  },
+const COMMUNITIES = {
+  adelaide: { name: 'Adelaide', things: 'homes', thing: 'home', place: 'adelaide' },
+  aripeka: { name: 'Aripeka', things: 'homes and homesites', thing: 'home or homesite', place: 'aripeka' },
+  'summer-lakes': { name: 'Summer Lakes', things: 'homes', thing: 'home', place: 'summer_lakes' },
+  'harbor-island-beach-club': { name: 'Harbor Island Beach Club', split: true, place: 'hibc' },
 };
 
-export default function CommunityRequestBox({ community }) {
-  const v = VARIANTS[community];
-  const [form, setForm] = useState({ name: '', email: '', phone: '', note: '' });
+const KINDS = {
+  home: { things: 'homes', thing: 'home', propertyType: 'Home', label: 'Homes' },
+  condo: { things: 'condos', thing: 'condo', propertyType: 'Condo', label: 'Condos' },
+};
+
+export default function CommunityRequestBox({ community, kind = null, alertFilter = null }) {
+  const c = COMMUNITIES[community];
+  const pathname = usePathname();
+  const [form, setForm] = useState({ name: '', email: '', phone: '' });
+  const [picked, setPicked] = useState(null);
   const [status, setStatus] = useState({ submitting: false, error: '', success: '' });
-  if (!v) return null;
+  if (!c) return null;
   const update = (k, val) => setForm((f) => ({ ...f, [k]: val }));
+
+  // HIBC: the page's own Homes/Condos view decides; on the main page, the visitor picks.
+  const askKind = c.split && !KINDS[kind];
+  const k = c.split ? KINDS[kind] || KINDS[picked] || null : null;
+  const things = k ? k.things : c.things || 'listings';
+  const thing = k ? k.thing : c.thing || 'home or condo';
+  const title = c.split && k ? `Get new ${c.name} ${k.thing} listings first` : `Get new ${c.name} listings first`;
+  const lead = `New ${c.name} ${c.split && !k ? 'homes and condos' : things} don’t come up often. Leave your email or number and you’ll hear the day one lists.`;
+  const text = `Hi Ryan, please let me know when a new ${thing} lists in ${c.name}.`;
+  const place = `${c.place}${c.split && KINDS[kind] ? `_${kind}` : ''}_listings`;
 
   async function submit(e) {
     e.preventDefault();
+    if (askKind && !k) {
+      setStatus({ submitting: false, error: 'Please pick homes or condos.', success: '' });
+      return;
+    }
     setStatus({ submitting: true, error: '', success: '' });
     try {
-      const { note, ...rest } = form;
       const result = await api.submitAskQuestion({
-        ...rest,
-        propertyAddress: community === 'adelaide' ? 'Adelaide (Viera) resale watch' : 'Aripeka (Viera) homesites and builder price lists',
-        message: note.trim() ? `${v.tag} Looking for: ${note.trim()}` : v.tag,
+        ...form,
+        propertyAddress: `${c.name}: new listings (${things})`,
+        message: `${c.name} new listings: please let me know when a new ${c.name} ${thing} lists.`,
       });
-      setStatus({ submitting: false, error: '', success: result.message || 'Thanks — Ryan will be in touch shortly.' });
+      let extra = '';
+      const email = form.email.trim();
+      if (alertFilter && email) {
+        try {
+          const filter = k ? { ...alertFilter, propertyType: k.propertyType } : alertFilter;
+          const label = k ? `${c.name} ${k.things}` : c.name;
+          await api.subscribeListingAlert({ email, label, pagePath: pathname, filter });
+          rememberAlertEmail(email);
+          extra = ` You'll get an email the day a new ${c.name} ${thing} lists.`;
+        } catch {
+          // The request reached Ryan; the alert is a bonus.
+        }
+      }
+      setStatus({ submitting: false, error: '', success: `${result.message || 'Thanks — Ryan will be in touch shortly.'}${extra}` });
     } catch (err) {
       setStatus({ submitting: false, error: err.message || 'Something went wrong. Please try again.', success: '' });
     }
   }
 
   return (
-    <section className="condo-docs community-request" aria-labelledby={`${v.place}-title`}>
-      <h2 id={`${v.place}-title`} className="condo-docs__title">
-        {v.title}
+    <section id="listing-alerts" className="condo-docs community-request" aria-labelledby={`${place}-title`}>
+      <h2 id={`${place}-title`} className="condo-docs__title">
+        {title}
       </h2>
-      <p className="condo-docs__lead">{v.lead}</p>
-      <ul className="condo-docs__list">
-        {v.items.map((i) => (
-          <li key={i}>{i}</li>
-        ))}
-      </ul>
+      <p className="condo-docs__lead">{lead}</p>
       {status.success ? (
         <p className="condo-docs__done">{status.success}</p>
       ) : (
         <div className="condo-docs__actions">
-          <TextQrButton place={v.place} message={v.text} className="btn btn-gold condo-docs__text">
+          {askKind && (
+            <div className="home-search__picks community-request__picks" role="radiogroup" aria-label="Homes or condos?">
+              {['home', 'condo'].map((key) => (
+                <button
+                  key={key}
+                  type="button"
+                  role="radio"
+                  aria-checked={picked === key}
+                  className={`home-search__pick${picked === key ? ' is-on' : ''}`}
+                  onClick={() => {
+                    setPicked(key);
+                    setStatus((s) => ({ ...s, error: '' }));
+                  }}
+                >
+                  {KINDS[key].label}
+                </button>
+              ))}
+            </div>
+          )}
+          <TextQrButton place={place} message={text} className="btn btn-gold condo-docs__text">
             Text Ryan
           </TextQrButton>
           <span className="condo-docs__or">or leave your number or email:</span>
@@ -102,15 +133,8 @@ export default function CommunityRequestBox({ community }) {
               value={form.email}
               onChange={(e) => update('email', e.target.value)}
             />
-            <input
-              aria-label="What are you looking for? (optional)"
-              className="community-request__note"
-              placeholder={community === 'adelaide' ? 'What are you looking for? e.g. 4 bedrooms, pool (optional)' : 'What are you looking for? e.g. lake lot, 4 bedrooms (optional)'}
-              value={form.note}
-              onChange={(e) => update('note', e.target.value)}
-            />
             <button type="submit" className="btn btn-primary" disabled={status.submitting}>
-              {status.submitting ? 'Sending…' : v.button}
+              {status.submitting ? 'Sending…' : 'Get New Listings'}
             </button>
           </form>
           {status.error && <p className="error-text">{status.error}</p>}

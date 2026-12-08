@@ -76,6 +76,9 @@ const INCENTIVES_SOLD_OUT = new Set(['arrivas-village', 'avalonia']);
 import AripekaBuilderPrices from '@/components/AripekaBuilderPrices';
 import AdelaideBuilderPrices from '@/components/AdelaideBuilderPrices';
 import CommunityRequestBox from '@/components/CommunityRequestBox';
+
+// Communities with the basic "Get new listings first" box (components/CommunityRequestBox.js).
+const REQUEST_BOX_COMMUNITIES = new Set(['adelaide', 'aripeka', 'summer-lakes', 'harbor-island-beach-club']);
 import { adelaideBuilderFaq } from '@/lib/adelaideBuilders';
 import { ARIPEKA_BUILDERS, ARIPEKA_BUILDERS_AS_OF, aripekaBuilderFaq } from '@/lib/aripekaBuilders';
 import VieraBuilderPrices from '@/components/VieraBuilderPrices';
@@ -3209,7 +3212,18 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
           totalPages={totalPages}
         />
         {/* Calls to action right under the listings (2026-11-30, per Ryan). */}
-        <ListingAlertSignup label={neighborhood.name} kind={alertKind} filter={alertFilter} />
+        {/* Adelaide, Aripeka, Summer Lakes and Harbor Island Beach Club (2026-12-08,
+            per Ryan): one basic "Get new listings first" box (text, phone or email;
+            email also gets the alerts) in place of the plain email alert box. */}
+        {REQUEST_BOX_COMMUNITIES.has(slug) ? (
+          <CommunityRequestBox
+            community={slug}
+            kind={searchParams.__viewPropertyType ? alertKind : null}
+            alertFilter={alertFilter}
+          />
+        ) : (
+          <ListingAlertSignup label={neighborhood.name} kind={alertKind} filter={alertFilter} />
+        )}
         {/* Out-of-state buyers: video tour + free relocation guide (2026-11-02). */}
         <OutOfStateBuyers townSlug={GUIDE_TOWN_FOR_NEIGHBORHOOD[slug] || neighborhood.city?.slug} />
         {/* New-listing email alerts (2026-10-09, per Ryan) — matches this
@@ -3236,8 +3250,6 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
             <ModelTourLine name="Aripeka" />
           </div>
         )}
-        {/* Resale watch box (2026-12-08, per Ryan: most Adelaide buyers want resales). */}
-        {isAdelaide && <CommunityRequestBox community="adelaide" />}
         {isAdelaide && <ModelTourLine name="Adelaide" />}
         {/* Details halves of the "at a Glance" boxes (2026-11-27). */}
         {glanceProps && <CommunityAtAGlance {...glanceProps} mode="details" />}
@@ -3258,8 +3270,6 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
           <HibcPricesHoa snapshot={communitySnapshot} sold={hibcSold} asOf={snapshotUpdated} mode="details" />
         )}
         {slug === 'aripeka' && <AripekaBuilderPrices />}
-        {/* Build request box (2026-12-08, per Ryan: most Aripeka buyers build). */}
-        {slug === 'aripeka' && primaryType !== 'Land' && <CommunityRequestBox community="aripeka" />}
         {slug === 'adelaide' && <ForSaleTable snapshot={communitySnapshot} asOf={snapshotUpdated} name="Adelaide" slug="adelaide" />}
         {isHarborIslandBeachClub && (
           <>
