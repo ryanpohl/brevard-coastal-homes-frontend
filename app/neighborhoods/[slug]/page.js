@@ -1717,7 +1717,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
               <>
                 <strong>A new-construction Viera Builders community</strong> of single-family homes in Viera West
                 (Melbourne, FL 32940), with a gated section. Viera Builders plans start at $517,400 (Charlotte, 1,721 sq
-                ft) and run to $905,400 (Renwick); the gated section starts at $761,400 (Raiford), as of November 2026.
+                ft) and run to $905,400 (Renwick); the gated section starts at $761,400 (Raiford), as of December 2026.
               </>,
               <>
                 <strong>Model home:</strong> 3025 Karelian Drive, Melbourne (one of three Farallon Fields models; contact
