@@ -3915,3 +3915,19 @@ body.signup-required .mobile-contact-bar {
 /* Adelaide / Aripeka request boxes (2026-12-08) — components/CommunityRequestBox.js. */
 .community-request { margin: 16px 0 20px; }
 .community-request .condo-docs__form .community-request__note { grid-column: 1 / -1; }
+
+/* Budget + kind of home request box (2026-12-08) — components/HomeSearchRequest.js. */
+.home-search { margin: 16px 0 20px; }
+.home-search__form { display: flex; flex-direction: column; gap: 10px; }
+.home-search__label { font-size: 14px; font-weight: 600; color: var(--color-ink); margin-top: 4px; text-transform: uppercase; letter-spacing: .04em; }
+.home-search__picks { display: flex; flex-wrap: wrap; gap: 8px; }
+.home-search__pick { padding: 9px 16px; border: 1px solid var(--color-border-light); border-radius: 999px; background: #fff; color: var(--color-ink); font-size: 15px; cursor: pointer; }
+.home-search__pick:hover { border-color: var(--color-gold); }
+.home-search__pick.is-on { background: var(--color-ink); border-color: var(--color-ink); color: #fff; }
+.home-search__note { width: 100%; }
+.home-search__text { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
+.home-search .condo-docs__form { margin-top: 2px; }
+@media (max-width: 720px) {
+  .home-search__pick { flex: 1 1 calc(50% - 8px); text-align: center; }
+  .home-search__text { flex-direction: column; align-items: stretch; }
+}

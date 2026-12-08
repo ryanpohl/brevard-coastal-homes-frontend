@@ -69,6 +69,7 @@ import SoldReportSignup from '@/components/SoldReportSignup';
 import LivingInCapeCanaveral, { TO_COVE_MI, livingCapeCanaveralQa } from '@/components/LivingInCapeCanaveral';
 import LivingInCocoaBeach, { COCOA_LANDMARK_DISTANCES, livingCocoaBeachQa } from '@/components/LivingInCocoaBeach';
 import { ContactBarMessage } from '@/components/MobileContactBar';
+import HomeSearchRequest from '@/components/HomeSearchRequest';
 
 // City page intro copy (2026-09-16, per Ryan, pasting one template and
 // asking for it on every city page, with the city name and property type
@@ -1410,6 +1411,10 @@ export default async function CityListingsPage({ params, searchParams: searchPar
             filter={townAlert.filter}
             title={`Get new ${townAlert.label} & price drops by email`}
           />
+        )}
+        {/* Budget + kind of home request (2026-12-08, per Ryan): Melbourne Beach first. */}
+        {citySlug === 'melbourne-beach' && propertySlug === 'homes-for-sale' && townAlert && (
+          <HomeSearchRequest cityName={city.name} baseFilter={townAlert.filter} place="melbourne_beach_search" />
         )}
         {/* Free relocation guide offer, opening with this town (2026-10-11). */}
         <RelocationGuidePromo townSlug={citySlug} />
