@@ -22,6 +22,7 @@ import NeighborhoodGuideStrip from '@/components/NeighborhoodGuideStrip';
 import { condoGuideForTown } from '@/lib/neighborhoodGuides';
 import { formatMiles, nearbyFor } from '@/lib/nearby';
 import { ContactBarMessage } from '@/components/MobileContactBar';
+import CondoDocsRequest from '@/components/CondoDocsRequest';
 
 // Condo building page (2026-10-08, per Ryan): /{city}/condos/{building} —
 // see lib/condoBuildings.js for which buildings and why. Live from the MLS:
@@ -251,6 +252,11 @@ export default async function CondoBuildingPage({ params }) {
           </section>
         </div>
       )}
+
+      {/* Rental rules / HOA budget / inspection reports request (2026-12-08). */}
+      <div className="container" style={{ padding: '0 clamp(16px, 4vw, 56px) 24px', maxWidth: 760 }}>
+        <CondoDocsRequest name={name} cityName={cityName} />
+      </div>
 
       {data && <RecentlySold name={name} data={data.recentlySold} />}
 

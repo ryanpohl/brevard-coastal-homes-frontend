@@ -6,6 +6,7 @@ import { withSocialPreview } from '@/lib/socialPreview';
 import { ContactBarMessage } from '@/components/MobileContactBar';
 import * as api from '@/lib/api';
 import { cityListingsQueryParams } from '@/lib/constants';
+import MoreGuides from '@/components/MoreGuides';
 
 /**
  * Moving to Brevard County / Space Coast relocation guide (2026-09-25, per
@@ -374,6 +375,10 @@ export default async function MovingToBrevardPage() {
       <section style={{ marginBottom: 36 }}>
         <Faq items={faq} heading="Moving to Brevard County FAQ" />
       </section>
+
+      <div style={{ marginBottom: 36 }}>
+        <MoreGuides current="/moving-to-brevard" />
+      </div>
 
       <div className="card" style={{ padding: 24, textAlign: 'center' }}>
         <p style={{ fontSize: 16, marginBottom: 14 }}>

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Faq from '@/components/Faq';
 import RelocationGuidePromo from '@/components/RelocationGuidePromo';
+import MoreGuides from '@/components/MoreGuides';
 import CondoBuildingComparison from '@/components/CondoBuildingComparison';
 import { COCOA_LANDMARK_DISTANCES } from '@/components/LivingInCocoaBeach';
 import { ContactBarMessage } from '@/components/MobileContactBar';
@@ -231,6 +232,7 @@ export default async function BestCondosCocoaBeachPage() {
         <div style={{ marginTop: 32 }}>
           <RelocationGuidePromo townSlug="cocoa-beach" />
         </div>
+        <MoreGuides current="/best-condos-cocoa-beach" />
       </div>
     </div>
   );

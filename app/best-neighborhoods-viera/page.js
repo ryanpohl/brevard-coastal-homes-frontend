@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Faq from '@/components/Faq';
 import RelocationGuidePromo from '@/components/RelocationGuidePromo';
+import MoreGuides from '@/components/MoreGuides';
 import { TownNeighborhoodsCompared, VIERA_WEST_NEIGHBORHOODS, VIERA_NEIGHBORHOODS } from '@/components/MerrittIslandNeighborhoods';
 import { ContactBarMessage } from '@/components/MobileContactBar';
 import { withSocialPreview } from '@/lib/socialPreview';
@@ -144,6 +145,7 @@ export default function BestNeighborhoodsVieraPage() {
       <div style={{ marginTop: 32 }}>
         <RelocationGuidePromo townSlug="viera" />
       </div>
+      <MoreGuides current="/best-neighborhoods-viera" />
     </div>
   );
 }

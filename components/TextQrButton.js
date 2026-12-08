@@ -13,8 +13,10 @@ import { trackLead } from '@/lib/track';
  * sms: link. Opens only on click, never by itself. GA: text_qr_open with
  * where it was clicked; the text itself can't be tracked from a computer.
  */
-export default function TextQrButton({ place = 'header', children = 'Text', className = '' }) {
-  const { message } = useContext(MessageContext);
+export default function TextQrButton({ place = 'header', children = 'Text', className = '', message: own = '' }) {
+  // `message` (2026-12-08): a box's own starter text, e.g. the condo documents box.
+  const ctx = useContext(MessageContext);
+  const message = own || ctx.message;
   const [open, setOpen] = useState(false);
   const [svg, setSvg] = useState('');
   const boxRef = useRef(null);

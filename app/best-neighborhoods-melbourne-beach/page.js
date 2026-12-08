@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Faq from '@/components/Faq';
 import RelocationGuidePromo from '@/components/RelocationGuidePromo';
+import MoreGuides from '@/components/MoreGuides';
 import NeighborhoodsCompared, { MELBOURNE_BEACH_NEIGHBORHOODS } from '@/components/NeighborhoodsCompared';
 import { withSocialPreview } from '@/lib/socialPreview';
 
@@ -144,6 +145,7 @@ export default function BestNeighborhoodsMelbourneBeachPage() {
       <div style={{ marginTop: 32 }}>
         <RelocationGuidePromo townSlug="melbourne-beach" />
       </div>
+      <MoreGuides current="/best-neighborhoods-melbourne-beach" />
     </div>
   );
 }

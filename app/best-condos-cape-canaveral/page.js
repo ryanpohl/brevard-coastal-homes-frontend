@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Faq from '@/components/Faq';
 import RelocationGuidePromo from '@/components/RelocationGuidePromo';
+import MoreGuides from '@/components/MoreGuides';
 import CondoBuildingComparison from '@/components/CondoBuildingComparison';
 import { TO_COVE_MI } from '@/components/LivingInCapeCanaveral';
 import { ContactBarMessage } from '@/components/MobileContactBar';
@@ -226,6 +227,7 @@ export default async function BestCondosCapeCanaveralPage() {
         <div style={{ marginTop: 32 }}>
           <RelocationGuidePromo townSlug="cape-canaveral" />
         </div>
+        <MoreGuides current="/best-condos-cape-canaveral" />
       </div>
     </div>
   );

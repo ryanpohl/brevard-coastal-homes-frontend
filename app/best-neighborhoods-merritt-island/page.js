@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Faq from '@/components/Faq';
 import RelocationGuidePromo from '@/components/RelocationGuidePromo';
+import MoreGuides from '@/components/MoreGuides';
 import { TownNeighborhoodsCompared } from '@/components/MerrittIslandNeighborhoods';
 import { ContactBarMessage } from '@/components/MobileContactBar';
 import { SOUTH_MERRITT_ISLAND_LAT_MAX } from '@/lib/constants';
@@ -176,6 +177,7 @@ export default function BestNeighborhoodsMerrittIslandPage() {
       <div style={{ marginTop: 32 }}>
         <RelocationGuidePromo townSlug="merritt-island" />
       </div>
+      <MoreGuides current="/best-neighborhoods-merritt-island" />
     </div>
   );
 }
