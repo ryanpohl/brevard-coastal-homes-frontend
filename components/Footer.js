@@ -279,6 +279,11 @@ export default function Footer({ cities = [], neighborhoods = [] }) {
             </Link>
           </div>
           <div style={{ marginBottom: 8 }}>
+            <Link href="/best-neighborhoods-satellite-beach" className="footer-link" style={footerLinkStyle}>
+              Best Satellite Beach Neighborhoods
+            </Link>
+          </div>
+          <div style={{ marginBottom: 8 }}>
             <Link href="/best-condos-cocoa-beach" className="footer-link" style={footerLinkStyle}>
               Best Cocoa Beach Condos
             </Link>

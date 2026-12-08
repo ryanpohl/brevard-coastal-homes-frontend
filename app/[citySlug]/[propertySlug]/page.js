@@ -1443,7 +1443,7 @@ export default async function CityListingsPage({ params, searchParams: searchPar
           <TownNeighborhoodsCompared cityName="Cocoa Beach" list={COCOA_BEACH_NEIGHBORHOODS} asOf={asOf} />
         )}
         {citySlug === 'satellite-beach' && propertySlug === 'homes-for-sale' && (
-          <TownNeighborhoodsCompared cityName="Satellite Beach" list={SATELLITE_BEACH_NEIGHBORHOODS} asOf={asOf} />
+          <TownNeighborhoodsCompared cityName="Satellite Beach" list={SATELLITE_BEACH_NEIGHBORHOODS} asOf={asOf} bestHref="/best-neighborhoods-satellite-beach" bestName="Satellite Beach" />
         )}
         {citySlug === 'satellite-beach' && propertySlug === 'homes-for-sale' && <LivingInSatelliteBeach />}
         {citySlug === 'viera' && propertySlug === 'homes-for-sale' && (
