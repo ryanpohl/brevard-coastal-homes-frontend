@@ -3953,3 +3953,17 @@ body.signup-required .mobile-contact-bar {
   .hibc-facts { font-size: 11px; letter-spacing: 1px; gap: 4px 0; }
   .hibc-facts__dot { margin: 0 8px; }
 }
+
+/* Price history under the listing price (2026-12-08). */
+.price-history { margin-top: 6px; font-size: 14px; text-align: right; }
+.price-history summary { cursor: pointer; color: var(--color-ink-dark); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; list-style-position: inside; }
+.price-history table { margin: 8px 0 0 auto; border-collapse: collapse; text-align: left; }
+.price-history td { padding: 4px 0 4px 12px; border-top: 1px solid var(--color-border, #e5e5e5); white-space: nowrap; }
+.price-history td:first-child { padding-left: 0; color: var(--color-muted-dark); }
+.price-history__price { text-align: right; font-weight: 600; }
+.price-history__down { color: var(--color-error); font-weight: 700; }
+.price-history__up { color: var(--color-muted-dark); }
+@media (max-width: 640px) {
+  .price-history { text-align: left; }
+  .price-history table { margin-left: 0; }
+}

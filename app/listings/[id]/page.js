@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import * as api from '@/lib/api';
 import { formatPrice, PROPERTY_TYPE_LABEL, isPricePerSqftPlausible, soldPricePerSqft, formatSoldDate } from '@/lib/constants';
 import FavoriteButton from '@/components/FavoriteButton';
+import PriceHistory from '@/components/PriceHistory';
 import ShareHomeButton from '@/components/ShareHomeButton';
 import CardAlertButton from '@/components/CardAlertButton';
 import { HomeAlertSignup, InfoSheetRequest } from '@/components/ListingAlertSignup';
@@ -427,6 +428,7 @@ export default async function ListingDetailPage({ params }) {
                   {listing.daysOnMarket} {listing.daysOnMarket === 1 ? 'Day' : 'Days'} on Market
                 </div>
               )}
+              {listing.status !== 'Sold' && <PriceHistory listingId={listing.id} />}
               {/* Estimated monthly payment (2026-10-11, per Ryan) — opens the
                   full calculator, pre-filled with this home. Not for land or
                   sold homes. */}
