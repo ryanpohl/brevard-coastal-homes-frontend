@@ -40,7 +40,7 @@ export default function CondoDocsRequest({ name, cityName }) {
         Get the rental rules, HOA budget and inspection reports for {name}
       </h2>
       <p className="condo-docs__lead">
-        Before you buy a Florida condo, read the association&rsquo;s documents. Ryan can send you {name}&rsquo;s:
+        Before you buy a Florida condo, read the association&rsquo;s documents. Ryan can get you {name}&rsquo;s:
       </p>
       <ul className="condo-docs__list">
         <li>Rental rules and minimum rental period</li>
@@ -74,7 +74,7 @@ export default function CondoDocsRequest({ name, cityName }) {
               onChange={(e) => update('email', e.target.value)}
             />
             <button type="submit" className="btn btn-primary" disabled={status.submitting}>
-              {status.submitting ? 'Sending…' : 'Send Me the Documents'}
+              {status.submitting ? 'Sending…' : 'Get the Documents'}
             </button>
           </form>
           {status.error && <p className="error-text">{status.error}</p>}
