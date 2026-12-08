@@ -373,7 +373,7 @@ function RequestShowingForm({ listingId, listingAddress, dateOptions, user, form
         style={{ ...inputStyle, marginBottom: 10 }}
       />
       {/* Email OR phone, whichever they prefer (2026-12-07, per Ryan: make
-          reaching out as easy as possible). Make an Offer still asks for both. */}
+          reaching out as easy as possible). Make an Offer too, since 2026-12-08. */}
       <input
         type="tel"
         required={!(form.email || '').trim()}
@@ -437,20 +437,14 @@ function ModalShell({ onClose, maxWidth = 480, children }) {
 
 function MakeOfferModal({ listingId, listingAddress, onClose }) {
   const { user } = useAuth();
-  // propertyAddress auto-fills from the actual listing's address (per
-  // Ryan, 2026-08-17 — see the matching comment in RequestShowingForm
-  // above) — still a normal editable input, same as name/email already
-  // auto-filling from the signed-in user.
+  // Name plus phone or email only (2026-12-08, per Ryan: he contacts the
+  // buyer before writing up any offer, so the price, purchase plan, buyer
+  // agency and tour questions were dropped). The address comes from the listing.
   const [form, setForm] = useState({
     name: user?.name || '',
     email: user?.email || '',
     phone: '',
-    propertyAddress: listingAddress || '',
-    offerPrice: '',
   });
-  const [purchasePlan, setPurchasePlan] = useState(null); // 'cash' | 'financing'
-  const [hasBuyerAgency, setHasBuyerAgency] = useState(null); // 'yes' | 'no'
-  const [hasToured, setHasToured] = useState(null); // 'yes' | 'no'
   const [status, setStatus] = useState({ submitting: false, error: '', success: '' });
 
   function update(field, value) {
@@ -461,13 +455,7 @@ function MakeOfferModal({ listingId, listingAddress, onClose }) {
     e.preventDefault();
     setStatus({ submitting: true, error: '', success: '' });
     try {
-      const result = await api.submitMakeOffer({
-        ...form,
-        listingId,
-        purchasePlan: purchasePlan || undefined,
-        hasBuyerAgency: hasBuyerAgency || undefined,
-        hasToured: hasToured || undefined,
-      });
+      const result = await api.submitMakeOffer({ ...form, propertyAddress: listingAddress || undefined, listingId });
       setStatus({ submitting: false, error: '', success: result.message || "Thanks — we'll be in touch shortly." });
     } catch (err) {
       setStatus({ submitting: false, error: err.message || 'Something went wrong. Please try again.', success: '' });
@@ -492,67 +480,29 @@ function MakeOfferModal({ listingId, listingAddress, onClose }) {
           <p style={{ color: 'var(--color-success)' }}>{status.success}</p>
         ) : (
           <form onSubmit={submit}>
-            <div style={{ display: 'grid', gridTemplateColumns: '110px 1fr', gap: '14px 16px', alignItems: 'center' }}>
-              <label style={{ fontSize: 13, color: 'var(--color-ink)' }}>Name</label>
-              <input required value={form.name} onChange={(e) => update('name', e.target.value)} style={inputStyle} />
-              <label style={{ fontSize: 13, color: 'var(--color-ink)' }}>Email</label>
-              <input type="email" required value={form.email} onChange={(e) => update('email', e.target.value)} style={inputStyle} />
-              <label style={{ fontSize: 13, color: 'var(--color-ink)' }}>Mobile Phone</label>
-              <input type="tel" required value={form.phone} onChange={(e) => update('phone', e.target.value)} style={inputStyle} />
-              <label style={{ fontSize: 13, color: 'var(--color-ink)' }}>Address of Property</label>
+            <p style={{ fontSize: 15, lineHeight: 1.5, color: 'var(--color-muted-dark)', margin: '0 0 16px' }}>
+              {listingAddress ? <>Leave your name and number or email and Ryan will reach out about an offer on {listingAddress}.</> : <>Leave your name and number or email and Ryan will reach out about your offer.</>}
+            </p>
+            <div style={{ display: 'grid', gap: 12 }}>
+              <input aria-label="Name" placeholder="Name" required value={form.name} onChange={(e) => update('name', e.target.value)} style={inputStyle} />
               <input
-                value={form.propertyAddress}
-                onChange={(e) => update('propertyAddress', e.target.value)}
+                aria-label="Phone"
+                type="tel"
+                placeholder="Phone (or just email)"
+                required={!form.email.trim()}
+                value={form.phone}
+                onChange={(e) => update('phone', e.target.value)}
                 style={inputStyle}
               />
-              <label style={{ fontSize: 13, color: 'var(--color-ink)' }}>Offer Price</label>
               <input
-                type="number"
-                min="1"
-                required
-                value={form.offerPrice}
-                onChange={(e) => update('offerPrice', e.target.value)}
+                aria-label="Email"
+                type="email"
+                placeholder="Email (or just phone)"
+                required={!form.phone.trim()}
+                value={form.email}
+                onChange={(e) => update('email', e.target.value)}
                 style={inputStyle}
-                className="no-spinner"
               />
-            </div>
-
-            <div style={{ marginTop: 24 }}>
-              <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--color-ink)', marginBottom: 10 }}>How do you plan to purchase?</div>
-              <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap' }}>
-                <RadioLabel name="purchase-plan" checked={purchasePlan === 'cash'} onChange={() => setPurchasePlan('cash')}>
-                  I plan to make a cash offer
-                </RadioLabel>
-                <RadioLabel name="purchase-plan" checked={purchasePlan === 'financing'} onChange={() => setPurchasePlan('financing')}>
-                  I plan to use financing
-                </RadioLabel>
-              </div>
-            </div>
-
-            <div style={{ marginTop: 22 }}>
-              <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--color-ink)', marginBottom: 10 }}>
-                Have you signed an exclusive buyer agency agreement with another Agent or Broker?
-              </div>
-              <div style={{ display: 'flex', gap: 24 }}>
-                <RadioLabel name="buyer-agency" checked={hasBuyerAgency === 'yes'} onChange={() => setHasBuyerAgency('yes')}>
-                  Yes
-                </RadioLabel>
-                <RadioLabel name="buyer-agency" checked={hasBuyerAgency === 'no'} onChange={() => setHasBuyerAgency('no')}>
-                  No
-                </RadioLabel>
-              </div>
-            </div>
-
-            <div style={{ marginTop: 22 }}>
-              <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--color-ink)', marginBottom: 10 }}>Have you visited the property for a tour?</div>
-              <div style={{ display: 'flex', gap: 24 }}>
-                <RadioLabel name="toured" checked={hasToured === 'yes'} onChange={() => setHasToured('yes')}>
-                  Yes
-                </RadioLabel>
-                <RadioLabel name="toured" checked={hasToured === 'no'} onChange={() => setHasToured('no')}>
-                  No
-                </RadioLabel>
-              </div>
             </div>
 
             {status.error && (
@@ -583,7 +533,7 @@ function MakeOfferModal({ listingId, listingAddress, onClose }) {
                 opacity: status.submitting ? 0.7 : 1,
               }}
             >
-              {status.submitting ? 'Submitting…' : 'Submit Information Here'}
+              {status.submitting ? 'Sending…' : 'Send to Ryan'}
             </button>
             <div style={{ textAlign: 'center', fontSize: 13, color: 'var(--color-muted)', marginTop: 10 }}>
               *We will get back to you shortly.
@@ -755,14 +705,6 @@ function AskQuestionModal({ listingId, listingAddress, user, preset = null, onCl
   );
 }
 
-function RadioLabel({ name, checked, onChange, children }) {
-  return (
-    <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 14, color: 'var(--color-muted-dark)', cursor: 'pointer' }}>
-      <input type="radio" name={name} checked={checked} onChange={onChange} style={{ width: 'auto' }} />
-      {children}
-    </label>
-  );
-}
 
 // Tour type card (2026-11-30): a large tap target with a radio inside; the
 // featured (video) card gets a gold border and a small badge.
