@@ -2216,7 +2216,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
   // guidance on where prices start.
   const PRICE_GUIDE = {
     adelaide:
-      'Completed homes in Adelaide usually start around $1.8 million; new custom builds start around $1.3 million with AR Homes (lot included) and from $1.4 million with Élan (builders’ prices, November 2026).',
+      'Completed homes in Adelaide usually start around $1.8 million; new custom builds start around $1.3 million with AR Homes (lot included) and from $1.4 million with Élan (builders’ prices, December 2026).',
     aripeka:
       `A finished custom home in Aripeka, lot included, starts around $1.2 million, depending on the builder: ` +
       ARIPEKA_BUILDERS.map((b) => `${b.name} ${b.from} (${b.plan} plan)`).join(', ') +
