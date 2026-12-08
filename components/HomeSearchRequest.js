@@ -140,11 +140,11 @@ export default function HomeSearchRequest({ cityName, kind = 'home', oceanfront 
   return (
     <section id="listing-alerts" className="condo-docs home-search" aria-labelledby={`${place}-title`}>
       <h2 id={`${place}-title`} className="condo-docs__title">
-        Tell Ryan what {kind === 'condo' ? 'condo' : 'home'} you&rsquo;re looking for in {cityName}
+        {/* Wording per Ryan (2026-12-08). */}
+        Tell us what you&rsquo;re looking for in a {cityName} {noun}
       </h2>
       <p className="condo-docs__lead">
-        Pick your price{oceanfront ? ', bedrooms and oceanfront or not' : ' and bedrooms'}, and Ryan will let you know when a {noun} that
-        fits lists.
+        We&rsquo;ll email you every new listing that matches, the day it hits the market.
       </p>
       {status.success ? (
         <p className="condo-docs__done">{status.success}</p>
@@ -179,7 +179,7 @@ export default function HomeSearchRequest({ cityName, kind = 'home', oceanfront 
               onChange={(e) => update('email', e.target.value)}
             />
             <button type="submit" className="btn btn-primary" disabled={status.submitting}>
-              {status.submitting ? 'Sending…' : 'Let Me Know When One Lists'}
+              {status.submitting ? 'Sending…' : 'Send Me New Listings'}
             </button>
           </div>
           {status.error && <p className="error-text">{status.error}</p>}
