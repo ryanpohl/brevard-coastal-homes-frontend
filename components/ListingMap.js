@@ -125,7 +125,7 @@ export default function ListingMap({ center, listings = [], zoom = 12, height = 
 
     const daysOnMarketBadge =
       listing.daysOnMarket != null
-        ? `<div style="position: absolute; top: 8px; left: 8px; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,0.92); color: #1c2b30; font-size: 11px; font-weight: 700; box-shadow: 0 1px 4px rgba(0,0,0,0.25);">${listing.daysOnMarket} Days on Market</div>`
+        ? `<div style="position: absolute; top: 8px; left: 8px; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,0.92); color: #1c2b30; font-size: 11px; font-weight: 700; box-shadow: 0 1px 4px rgba(0,0,0,0.25);">${listing.daysOnMarket} ${listing.daysOnMarket === 1 ? 'Day' : 'Days'} on Market</div>`
         : '';
 
     // Arrow enlarged (2026-08-15, per Ryan: "the red arrow ... hard to

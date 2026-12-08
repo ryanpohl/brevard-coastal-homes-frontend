@@ -292,7 +292,7 @@ export default function ListingCard({ listing, onHoverChange, priority = false, 
                                  boxShadow: '0 1px 4px rgba(0,0,0,0.25)',
                }}
             >
-{listing.daysOnMarket} Days on Market
+{listing.daysOnMarket} {listing.daysOnMarket === 1 ? 'Day' : 'Days'} on Market
   </div>
           )}
 </div>

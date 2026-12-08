@@ -395,7 +395,8 @@ function RequestShowingForm({ listingId, listingAddress, dateOptions, user, form
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: '#8b2626',
+          // Site dark instead of red (2026-12-08, per Ryan), same as the offer form's button.
+          background: 'var(--color-ink-dark)',
           color: '#fff',
           fontSize: 14,
           fontWeight: 600,

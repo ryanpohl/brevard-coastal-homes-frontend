@@ -2343,6 +2343,12 @@ textarea:focus {
   .listing-price-row {
     justify-content: flex-start !important;
   }
+  /* Price right under the address (2026-12-08, per Ryan). */
+  .listing-head { flex-direction: column; gap: 12px !important; }
+  .listing-head__left { display: contents; }
+  .listing-head__address { order: 1; }
+  .listing-price-col { order: 2; }
+  .listing-head__extras { order: 3; }
 }
 
 /* Email prompt on listing pages (2026-10-13) — components/ListingEmailPrompt.js.

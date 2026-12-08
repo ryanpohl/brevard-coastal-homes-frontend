@@ -350,8 +350,12 @@ export default async function ListingDetailPage({ params }) {
           </div>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16, marginTop: 20 }}>
-            <div>
+          {/* Phones (2026-12-08, per Ryan): the price comes right under the
+              address, before the alert/info-sheet links and question buttons
+              (.listing-head CSS reorders; computers unchanged). */}
+          <div className="listing-head" style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16, marginTop: 20 }}>
+            <div className="listing-head__left">
+              <div className="listing-head__address">
                         {/* H1 (2026-09-25, SEO audit finding: none of the 21 listing
                             pages checked had an H1 — the address was rendered as two
                             plain, unstyled-semantically <div>s that only LOOKED like a
@@ -376,6 +380,8 @@ export default async function ListingDetailPage({ params }) {
   ? `SOLD ${formatSoldDate(listing.closeDate)}`
   : (listing.statusLabel || listing.status)?.toUpperCase()}
 </div>
+              </div>
+              <div className="listing-head__extras">
               {/* Price-drop/status alerts for this one home (2026-10-10, per
                   Ryan) — not for sold or off-market homes. Under the address
                   since 2026-10-12 (per Ryan: the price side was too busy). */}
@@ -388,6 +394,7 @@ export default async function ListingDetailPage({ params }) {
               {listing.status === 'Active' && (
                 <ListingQuestionButtons address={listing.address} mlsNumber={listing.mlsNumber} />
               )}
+              </div>
   </div>
             <div className="listing-price-col" style={{ textAlign: 'right' }}>
               <div className="listing-price-row" style={{ display: 'flex', alignItems: 'baseline', gap: 8, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
@@ -417,7 +424,7 @@ export default async function ListingDetailPage({ params }) {
                   CDOM number and wording as the listing cards' badge. */}
               {listing.daysOnMarket != null && listing.status !== 'Sold' && (
                 <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--color-muted-dark)', marginTop: 4 }}>
-                  {listing.daysOnMarket} Days on Market
+                  {listing.daysOnMarket} {listing.daysOnMarket === 1 ? 'Day' : 'Days'} on Market
                 </div>
               )}
               {/* Estimated monthly payment (2026-10-11, per Ryan) — opens the
