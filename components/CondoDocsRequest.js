@@ -35,7 +35,7 @@ export default function CondoDocsRequest({ name, cityName }) {
   }
 
   return (
-    <section className="condo-docs" aria-labelledby="condo-docs-title">
+    <section id="condo-docs" className="condo-docs" aria-labelledby="condo-docs-title">
       <h2 id="condo-docs-title" className="condo-docs__title">
         Get the rental rules, HOA budget and inspection reports for {name}
       </h2>

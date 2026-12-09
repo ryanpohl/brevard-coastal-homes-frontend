@@ -171,6 +171,10 @@ export default async function CondoBuildingPage({ params }) {
         {condoBuildingDetail(building) && (
           <p style={{ fontSize: 14, color: 'var(--color-muted)', marginBottom: 20 }}>{condoBuildingDetail(building)}</p>
         )}
+        {/* Jump link to this building's docs offer, which sits below the listings (2026-12-09). */}
+        <p className="condo-docs-jump">
+          <a href="#condo-docs">Get the rental rules, HOA budget &amp; inspection reports for {name} &darr;</a>
+        </p>
         {/* The town's condo guide (2026-11-14). */}
         {condoGuideForTown(citySlug) && <NeighborhoodGuideStrip
             slug={condoGuideForTown(citySlug)}

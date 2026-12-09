@@ -40,6 +40,13 @@ export default function PageEmailPrompt({ label, filter, kind = 'home', townSlug
     let done = false;
     const open = (onExit = false) => {
       if (done) return;
+      // Never cover the condo building docs request box while it is on
+      // screen (2026-12-09); it can still open later on scroll or exit.
+      const docs = document.getElementById('condo-docs');
+      if (docs && !onExit) {
+        const r = docs.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) return;
+      }
       done = true;
       setExit(onExit);
       setShow(true);
