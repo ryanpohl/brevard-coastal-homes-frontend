@@ -2489,6 +2489,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
             the subCommunity block below, restyled to match this one
             2026-09-18). */}
         {isVieraBuildersCommunitiesVieraWest && (
+          <div className="vb-links-top">
           <ul
             style={{
               display: 'grid',
@@ -2548,6 +2549,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
               </li>
             ))}
           </ul>
+          </div>
         )}
         {/* Sibling-community links on each individual Viera Builders page —
             restyled 2026-09-18 (per Ryan, pasting a screenshot of the hub
@@ -2582,7 +2584,11 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
             subCommunity (truthy only for the 6 leaf pages — the hub page
             itself uses isVieraBuildersCommunitiesVieraWest above instead,
             so the two blocks never both render). */}
-        {subCommunity && <VieraBuildersLinks currentSlug={subCommunity.slug} heading={VIERA_BUILDERS_COMMUNITIES_VIERA_WEST_H1} />}
+        {subCommunity && (
+          <div className="vb-links-top">
+            <VieraBuildersLinks currentSlug={subCommunity.slug} heading={VIERA_BUILDERS_COMMUNITIES_VIERA_WEST_H1} />
+          </div>
+        )}
         {/* Harbor Island Beach Club subtext — replaced entirely 2026-09-16,
             per Ryan: "Can you change the text on the harbor Island Beach
             Club to the following & add a link to 'Contact Us Today' and
@@ -3062,7 +3068,9 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
         )}
         {/* Avalonia gets the same Viera Builders link list (2026-10-25). */}
         {VIERA_BUILDERS_GRID_EXTRAS.some((c) => c.slug === slug) && (
-          <VieraBuildersLinks currentSlug={slug} heading={VIERA_BUILDERS_COMMUNITIES_VIERA_WEST_H1} />
+          <div className="vb-links-top">
+            <VieraBuildersLinks currentSlug={slug} heading={VIERA_BUILDERS_COMMUNITIES_VIERA_WEST_H1} />
+          </div>
         )}
         {/* Area Guide link (2026-09-24, per Ryan) — same placement/styling
             as the city pages' own link (app/[citySlug]/[propertySlug]/
@@ -3312,6 +3320,16 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
               {neighborhood.name} Area Guide →
             </Link>
           </p>
+        )}
+        {/* Viera Builders link list below the listings on phones (2026-12-09, per
+            Ryan); the copy above the listings shows on desktop only. */}
+        {(isVieraBuildersCommunitiesVieraWest || subCommunity || isVieraBuildersExtra) && (
+          <div className="vb-links-bottom">
+            <VieraBuildersLinks
+              currentSlug={isVieraBuildersCommunitiesVieraWest ? null : slug}
+              heading={VIERA_BUILDERS_COMMUNITIES_VIERA_WEST_H1}
+            />
+          </div>
         )}
         {siblingLinks && !SIBLING_LINKS_BELOW.has(slug) && (
           <NeighborhoodLinkRow cityName={`Other ${siblingLinks.cityName}`} links={siblingLinks.links} />
