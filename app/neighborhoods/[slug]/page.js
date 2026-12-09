@@ -2652,10 +2652,10 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
             <CommunityFacts slug={slug} />
             {/* Trimmed 2026-10-28 (per Ryan: less text above the listings). */}
             {/* One sentence (2026-12-08, per Ryan: declutter above the listings). */}
-            <p style={{ fontSize: 18, lineHeight: 1.6, color: 'var(--color-muted-dark)' }}>
+            <IntroMore style={{ fontSize: 18, lineHeight: 1.6, color: 'var(--color-muted-dark)' }}>
               Nightly rentals are allowed here, which is uncommon in the Melbourne Beach area and a draw for investors
               and second-home buyers.
-            </p>
+            </IntroMore>
             {/* Foreclosures link moved here 2026-09-27, per Ryan (comparing
                 it against the "Contact Us Today" link above it): it used
                 to live down in the filter bar's CTA button row
@@ -2683,6 +2683,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
                 Aripeka's builder lots, so the offer reads as its own thing. */}
             {/* Condos and main page only (2026-12-08, per Ryan: no single-family foreclosures here). */}
             {!(hasExplicitPropertyTypeFilter && primaryType === 'Home') && (
+            <div className={hasExplicitPropertyTypeFilter ? undefined : 'hibc-top-desktop'}>
             <div className="lots-callout">
               <div className="lots-callout__label">Bank-Owned Condos</div>
               <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--color-ink)', margin: 0 }}>
@@ -2694,6 +2695,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
                   <HarborIslandForeclosuresTrigger>Ask us about foreclosures in Harbor Island →</HarborIslandForeclosuresTrigger>
                 </strong>
               </p>
+            </div>
             </div>
             )}
             {/* Reciprocal Homes<->Condos cross-link (per Ryan, 2026-09-20):
@@ -2711,7 +2713,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
                 Viera Builders sibling-grid style — this is one related
                 link, not a cluster of sibling pages. */}
             {hasExplicitPropertyTypeFilter && (
-              <p style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--color-muted-dark)', marginTop: 12 }}>
+              <p className="hibc-top-desktop" style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--color-muted-dark)', marginTop: 12 }}>
                 {primaryType === 'Condo' ? (
                   <>
                     Looking for a home instead? See{' '}
@@ -3320,6 +3322,54 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
               {neighborhood.name} Area Guide →
             </Link>
           </p>
+        )}
+        {/* Harbor Island Beach Club on phones (2026-12-09, per Ryan): the main page's
+            bank-owned box and the homes/condos cross-link sit below the listings;
+            the condos page keeps its bank-owned box above them. */}
+        {isHarborIslandBeachClub && (
+          <div className="hibc-below-phone" style={{ marginTop: 24 }}>
+            {!hasExplicitPropertyTypeFilter && (
+            <div className="lots-callout">
+              <div className="lots-callout__label">Bank-Owned Condos</div>
+              <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--color-ink)', margin: 0 }}>
+                {/* Per Ryan (2026-10-28): about 17 foreclosures available now, only
+                    2 or 3 of them on the MLS — no number here since it changes. */}
+                Foreclosed, bank-owned condos are available in Harbor Island right now, and most of them aren&rsquo;t
+                listed on the MLS.{' '}
+                <strong>
+                  <HarborIslandForeclosuresTrigger>Ask us about foreclosures in Harbor Island →</HarborIslandForeclosuresTrigger>
+                </strong>
+              </p>
+            </div>
+            )}
+            {hasExplicitPropertyTypeFilter && (
+              <p style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--color-muted-dark)', marginTop: 12 }}>
+                {primaryType === 'Condo' ? (
+                  <>
+                    Looking for a home instead? See{' '}
+                    <Link
+                      href="/neighborhoods/harbor-island-beach-club/homes-for-sale"
+                      style={{ color: '#000', textDecoration: 'underline' }}
+                    >
+                      Harbor Island Beach Club Homes For Sale
+                    </Link>
+                    .
+                  </>
+                ) : (
+                  <>
+                    Looking for a condo instead? See{' '}
+                    <Link
+                      href="/neighborhoods/harbor-island-beach-club/condos-for-sale"
+                      style={{ color: '#000', textDecoration: 'underline' }}
+                    >
+                      Harbor Island Beach Club Condos For Sale
+                    </Link>
+                    .
+                  </>
+                )}
+              </p>
+            )}
+          </div>
         )}
         {/* Viera Builders link list below the listings on phones (2026-12-09, per
             Ryan); the copy above the listings shows on desktop only. */}

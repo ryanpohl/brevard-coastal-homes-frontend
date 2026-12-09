@@ -3982,6 +3982,7 @@ body.signup-required .mobile-contact-bar {
   .intro-more--closed:not(.intro-more--block) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   .intro-more--block.intro-more--closed { max-height: 3.2em; overflow: hidden; font-size: 18px; line-height: 1.6; }
   .intro-more--block.intro-more--closed > p { margin: 0 !important; }
+  p.intro-more--closed { margin-bottom: 4px !important; }
   .intro-more__toggle { display: inline-block; margin-bottom: 12px; background: none; border: 0; padding: 4px 0 0; font: inherit; font-size: 15px; font-weight: 600; color: var(--color-ink-dark); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 }
 
@@ -3990,4 +3991,11 @@ body.signup-required .mobile-contact-bar {
 @media (max-width: 640px) {
   .vb-links-top { display: none; }
   .vb-links-bottom { display: block; margin-top: 24px; }
+}
+
+/* Harbor Island Beach Club: some top boxes move below the listings on phones (2026-12-09). */
+.hibc-below-phone { display: none; }
+@media (max-width: 640px) {
+  .hibc-top-desktop { display: none !important; }
+  .hibc-below-phone { display: block; }
 }
