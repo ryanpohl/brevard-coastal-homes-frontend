@@ -298,7 +298,16 @@ export default async function ListingDetailPage({ params }) {
 
 {/* LEFT: photos, header, stats, description, map */}
         <div>
-          <ListingBreadcrumbs items={breadcrumbs} />
+          {/* Computers: price and size beside the breadcrumbs so they are on
+              the first screen above the photo (2026-12-09). Hidden on phones,
+              which show them on the status line. */}
+          <div className="listing-topline">
+            <ListingBreadcrumbs items={breadcrumbs} />
+            <div className="listing-topline__summary">
+              {listing.status === 'Sold' && listing.closePrice != null ? `Sold ${formatPrice(listing.closePrice)}` : formatPrice(listing.price)}
+              {quickFacts && <span className="listing-topline__facts"> · {quickFacts}</span>}
+            </div>
+          </div>
           {/* Open house times from the MLS (2026-10-18, per Ryan). */}
           {listing.status === 'Active' && (
             <OpenHouseBanner

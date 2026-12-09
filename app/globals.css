@@ -2759,6 +2759,11 @@ textarea:focus {
 
 /* Listing page breadcrumb (ListingBreadcrumbs.js, 2026-10-29, per Ryan).
    One small line; long trails trim the street with an ellipsis. */
+.listing-topline { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.listing-topline .listing-breadcrumbs { min-width: 0; overflow: hidden; }
+.listing-topline__summary { flex-shrink: 0; margin-bottom: 12px; font-size: 16px; font-weight: 700; color: var(--color-ink); white-space: nowrap; }
+.listing-topline__facts { font-weight: 600; color: var(--color-muted-dark); }
+@media (max-width: 640px) { .listing-topline__summary { display: none; } }
 .listing-breadcrumbs ol {
   display: flex;
   align-items: center;
