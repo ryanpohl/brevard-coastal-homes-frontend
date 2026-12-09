@@ -192,6 +192,15 @@ export default async function ListingDetailPage({ params }) {
   const keyFeatures = keyFeatureLabels(listing);
   const photos = listing.photos && listing.photos.length ? listing.photos : [];
     const isLand = listing.propertyType === 'Land';
+    // Phones: beds, baths and size on the status line under the address, so
+    // they are on the first screen with the price (2026-12-09).
+    const quickFacts = (isLand
+      ? [listing.acreage != null ? `${listing.acreage} acres` : null]
+      : [
+          listing.beds != null ? `${listing.beds} bd` : null,
+          listing.baths != null ? `${listing.baths} ba` : null,
+          listing.sqft ? `${listing.sqft.toLocaleString()} sqft` : null,
+        ]).filter(Boolean).join(' · ');
     // Per Ryan (2026-08-14): on condo/townhome listings, the Assoc Fee /
   // Assoc Fee Freq stats are more useful than the redundant "Type: Condos/
   // Townhomes" tile (the page heading and URL already say it's a condo
@@ -380,6 +389,7 @@ export default async function ListingDetailPage({ params }) {
 {listing.status === 'Sold' && formatSoldDate(listing.closeDate)
   ? `SOLD ${formatSoldDate(listing.closeDate)}`
   : (listing.statusLabel || listing.status)?.toUpperCase()}
+{quickFacts && <span className="listing-quick-facts"> · {quickFacts}</span>}
 </div>
               </div>
               <div className="listing-head__extras">

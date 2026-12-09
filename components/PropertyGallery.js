@@ -284,7 +284,7 @@ export default function PropertyGallery({ photos = [], address, alt, tourButton 
 </div>
 
 {thumbnails.length > 0 && (
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 8 }}>
+              <div className="gallery-thumbs" style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 8 }}>
               <button
                 type="button"
                 onClick={pageThumbsPrev}

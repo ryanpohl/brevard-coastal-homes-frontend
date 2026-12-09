@@ -2657,6 +2657,15 @@ textarea:focus {
   }
 }
 
+/* Listing pages on phones (2026-12-09): the hero photo swipes and shows
+   "1 / 36", so the thumbnail strip goes away to bring the price and the
+   beds/baths line onto the first screen. */
+.listing-quick-facts { display: none; }
+@media (max-width: 640px) {
+  .gallery-thumbs { display: none !important; }
+  .listing-quick-facts { display: inline; font-size: 15px; font-weight: 600; letter-spacing: 0; color: var(--color-ink); }
+}
+
 /* Full-screen listing photo viewer (PropertyGallery.js PhotoViewer,
    2026-10-29, per Ryan). Black, the photo capped at its 1024px MLS size so
    it never looks soft, controls in a bar along the bottom. */
