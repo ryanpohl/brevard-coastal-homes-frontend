@@ -1,3 +1,4 @@
+import IntroMore from '@/components/IntroMore';
 import { notFound } from 'next/navigation';
 import RelocationGuidePromo from '@/components/RelocationGuidePromo';
 import PageEmailPrompt from '@/components/PageEmailPrompt';
@@ -1237,7 +1238,7 @@ export default async function CityListingsPage({ params, searchParams: searchPar
             18px/muted-dark 2-paragraph styling throughout, for visual
             consistency across every listing page on the site. */}
         <div style={{ marginBottom: 12 }}>
-          <p style={{ fontSize: 18, lineHeight: 1.6, color: 'var(--color-muted-dark)', marginBottom: 0 }}>
+          <IntroMore style={{ fontSize: 18, lineHeight: 1.6, color: 'var(--color-muted-dark)', marginBottom: 0 }}>
             {pageSeo?.intro || (
               <>
                 Discover {introTypeNoun} for sale in {city.name}, Florida, and let us make your {introSearchNoun}{' '}
@@ -1245,7 +1246,7 @@ export default async function CityListingsPage({ params, searchParams: searchPar
                 sellers, and guide you through every step from your initial search to closing.
               </>
             )}
-          </p>
+          </IntroMore>
           {/* "Start your search today. Contact Us Today" line dropped 2026-12-08
               (per Ryan: declutter above the listings); the Call/Text bar covers it. */}
         </div>
