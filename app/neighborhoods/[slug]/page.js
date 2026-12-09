@@ -1,3 +1,4 @@
+import IntroMore from '@/components/IntroMore';
 import { buildingsFromListings, rentalPhrase } from '@/lib/listingExamples';
 import { notFound } from 'next/navigation';
 import { COMPARISON_LINKS, comparisonPath } from '@/lib/comparisons';
@@ -2415,7 +2416,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
             the H1. Renders nothing for a sub-community without an intro
             (currently Atlin Cove). */}
         {subCommunity && NEIGHBORHOOD_AREA_GUIDE_CONTENT[slug]?.intro && (
-          <p
+          <IntroMore
             style={{
               fontFamily: 'var(--font-inter-tight)',
               fontSize: 17,
@@ -2425,7 +2426,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
             }}
           >
             {NEIGHBORHOOD_AREA_GUIDE_CONTENT[slug].intro}
-          </p>
+          </IntroMore>
         )}
         {/* Viera Builders Communities Viera West sub-community links
             (2026-09-15, per Ryan: "I would also like to create live links
@@ -2766,7 +2767,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
             (?propertyType=Land, reached via Nav.js's NEIGHBORHOOD_LOTS_PAGE_SLUGS
             "Lots" link) now gets its own "land and lots" copy instead. */}
         {isAripeka && primaryType !== 'Land' && (
-          <div style={{ marginBottom: 12 }}>
+          <IntroMore block style={{ marginBottom: 12 }}>
             {/* Trimmed 2026-10-28 (per Ryan: too much text above the listings);
                 the longer builder copy is in the About section below. */}
             {/* One short line (2026-11-28, per Ryan: too much above the listings on
@@ -2778,7 +2779,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
               </strong>{' '}
               or <a href="#model-tours">a private tour of all 4 model homes ↓</a>
             </p>
-          </div>
+          </IntroMore>
         )}
         {/* Aripeka Land ("Lots") copy — added 2026-09-22, per Ryan: "for SEO
             would you suggest adding lots in the description along with land
@@ -2801,7 +2802,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
             (primaryType === 'Land'); the builder/homes block above is now
             gated to the opposite case so the two never render together. */}
         {isAripeka && primaryType === 'Land' && (
-          <div style={{ marginBottom: 12 }}>
+          <IntroMore block style={{ marginBottom: 12 }}>
             <p style={{ fontSize: 18, lineHeight: 1.6, color: 'var(--color-muted-dark)', marginBottom: 12 }}>
               Discover land and lots for sale in Aripeka, Florida, and let us make your land or lot search easier.
               We&rsquo;ll help you compare properties, arrange private showings, negotiate with sellers, and guide
@@ -2837,7 +2838,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
               </Link>
               .
             </p>
-          </div>
+          </IntroMore>
         )}
         {/* Adelaide builder note — replaced entirely 2026-09-16, per Ryan:
             "Can you replace the text on the Adelaide pages with the
@@ -2879,7 +2880,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
             tours of the model homes'." Same swap applied to the identical
             Aripeka block above. */}
         {isAdelaide && (
-          <div style={{ marginBottom: 12 }}>
+          <IntroMore block style={{ marginBottom: 12 }}>
             <CommunityFacts slug={slug} />
             {/* Trimmed 2026-10-28 (per Ryan: too much text above the listings);
                 the longer builder copy is in the About section below. */}
@@ -2891,7 +2892,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
               </strong>{' '}
               with questions, or <a href="#model-tours">set up a private tour of the model homes ↓</a>
             </p>
-          </div>
+          </IntroMore>
         )}
         {/* Tortoise Island / Lansing Island / Summer Lakes / Aquarina / Suntree
             builder-free "generic" note — added 2026-09-16, per Ryan, pasting
@@ -2925,7 +2926,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
             Aquarina keeps "an" (vowel sound), matching how "an Adelaide
             home"/"an Aripeka home" were already handled above. */}
         {isTortoiseIsland && (
-          <div style={{ marginBottom: 12 }}>
+          <IntroMore block style={{ marginBottom: 12 }}>
             <p style={{ fontSize: 18, lineHeight: 1.6, color: 'var(--color-muted-dark)', marginBottom: 12 }}>
               Explore homes for sale in Tortoise Island. We can help you compare options, tour homes, negotiate with
               sellers, and navigate the entire buying process through closing.
@@ -2937,10 +2938,10 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
               </strong>{' '}
               to get started.
             </p>
-          </div>
+          </IntroMore>
         )}
         {isLansingIsland && (
-          <div style={{ marginBottom: 12 }}>
+          <IntroMore block style={{ marginBottom: 12 }}>
             <p style={{ fontSize: 18, lineHeight: 1.6, color: 'var(--color-muted-dark)', marginBottom: 12 }}>
               Explore homes for sale in Lansing Island. We can help you compare options, tour homes, negotiate with
               sellers, and navigate the entire buying process through closing.
@@ -2952,10 +2953,10 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
               </strong>{' '}
               to get started.
             </p>
-          </div>
+          </IntroMore>
         )}
         {isSummerLakes && (
-          <div style={{ marginBottom: 12 }}>
+          <IntroMore block style={{ marginBottom: 12 }}>
             <p style={{ fontSize: 18, lineHeight: 1.6, color: 'var(--color-muted-dark)', marginBottom: 12 }}>
               Explore homes for sale in Summer Lakes. We can help you compare options, tour homes, negotiate with
               sellers, and navigate the entire buying process through closing.
@@ -2967,10 +2968,10 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
               </strong>{' '}
               to get started.
             </p>
-          </div>
+          </IntroMore>
         )}
         {isAquarina && (
-          <div style={{ marginBottom: 12 }}>
+          <IntroMore block style={{ marginBottom: 12 }}>
             <CommunityFacts slug={slug} />
             {/* Trimmed 2026-10-28 (per Ryan: less text above the listings). */}
             <p style={{ fontSize: 18, lineHeight: 1.6, color: 'var(--color-muted-dark)' }}>
@@ -3007,10 +3008,10 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
                 )}
               </p>
             )}
-          </div>
+          </IntroMore>
         )}
         {isSuntree && (
-          <div style={{ marginBottom: 12 }}>
+          <IntroMore block style={{ marginBottom: 12 }}>
             <p style={{ fontSize: 18, lineHeight: 1.6, color: 'var(--color-muted-dark)', marginBottom: 12 }}>
               Explore homes for sale in Suntree. We can help you compare options, tour homes, negotiate with
               sellers, and navigate the entire buying process through closing.
@@ -3022,7 +3023,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
               </strong>{' '}
               to get started.
             </p>
-          </div>
+          </IntroMore>
         )}
         {/* Beach Woods CTA (per Ryan, 2026-09-19). Originally added with a
             first descriptive paragraph too (drawn from the community's own
@@ -3035,7 +3036,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
             every other neighborhood block on this page, just the one
             paragraph instead of two now. */}
         {landingPage && (
-          <div style={{ marginBottom: 12 }}>
+          <IntroMore block style={{ marginBottom: 12 }}>
             <p style={{ fontSize: 18, lineHeight: 1.6, color: 'var(--color-muted-dark)', marginBottom: 12 }}>
               {landingPage.intro}
             </p>
@@ -3046,10 +3047,10 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
               </strong>{' '}
               to get started.
             </p>
-          </div>
+          </IntroMore>
         )}
         {isBeachWoods && (
-          <div style={{ marginBottom: 12 }}>
+          <IntroMore block style={{ marginBottom: 12 }}>
             <p style={{ fontSize: 18, lineHeight: 1.6, color: 'var(--color-muted-dark)' }}>
               Looking for a property in Beach Woods?{' '}
               <strong>
@@ -3057,7 +3058,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
               </strong>{' '}
               to get started.
             </p>
-          </div>
+          </IntroMore>
         )}
         {/* Avalonia gets the same Viera Builders link list (2026-10-25). */}
         {VIERA_BUILDERS_GRID_EXTRAS.some((c) => c.slug === slug) && (

@@ -3979,6 +3979,8 @@ body.signup-required .mobile-contact-bar {
 /* Town-page intro: first two lines on phones, "Read more" opens the rest (2026-12-09). */
 .intro-more__toggle { display: none; }
 @media (max-width: 640px) {
-  .intro-more--closed { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-  .intro-more__toggle { display: inline-block; background: none; border: 0; padding: 4px 0 0; font: inherit; font-size: 15px; font-weight: 600; color: var(--color-ink-dark); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .intro-more--closed:not(.intro-more--block) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .intro-more--block.intro-more--closed { max-height: 3.2em; overflow: hidden; font-size: 18px; line-height: 1.6; }
+  .intro-more--block.intro-more--closed > p { margin: 0 !important; }
+  .intro-more__toggle { display: inline-block; margin-bottom: 12px; background: none; border: 0; padding: 4px 0 0; font: inherit; font-size: 15px; font-weight: 600; color: var(--color-ink-dark); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 }
