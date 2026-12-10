@@ -1,6 +1,6 @@
 'use client';
 
-import { askIfAvailable, askAboutOffers, askForVideoTour, scheduleTour } from '@/lib/listingAsk';
+import { askIfAvailable, askAboutOffers, scheduleTour } from '@/lib/listingAsk';
 import { CONTACT_PHONE } from '@/components/MobileContactBar';
 
 /**
@@ -31,20 +31,15 @@ const QUESTIONS = [
     onClick: askAboutOffers,
     text: (home) => `Hi Ryan, have there been any other offers on ${home}?`,
   },
-  {
-    key: 'video',
-    label: 'Can I get a video tour?',
-    onClick: askForVideoTour,
-    text: (home) => `Hi Ryan, could you do a FaceTime or video tour of ${home}?`,
-  },
-  // "Can I schedule a tour?" (2026-12-07, per Ryan): an in-person tour. On
-  // computers it opens the Request Showing popup, like "Schedule a Tour" on
-  // the photos.
+  // "Can I schedule a tour?" (2026-12-07, per Ryan). On computers it opens
+  // the Request Showing popup, which offers Live Video Tour and In-Person
+  // Showing. The separate "Can I get a video tour?" button was removed
+  // 2026-12-10 (per Ryan) as redundant; the phone text asks for either.
   {
     key: 'tour',
     label: 'Can I schedule a tour?',
     onClick: () => scheduleTour(),
-    text: (home) => `Hi Ryan, I'd like to schedule an in-person tour of ${home}. When are you available?`,
+    text: (home) => `Hi Ryan, I'd like to schedule a tour of ${home}, in person or by video. When are you available?`,
   },
 ];
 
