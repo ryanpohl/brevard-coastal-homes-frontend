@@ -39,6 +39,7 @@ import FilterBar from '@/components/FilterBar';
 import SearchMatchAlert from '@/components/SearchMatchAlert';
 import ListingResultsLayout from '@/components/ListingResultsLayout';
 import ListingAlertSignup, { ListingAlertJumpLink } from '@/components/ListingAlertSignup';
+import ReviewStrip from '@/components/ReviewStrip';
 import GuideStrip from '@/components/GuideStrip';
 import NeighborhoodGuideStrip from '@/components/NeighborhoodGuideStrip';
 import { NEIGHBORHOOD_GUIDES, condoGuideForTown } from '@/lib/neighborhoodGuides';
@@ -1347,6 +1348,8 @@ export default async function CityListingsPage({ params, searchParams: searchPar
             title={`Get new ${townAlert.label} & price drops by email`}
           />
         ) : null}
+        {/* What clients say (2026-12-10, per Ryan), after the signup box. */}
+        <ReviewStrip picks={['jeffrey', 'barbara']} className="review-strip--page" />
         {/* Free relocation guide offer, opening with this town (2026-10-11). */}
         <RelocationGuidePromo townSlug={citySlug} />
         {/* Moved from above the listings (2026-12-08, per Ryan: declutter). */}

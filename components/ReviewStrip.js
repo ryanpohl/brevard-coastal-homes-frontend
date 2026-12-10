@@ -24,6 +24,10 @@ const EXCERPTS = {
     name: 'Kate Mitchell',
     text: 'I have worked with Ryan on several transactions over the past 2 years, and have found him to be honest, knowledgeable, and dedicated to his clients. He is quick to answer questions and return phone calls.',
   },
+  jeffrey: {
+    name: 'Jeffrey Igneri',
+    text: 'Ryan has been great to work with. Always available and very knowledgeable.',
+  },
   barbara: {
     name: 'Barbara Porchenick',
     text: 'Listened to what we were looking for and made great choices for us to consider…',

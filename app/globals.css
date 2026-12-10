@@ -4108,3 +4108,4 @@ body.signup-required .mobile-contact-bar {
   .reviews-cols { display: flex; flex-direction: column; gap: 20px; }
   .reviews-col { display: contents; }
 }
+.review-strip--page { margin: 28px 0; }
