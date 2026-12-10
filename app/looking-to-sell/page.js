@@ -1,6 +1,7 @@
 import * as api from '@/lib/api';
 import PropertyManagementModal from '@/components/PropertyManagementModal';
 import HomeValueForm from '@/components/HomeValueForm';
+import ReviewStrip from '@/components/ReviewStrip';
 import { ContactBarMessage } from '@/components/MobileContactBar';
 import BrokerageNote from '@/components/BrokerageNote';
 import { withSocialPreview } from '@/lib/socialPreview';
@@ -81,6 +82,8 @@ export default async function LookingToSellPage() {
             (e.g. megansellsbrevard.com) lead with "instant" results —
             worth heading off that comparison before a visitor fills out
             the form and is surprised it's not immediate. */}
+        {/* What clients say (2026-12-10, per Ryan), just before the form. */}
+        <ReviewStrip picks={['kate', 'chris']} className="review-strip--seller" />
         <h2 id="home-value-form" style={{ fontSize: 22, textAlign: 'center', marginBottom: 8, scrollMarginTop: 80 }}>
           Start With a Free Home Value Report
         </h2>

@@ -1,5 +1,6 @@
 import * as api from '@/lib/api';
 import HomeValueForm from '@/components/HomeValueForm';
+import ReviewStrip from '@/components/ReviewStrip';
 import { ContactBarMessage } from '@/components/MobileContactBar';
 import { withSocialPreview } from '@/lib/socialPreview';
 
@@ -68,6 +69,8 @@ export default async function HomeValuePage() {
                 for Brevard County homes only.
               </p>
             </div>
+            {/* What clients say (2026-12-10, per Ryan). */}
+            <ReviewStrip picks={['kate', 'chris']} stacked className="review-strip--side" />
           </div>
         </div>
       </div>

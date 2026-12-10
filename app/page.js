@@ -2,6 +2,7 @@ import Image from 'next/image';
 import RelocationGuidePromo from '@/components/RelocationGuidePromo';
 import TownsCompared from '@/components/TownsCompared';
 import Link from 'next/link';
+import ReviewStrip from '@/components/ReviewStrip';
 import { preload } from 'react-dom';
 import * as api from '@/lib/api';
 import { PROPERTY_TYPE_TO_SLUG, agentSchemaFields, areasServedSchema, placePhotoUrl } from '@/lib/constants';
@@ -402,6 +403,13 @@ export default async function HomePage() {
       <div style={{ background: 'var(--color-bg)', padding: '0 0 48px' }}>
         <section className="wide-container">
           <TownsCompared />
+        </section>
+      </div>
+
+      {/* What clients say (2026-12-10, per Ryan). */}
+      <div style={{ background: 'var(--color-bg)', padding: '0 0 48px' }}>
+        <section className="wide-container">
+          <ReviewStrip picks={['vanessa', 'daniel']} className="review-strip--flush" />
         </section>
       </div>
 

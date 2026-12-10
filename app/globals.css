@@ -4080,3 +4080,23 @@ body.signup-required .mobile-contact-bar {
   footer .footer-profile > :first-child { grid-column: 1; grid-row: 1; }
   footer .footer-profile > .footer-company { grid-column: 2; grid-row: 1; margin-top: 0 !important; }
 }
+
+/* "What clients say" strip (components/ReviewStrip.js, 2026-12-10). */
+.review-strip { margin-top: 28px; padding: 20px 22px; background: #fff; border: 1px solid var(--color-border-light); border-radius: 10px; }
+.review-strip__head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; margin-bottom: 12px; }
+.review-strip__title { font-size: 18px; margin: 0; }
+.review-strip__rating { font-size: 14px; font-weight: 600; color: var(--color-muted-dark); }
+.review-strip__rating span { color: var(--color-gold, #c9a15a); letter-spacing: 1px; margin-right: 4px; }
+.review-strip__items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; }
+.review-strip--stacked .review-strip__items { grid-template-columns: minmax(0, 1fr); }
+.review-strip__item { margin: 0; }
+.review-strip__item blockquote { margin: 0; font-size: 15px; line-height: 1.6; color: var(--color-muted-dark); }
+.review-strip__item figcaption { margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--color-ink); }
+.review-strip__more { display: inline-block; margin-top: 14px; font-size: 14px; font-weight: 600; color: var(--color-gold-text); }
+@media (max-width: 640px) {
+  .review-strip { padding: 18px 16px; }
+  .review-strip__items { grid-template-columns: minmax(0, 1fr); }
+}
+.review-strip--side { margin-top: 20px; }
+.review-strip--seller { margin: 0 0 40px; }
+.review-strip--flush { margin-top: 0; }

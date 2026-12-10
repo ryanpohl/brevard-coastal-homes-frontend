@@ -8,6 +8,7 @@ import ShareHomeButton from '@/components/ShareHomeButton';
 import CardAlertButton from '@/components/CardAlertButton';
 import { HomeAlertSignup, InfoSheetRequest } from '@/components/ListingAlertSignup';
 import ListingQuestionButtons from '@/components/ListingQuestionButtons';
+import ReviewStrip from '@/components/ReviewStrip';
 import MortgageCalculator from '@/components/MortgageCalculator';
 import { homeKind, monthlyHoa } from '@/lib/mortgage';
 import { hoaMonthlyTotal, PROPERTY_TYPE_TO_SLUG } from '@/lib/siteConstants';
@@ -608,6 +609,10 @@ export default async function ListingDetailPage({ params }) {
           )}
 
 {listing.description && <p style={{ fontSize: 15, lineHeight: 1.75, color: 'var(--color-muted-dark)', marginTop: 20 }}>{listing.description}</p>}
+
+{/* What clients say (2026-12-10, per Ryan): beside the Request Tour panel
+    on computers, just before the map and contact panel on phones. */}
+{listing.status !== 'Sold' && <ReviewStrip picks={['vanessa', 'chris']} />}
 
           <div style={{ marginTop: 32 }}>
             <h2 style={{ fontSize: 18, marginBottom: 12 }}>Location</h2>
