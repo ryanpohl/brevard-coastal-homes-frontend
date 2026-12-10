@@ -410,9 +410,10 @@ export default async function ListingDetailPage({ params }) {
               )}
               {/* The property info sheet by email (2026-10-18, per Ryan). */}
               {(listing.status === 'Active' || listing.status === 'Pending') && <InfoSheetRequest listingId={listing.id} />}
-              {/* Ready-made questions (2026-10-18, per Ryan). */}
+              {/* Ready-made questions (2026-10-18, per Ryan). Phones only here;
+                  computers show them under the price (2026-12-10, below). */}
               {listing.status === 'Active' && (
-                <ListingQuestionButtons address={listing.address} mlsNumber={listing.mlsNumber} />
+                <ListingQuestionButtons address={listing.address} mlsNumber={listing.mlsNumber} className="listing-questions--left" />
               )}
               </div>
   </div>
@@ -458,6 +459,13 @@ export default async function ListingDetailPage({ params }) {
                   kind={homeKind(listing.propertyType, listing.yearBuilt)}
                   hoaMonth={hoaMonthlyTotal(listing) || monthlyHoa(listing.assocFee, listing.assocFeeFrequency)}
                 />
+              )}
+              {/* Computers (2026-12-10, per Ryan): the questions sit under the
+                  price and payment, filling the empty space there and making the
+                  left column (and the page) shorter. Phones keep them under the
+                  alert links (.listing-questions--left). */}
+              {listing.status === 'Active' && (
+                <ListingQuestionButtons address={listing.address} mlsNumber={listing.mlsNumber} className="listing-questions--right" />
               )}
               {/* Seller lead on sold homes (2026-10-18, per Ryan): people
                   looking at a sale are often neighbors checking prices. */}

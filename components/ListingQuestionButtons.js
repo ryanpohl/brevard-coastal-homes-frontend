@@ -43,10 +43,10 @@ const QUESTIONS = [
   },
 ];
 
-export default function ListingQuestionButtons({ address = '', mlsNumber = '' }) {
+export default function ListingQuestionButtons({ address = '', mlsNumber = '', className = '' }) {
   const home = `${address || 'this home'}${mlsNumber ? ` (MLS# ${mlsNumber})` : ''}`;
   return (
-    <div className="listing-questions">
+    <div className={`listing-questions ${className}`}>
       {QUESTIONS.map((q) => (
         <span key={q.key} style={{ display: 'contents' }}>
           <button type="button" className="availability-btn ask-desktop" onClick={q.onClick}>

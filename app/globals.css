@@ -4050,3 +4050,19 @@ body.signup-required .mobile-contact-bar {
 
 /* "Get notified" QR inside a comparison table: the table scrolls sideways, so open the popup centered on screen. */
 .none-for-sale .text-qr__pop { white-space: normal; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
+/* Listing page question buttons (2026-12-10, per Ryan): computers show them
+   under the price and payment on the right; phones keep them on the left. */
+.listing-questions--right { align-items: flex-end; margin-top: 14px; }
+.listing-questions--left { display: none; }
+@media (max-width: 640px) {
+  .listing-questions--right { display: none; }
+  .listing-questions--left { display: flex; }
+}
+
+/* Compact footer on computers (2026-12-10, per Ryan): tighter rows. */
+@media (min-width: 900px) {
+  footer .footer-row { margin-bottom: 4px !important; }
+  footer .footer-gap { height: 4px !important; }
+  footer .footer-group + .footer-group { margin-top: 14px !important; }
+}

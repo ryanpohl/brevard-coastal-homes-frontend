@@ -17,6 +17,33 @@ import ContactModal from './ContactModal';
 // opening a modal needs local state — same reasoning as Nav.js/SearchBar.js.
 export default function Footer({ cities = [], neighborhoods = [] }) {
   const [contactModalOpen, setContactModalOpen] = useState(false);
+  // Neighborhood groups (same as the nav's tabs). Compact footer (2026-12-10,
+  // per Ryan): the first two groups stay in the Neighborhoods column, the rest
+  // (Merritt Island, 55+, Mainland) go under the short Cities column, so no
+  // column runs far longer than the others.
+  const navGroups = groupNeighborhoodsForNav(neighborhoods).map((g) => ({
+    ...g,
+    neighborhoods: g.neighborhoods.filter((n) => !n.comingSoon),
+  }));
+  const vieraGroup = navGroups.find((g) => g.label === 'Viera & Viera West');
+  const otherGroups = navGroups.filter((g) => g !== vieraGroup);
+  const firstGroups = otherGroups.slice(0, 2);
+  const moreGroups = otherGroups.slice(2);
+  const renderGroupLinks = (g) =>
+    g.neighborhoods.map((n) => (
+      <div key={n.slug} className="footer-row" style={{ marginBottom: 8 }}>
+        <Link href={`/neighborhoods/${n.slug}`} className="footer-link" style={footerLinkStyle}>
+          {NEIGHBORHOOD_NAV_LABELS[n.slug] || n.name}
+        </Link>
+      </div>
+    ));
+  const renderGroups = (list) =>
+    list.map((g, i) => (
+      <div key={g.label} style={{ marginTop: i ? 20 : 0 }} className="footer-group">
+        <div style={footerSubheadStyle}>{g.label}</div>
+        {renderGroupLinks(g)}
+      </div>
+    ));
   return (
     <footer
       style={{
@@ -130,6 +157,56 @@ export default function Footer({ cities = [], neighborhoods = [] }) {
           <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.65)', margin: 0 }}>
             Brokerage License #{BROKERAGE_INFO.licenseNumber}
           </p>
+          {/* Company links under Ryan's card (2026-12-10, per Ryan: compact
+              the footer) — they were at the bottom of the Buyer Guides column. */}
+        <div style={{ marginTop: 28 }}>
+          <h2 style={{ color: '#fff', fontSize: 14, marginBottom: 16 }}>Company</h2>
+          {/* 8px spacers between links (2026-10-02, per Ryan) — were plain <br />s,
+              which stacked these links tighter than the other columns'
+              (each of those links sits in a div with marginBottom: 8). */}
+          {/* About (2026-09-25, per Ryan — new agent bio page, see
+              app/about/page.js) — listed first in this column, above
+              Contact Us/Looking to Sell, same as it leads off the nav bar. */}
+          <Link href="/about" className="footer-link" style={footerLinkStyle}>
+            About
+          </Link>
+          <div className="footer-gap" style={{ height: 8 }} />
+          {/* Reviews (2026-09-25, per Ryan — client testimonials page, see
+              app/reviews/page.js) — grouped with About in Company rather
+              than the Buyer Guides column above: it's a trust/company page
+              about Ryan, not a topical buyer guide. */}
+          <Link href="/reviews" className="footer-link" style={footerLinkStyle}>
+            Reviews
+          </Link>
+          <div className="footer-gap" style={{ height: 8 }} />
+          <button
+            type="button"
+            onClick={() => setContactModalOpen(true)}
+            className="footer-link"
+            // fontFamily (not the `font` shorthand) so footerLinkStyle's 13px size
+            // isn't reset to the inherited 16px — that's why Contact Us looked
+            // bigger than the links around it (fixed 2026-10-02).
+            style={{ ...footerLinkStyle, background: 'none', border: 'none', padding: 0, cursor: 'pointer', textAlign: 'left', fontFamily: 'inherit', lineHeight: 'inherit' }}
+          >
+            Contact Us
+          </button>
+          <div className="footer-gap" style={{ height: 8 }} />
+          <Link href="/looking-to-sell" className="footer-link" style={footerLinkStyle}>
+            Looking to Sell
+          </Link>
+          <div className="footer-gap" style={{ height: 8 }} />
+          {/* Monthly market report (2026-10-07, per Ryan). */}
+          <Link href="/market-report" className="footer-link" style={footerLinkStyle}>
+            Brevard Market Report
+          </Link>
+          <div className="footer-gap" style={{ height: 8 }} />
+          {/* What's My Home Worth (2026-10-02, per Ryan) — see
+              app/home-value/page.js. Grouped right under Looking to Sell,
+              same section, since both target a seller-intent visitor. */}
+          <Link href="/home-value" className="footer-link" style={footerLinkStyle}>
+            What&apos;s My Home Worth
+          </Link>
+        </div>
         </div>
 
         <div>
@@ -139,13 +216,19 @@ export default function Footer({ cities = [], neighborhoods = [] }) {
               most wrapping to 2 lines). Each city's page still offers the
               condo/oceanfront views. */}
           {cities.map((city) => (
-            <div key={city.slug} style={{ marginBottom: 8 }}>
+            <div key={city.slug} className="footer-row" style={{ marginBottom: 8 }}>
               {/* Cape Canaveral links to its condos (2026-11-07, per Ryan). */}
               <Link href={`/${city.slug}/${city.slug === 'cape-canaveral' ? PROPERTY_TYPE_TO_SLUG.Condo : PROPERTY_TYPE_TO_SLUG.Home}`} className="footer-link" style={footerLinkStyle}>
                 {city.name}
               </Link>
             </div>
           ))}
+          {moreGroups.length > 0 && (
+            <div style={{ marginTop: 28 }}>
+              <h2 style={{ color: '#fff', fontSize: 14, marginBottom: 16 }}>More Neighborhoods</h2>
+              {renderGroups(moreGroups)}
+            </div>
+          )}
         </div>
 
         {/* Neighborhood columns (2026-10-05, per Ryan) use the same groups as
@@ -154,41 +237,16 @@ export default function Footer({ cities = [], neighborhoods = [] }) {
             get a link from every page, not just the backend's 10. Viera gets
             its own column since it's the longest group; Coming Soon
             communities are left out until they have listings. */}
-        {(() => {
-          const groups = groupNeighborhoodsForNav(neighborhoods).map((g) => ({
-            ...g,
-            neighborhoods: g.neighborhoods.filter((n) => !n.comingSoon),
-          }));
-          const viera = groups.find((g) => g.label === 'Viera & Viera West');
-          const others = groups.filter((g) => g !== viera);
-          const renderLinks = (g) =>
-            g.neighborhoods.map((n) => (
-              <div key={n.slug} style={{ marginBottom: 8 }}>
-                <Link href={`/neighborhoods/${n.slug}`} className="footer-link" style={footerLinkStyle}>
-                  {NEIGHBORHOOD_NAV_LABELS[n.slug] || n.name}
-                </Link>
-              </div>
-            ));
-          return (
-            <>
-              <div>
-                <h2 style={{ color: '#fff', fontSize: 14, marginBottom: 16 }}>Neighborhoods</h2>
-                {others.map((g, i) => (
-                  <div key={g.label} style={{ marginTop: i ? 20 : 0 }}>
-                    <div style={footerSubheadStyle}>{g.label}</div>
-                    {renderLinks(g)}
-                  </div>
-                ))}
-              </div>
-              {viera && (
-                <div>
-                  <h2 style={{ color: '#fff', fontSize: 14, marginBottom: 16 }}>{viera.label}</h2>
-                  {renderLinks(viera)}
-                </div>
-              )}
-            </>
-          );
-        })()}
+        <div>
+          <h2 style={{ color: '#fff', fontSize: 14, marginBottom: 16 }}>Neighborhoods</h2>
+          {renderGroups(firstGroups)}
+        </div>
+        {vieraGroup && (
+          <div>
+            <h2 style={{ color: '#fff', fontSize: 14, marginBottom: 16 }}>{vieraGroup.label}</h2>
+            {renderGroupLinks(vieraGroup)}
+          </div>
+        )}
 
         {/* Buyer Guides column (2026-09-25, per Ryan: "put as many of
             these in the footer if possible") — a dedicated column rather
@@ -212,17 +270,17 @@ export default function Footer({ cities = [], neighborhoods = [] }) {
           {/* Buyer Resources hub page (2026-09-25, per Ryan — Task #68).
               Listed first, above the 6 individual guides, since it's the
               "see everything" entry point into this column. */}
-          <div style={{ marginBottom: 8 }}>
+          <div className="footer-row" style={{ marginBottom: 8 }}>
             <Link href="/buyer-resources" className="footer-link" style={footerLinkStyle}>
               Buyer Resources
             </Link>
           </div>
-          <div style={{ marginBottom: 8 }}>
+          <div className="footer-row" style={{ marginBottom: 8 }}>
             <Link href="/down-payment-assistance" className="footer-link" style={footerLinkStyle}>
               Down Payment Assistance
             </Link>
           </div>
-          <div style={{ marginBottom: 8 }}>
+          <div className="footer-row" style={{ marginBottom: 8 }}>
             <Link href="/flood-insurance" className="footer-link" style={footerLinkStyle}>
               Flood Zones & Insurance
             </Link>
@@ -231,7 +289,7 @@ export default function Footer({ cities = [], neighborhoods = [] }) {
               this link in the footer also," confirmed via clarifying
               question to mean the hurricane/homeowners insurance guide).
               Third guide in this column, same treatment as the two above. */}
-          <div style={{ marginBottom: 8 }}>
+          <div className="footer-row" style={{ marginBottom: 8 }}>
             <Link href="/hurricane-insurance" className="footer-link" style={footerLinkStyle}>
               Hurricane Insurance
             </Link>
@@ -242,53 +300,53 @@ export default function Footer({ cities = [], neighborhoods = [] }) {
               for swapping to a single "Buyer Resources" hub link instead
               (see Task list: that hub page is planned once more guides
               ship). */}
-          <div style={{ marginBottom: 8 }}>
+          <div className="footer-row" style={{ marginBottom: 8 }}>
             <Link href="/property-taxes" className="footer-link" style={footerLinkStyle}>
               Property Taxes
             </Link>
           </div>
           {/* Closing costs and condo laws guides (2026-11-30, per Ryan). */}
-          <div style={{ marginBottom: 8 }}>
+          <div className="footer-row" style={{ marginBottom: 8 }}>
             <Link href="/florida-closing-costs" className="footer-link" style={footerLinkStyle}>
               Florida Closing Costs
             </Link>
           </div>
-          <div style={{ marginBottom: 8 }}>
+          <div className="footer-row" style={{ marginBottom: 8 }}>
             <Link href="/florida-condo-laws" className="footer-link" style={footerLinkStyle}>
               Florida Condo Laws (SIRS)
             </Link>
           </div>
-          <div style={{ marginBottom: 8 }}>
+          <div className="footer-row" style={{ marginBottom: 8 }}>
             <Link href="/best-neighborhoods-melbourne-beach" className="footer-link" style={footerLinkStyle}>
               Best Melbourne Beach Neighborhoods
             </Link>
           </div>
-          <div style={{ marginBottom: 8 }}>
+          <div className="footer-row" style={{ marginBottom: 8 }}>
             <Link href="/best-neighborhoods-viera" className="footer-link" style={footerLinkStyle}>
               Best Viera Neighborhoods
             </Link>
           </div>
-          <div style={{ marginBottom: 8 }}>
+          <div className="footer-row" style={{ marginBottom: 8 }}>
             <Link href="/best-neighborhoods-melbourne" className="footer-link" style={footerLinkStyle}>
               Best Melbourne Neighborhoods
             </Link>
           </div>
-          <div style={{ marginBottom: 8 }}>
+          <div className="footer-row" style={{ marginBottom: 8 }}>
             <Link href="/best-neighborhoods-merritt-island" className="footer-link" style={footerLinkStyle}>
               Best Merritt Island Neighborhoods
             </Link>
           </div>
-          <div style={{ marginBottom: 8 }}>
+          <div className="footer-row" style={{ marginBottom: 8 }}>
             <Link href="/best-neighborhoods-satellite-beach" className="footer-link" style={footerLinkStyle}>
               Best Satellite Beach Neighborhoods
             </Link>
           </div>
-          <div style={{ marginBottom: 8 }}>
+          <div className="footer-row" style={{ marginBottom: 8 }}>
             <Link href="/best-condos-cocoa-beach" className="footer-link" style={footerLinkStyle}>
               Best Cocoa Beach Condos
             </Link>
           </div>
-          <div style={{ marginBottom: 8 }}>
+          <div className="footer-row" style={{ marginBottom: 8 }}>
             <Link href="/best-condos-cape-canaveral" className="footer-link" style={footerLinkStyle}>
               Best Cape Canaveral Condos
             </Link>
@@ -298,19 +356,19 @@ export default function Footer({ cities = [], neighborhoods = [] }) {
               this column's own top comment flags for swapping to a single
               "Buyer Resources" hub link (Task #68, still pending) instead
               of a flat list — worth doing on the next guide. */}
-          <div style={{ marginBottom: 8 }}>
+          <div className="footer-row" style={{ marginBottom: 8 }}>
             <Link href="/moving-to-brevard" className="footer-link" style={footerLinkStyle}>
               Moving to Brevard County
             </Link>
           </div>
           {/* Free relocation guide PDF (2026-10-11, per Ryan). */}
-          <div style={{ marginBottom: 8 }}>
+          <div className="footer-row" style={{ marginBottom: 8 }}>
             <Link href="/brevard-relocation-guide" className="footer-link" style={footerLinkStyle}>
               Free Relocation Guide
             </Link>
           </div>
           {/* Mortgage calculator (2026-10-11, per Ryan). */}
-          <div style={{ marginBottom: 8 }}>
+          <div className="footer-row" style={{ marginBottom: 8 }}>
             <Link href="/mortgage-calculator" className="footer-link" style={footerLinkStyle}>
               Mortgage Calculator
             </Link>
@@ -323,60 +381,12 @@ export default function Footer({ cities = [], neighborhoods = [] }) {
               of these in the footer if possible" — but Task #68 (a single
               "Buyer Resources" hub page/link replacing this whole column)
               should be the very next thing built, not deferred again. */}
-          <div style={{ marginBottom: 8 }}>
+          <div className="footer-row" style={{ marginBottom: 8 }}>
             <Link href="/va-loans" className="footer-link" style={footerLinkStyle}>
               VA Home Loans
             </Link>
           </div>
 
-        <div style={{ marginTop: 28 }}>
-          <h2 style={{ color: '#fff', fontSize: 14, marginBottom: 16 }}>Company</h2>
-          {/* 8px spacers between links (2026-10-02, per Ryan) — were plain <br />s,
-              which stacked these links tighter than the other columns'
-              (each of those links sits in a div with marginBottom: 8). */}
-          {/* About (2026-09-25, per Ryan — new agent bio page, see
-              app/about/page.js) — listed first in this column, above
-              Contact Us/Looking to Sell, same as it leads off the nav bar. */}
-          <Link href="/about" className="footer-link" style={footerLinkStyle}>
-            About
-          </Link>
-          <div style={{ height: 8 }} />
-          {/* Reviews (2026-09-25, per Ryan — client testimonials page, see
-              app/reviews/page.js) — grouped with About in Company rather
-              than the Buyer Guides column above: it's a trust/company page
-              about Ryan, not a topical buyer guide. */}
-          <Link href="/reviews" className="footer-link" style={footerLinkStyle}>
-            Reviews
-          </Link>
-          <div style={{ height: 8 }} />
-          <button
-            type="button"
-            onClick={() => setContactModalOpen(true)}
-            className="footer-link"
-            // fontFamily (not the `font` shorthand) so footerLinkStyle's 13px size
-            // isn't reset to the inherited 16px — that's why Contact Us looked
-            // bigger than the links around it (fixed 2026-10-02).
-            style={{ ...footerLinkStyle, background: 'none', border: 'none', padding: 0, cursor: 'pointer', textAlign: 'left', fontFamily: 'inherit', lineHeight: 'inherit' }}
-          >
-            Contact Us
-          </button>
-          <div style={{ height: 8 }} />
-          <Link href="/looking-to-sell" className="footer-link" style={footerLinkStyle}>
-            Looking to Sell
-          </Link>
-          <div style={{ height: 8 }} />
-          {/* Monthly market report (2026-10-07, per Ryan). */}
-          <Link href="/market-report" className="footer-link" style={footerLinkStyle}>
-            Brevard Market Report
-          </Link>
-          <div style={{ height: 8 }} />
-          {/* What's My Home Worth (2026-10-02, per Ryan) — see
-              app/home-value/page.js. Grouped right under Looking to Sell,
-              same section, since both target a seller-intent visitor. */}
-          <Link href="/home-value" className="footer-link" style={footerLinkStyle}>
-            What&apos;s My Home Worth
-          </Link>
-        </div>
         </div>
       </div>
 
