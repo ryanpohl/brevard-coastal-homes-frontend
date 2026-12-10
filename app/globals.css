@@ -4066,3 +4066,17 @@ body.signup-required .mobile-contact-bar {
   footer .footer-gap { height: 4px !important; }
   footer .footer-group + .footer-group { margin-top: 14px !important; }
 }
+
+/* Two-column footer on phones (2026-12-10, per Ryan): was one long column
+   (about 4.5 screens). Ryan's card spans both columns. */
+@media (max-width: 640px) {
+  footer .footer-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 28px 16px !important; padding-top: 36px !important; padding-bottom: 36px !important; }
+  footer .footer-profile { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  /* Company links beside Ryan's photo on phones; the rest of his card spans the width. */
+  footer .footer-profile { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; align-items: start; }
+  footer .footer-profile > * { grid-column: 1 / -1; }
+  footer .footer-profile > :first-child { grid-column: 1; grid-row: 1; }
+  footer .footer-profile > .footer-company { grid-column: 2; grid-row: 1; margin-top: 0 !important; }
+}

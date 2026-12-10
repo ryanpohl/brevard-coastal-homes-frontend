@@ -52,8 +52,8 @@ export default function Footer({ cities = [], neighborhoods = [] }) {
         borderTop: '1px solid rgba(255,255,255,0.15)',
       }}
     >
-      <div className="container" style={{ padding: '48px clamp(16px, 4vw, 56px)', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 32 }}>
-        <div>
+      <div className="container footer-grid" style={{ padding: '48px clamp(16px, 4vw, 56px)', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 32 }}>
+        <div className="footer-profile">
           {/* Ryan's headshot (2026-09-10, per Ryan: "add this picture in the
               footer where you think it looks best"; enlarged same day per
               Ryan: "make the picture larger to show my blue shirt"; shortened
@@ -159,7 +159,7 @@ export default function Footer({ cities = [], neighborhoods = [] }) {
           </p>
           {/* Company links under Ryan's card (2026-12-10, per Ryan: compact
               the footer) — they were at the bottom of the Buyer Guides column. */}
-        <div style={{ marginTop: 28 }}>
+        <div className="footer-company" style={{ marginTop: 28 }}>
           <h2 style={{ color: '#fff', fontSize: 14, marginBottom: 16 }}>Company</h2>
           {/* 8px spacers between links (2026-10-02, per Ryan) — were plain <br />s,
               which stacked these links tighter than the other columns'
