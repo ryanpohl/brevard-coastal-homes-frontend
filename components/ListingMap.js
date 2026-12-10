@@ -173,6 +173,24 @@ export default function ListingMap({ center, listings = [], zoom = 12, height = 
     // here without hurting keyboard accessibility — Google's own outer
     // InfoWindow container still gets its own focus outline separately;
     // this only removes the second, redundant ring drawn on the inner link.
+    // Phones (2026-12-10): the map is only 320px tall, so the tall card
+    // above spilled out of its white box. A short side-by-side card instead.
+    if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(max-width: 640px)').matches) {
+      return `<div style="font-family: 'Inter Tight', sans-serif; font-size: 13px; width: 230px;">
+        <a href="/listings/${listing.id}" style="display: flex; gap: 10px; align-items: flex-start; color: #1c2b30; text-decoration: none; outline: none;">
+          <div style="flex: 0 0 84px; height: 84px; border-radius: 4px; overflow: hidden; background: #e6e1d6;">
+            ${thumbnailPhoto ? `<img src="${escapeHtml(thumbnailPhoto)}" alt="${escapeHtml(listing.address)}" style="width: 100%; height: 100%; object-fit: cover; display: block;" />` : ''}
+          </div>
+          <div style="min-width: 0;">
+            <div style="font-weight: 700; font-size: 15px; line-height: 1.2;">${escapeHtml(formatPrice(listing.price))}${priceReductionSpan}</div>
+            ${assocFeeLine}
+            <div style="color: #445055; margin-top: 2px; font-size: 12px; line-height: 1.3;">${escapeHtml(listing.address)}</div>
+            <div style="color: #445055; margin-top: 2px; font-size: 11px; line-height: 1.3;">${isLand ? statsLine : `${listing.beds ?? '&mdash;'} bd &middot; ${listing.baths ?? '&mdash;'} ba${listing.sqft ? ` &middot; ${listing.sqft.toLocaleString()} sqft` : ''}`}</div>
+            <div style="margin-top: 4px; font-size: 12px; font-weight: 700; color: #8a6d2f; text-decoration: underline;">See this home &rarr;</div>
+          </div>
+        </a>
+      </div>`;
+    }
     return `<div style="font-family: 'Inter Tight', sans-serif; font-size: 13px; width: 220px;">
         <a href="/listings/${listing.id}" style="display: block; color: #1c2b30; text-decoration: none; outline: none;">
           <div style="position: relative; width: 100%; height: 130px; border-radius: 4px; overflow: hidden; margin-bottom: 8px; background: #e6e1d6;">
