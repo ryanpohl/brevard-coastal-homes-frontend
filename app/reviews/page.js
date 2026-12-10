@@ -55,6 +55,22 @@ export const metadata = withSocialPreview({
 const GOOGLE_REVIEWS_URL = 'https://www.google.com/maps?cid=4331176909618130834';
 
 const REVIEWS = [
+  // Added 2026-12-10 from Ryan's Google screenshots (verbatim; the reviewers'
+  // own spelling kept). Newest reviews lead the page.
+  {
+    name: 'Vanessa',
+    quote:
+      "I cannot say enough wonderful things about Ryan Pohl! He went above and beyond to help my sons and I find and purchase our first home. From the very beginning, he was incredibly knowledgeable, patient, kind, and genuinely cared about finding the right home for my family. As a first-time homebuyer, the process could have easily felt overwhelming, but Ryan made sure my sons and I always felt safe, heard, understood, and supported. He took the time to answer our questions, explain things clearly, and truly listened to what was important to us. Ryan wasn't just our realtor — he was someone we knew we could trust throughout the entire process. His knowledge, professionalism, and kindness made such an important milestone in our lives an amazing experience. I am beyond grateful for everything he did for my sons and I. If you are looking for a realtor who genuinely cares about his clients and will go the extra mile for you, Ryan is the one! I would recommend him without hesitation. ❤️ 🏡",
+  },
+  {
+    name: 'Barbara Porchenick',
+    quote:
+      "Had a great experience with Ryan Pohl. Very professional and knowledgeable. Listened to what we were looking for and made great choices for us to consider without waisting our time showing us things that wouldn't be considered. Would recommend him to anyone! Will use him in the future.",
+  },
+  {
+    name: 'Tristan Rainone',
+    quote: 'Ryan has been fantastic with our search for our forever home in Melbourne, FL! Highly recommended!',
+  },
   {
     name: 'Chris Harwood',
     quote:
@@ -101,9 +117,11 @@ export default function ReviewsPage() {
         </a>
       </p>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 20, marginBottom: 48 }}>
+      {/* Columns instead of a grid (2026-12-10): each card is as tall as its
+          own review, so a long one doesn't leave empty space beside it. */}
+      <div style={{ columns: '2 260px', columnGap: 20, marginBottom: 48 }}>
         {REVIEWS.map((review) => (
-          <div key={review.name} className="card" style={{ padding: 24, display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <div key={review.name} className="card" style={{ padding: 24, display: 'flex', flexDirection: 'column', gap: 12, breakInside: 'avoid', marginBottom: 20 }}>
             <div aria-hidden="true" style={{ color: 'var(--color-gold, #c9a15a)', fontSize: 16, letterSpacing: 2 }}>
               ★★★★★
             </div>
