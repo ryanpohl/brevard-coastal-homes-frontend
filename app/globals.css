@@ -4036,3 +4036,9 @@ body.signup-required .mobile-contact-bar {
   .hibc-top-desktop { display: none !important; }
   .hibc-below-phone { display: block; }
 }
+
+/* Home value page (2026-12-10): the form and the side boxes sat side by
+   side on phones, squeezing the boxes and making the page too wide. */
+@media (max-width: 760px) {
+  .home-value-grid { grid-template-columns: minmax(0, 1fr) !important; }
+}

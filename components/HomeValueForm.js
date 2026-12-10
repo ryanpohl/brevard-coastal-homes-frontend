@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import * as api from '@/lib/api';
 
 /**
@@ -80,6 +80,17 @@ export default function HomeValueForm({ cities = [] }) {
     timeline: '',
   });
   const [status, setStatus] = useState({ submitting: false, error: '', success: '', estimate: null });
+  // After sending, the long form is replaced by a short result, which left
+  // it above the screen; bring it into view (2026-12-10).
+  const resultRef = useRef(null);
+  useEffect(() => {
+    const el = resultRef.current;
+    if (!el || (!status.success && !status.estimate)) return;
+    const r = el.getBoundingClientRect();
+    if (r.top < 0 || r.top > window.innerHeight - 120) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [status.success, status.estimate]);
 
   function update(field, value) {
     setForm((f) => ({ ...f, [field]: value }));
@@ -110,12 +121,12 @@ export default function HomeValueForm({ cities = [] }) {
   }
 
   if (status.estimate) {
-    return <EstimateResult estimate={status.estimate} address={form.address} />;
+    return <div ref={resultRef} style={{ scrollMarginTop: 90 }}><EstimateResult estimate={status.estimate} address={form.address} /></div>;
   }
 
   if (status.success) {
     return (
-      <div className="card" style={{ padding: 32, textAlign: 'center' }} role="status">
+      <div ref={resultRef} className="card" style={{ padding: 32, textAlign: 'center', scrollMarginTop: 90 }} role="status">
         <p style={{ color: 'var(--color-success)', fontSize: 16 }}>{status.success}</p>
       </div>
     );

@@ -1,5 +1,6 @@
 import * as api from '@/lib/api';
 import HomeValueForm from '@/components/HomeValueForm';
+import { ContactBarMessage } from '@/components/MobileContactBar';
 import { withSocialPreview } from '@/lib/socialPreview';
 
 export const metadata = withSocialPreview({
@@ -32,6 +33,8 @@ export default async function HomeValuePage() {
 
   return (
     <div>
+      {/* Seller starter text for the phone Text button (2026-12-10). */}
+      <ContactBarMessage message="Hi Ryan, I'm thinking about selling my home. Can you help?" />
       <div style={{ background: 'var(--color-nav-bg)', color: '#fff', padding: '64px clamp(16px, 4vw, 56px)' }}>
         <div className="container">
           <h1 style={{ fontSize: 'clamp(28px, 4vw, 44px)', maxWidth: 720, marginBottom: 16 }}>
@@ -45,7 +48,7 @@ export default async function HomeValuePage() {
       </div>
 
       <div className="container" style={{ padding: '48px clamp(16px, 4vw, 56px)' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: 32, alignItems: 'start' }}>
+        <div className="home-value-grid" style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: 32, alignItems: 'start' }}>
           <HomeValueForm cities={cities} />
 
           <div>

@@ -1,6 +1,7 @@
 import * as api from '@/lib/api';
 import PropertyManagementModal from '@/components/PropertyManagementModal';
 import HomeValueForm from '@/components/HomeValueForm';
+import { ContactBarMessage } from '@/components/MobileContactBar';
 import BrokerageNote from '@/components/BrokerageNote';
 import { withSocialPreview } from '@/lib/socialPreview';
 
@@ -34,6 +35,8 @@ export default async function LookingToSellPage() {
 
   return (
     <div>
+      {/* Seller starter text for the phone Text button (2026-12-10). */}
+      <ContactBarMessage message="Hi Ryan, I'm thinking about selling my home. Can you help?" />
       <div style={{ background: 'var(--color-nav-bg)', color: '#fff', padding: '64px clamp(16px, 4vw, 56px)' }}>
         <div className="container">
           <h1 style={{ fontSize: 'clamp(28px, 4vw, 44px)', maxWidth: 720, marginBottom: 16 }}>
@@ -43,6 +46,10 @@ export default async function LookingToSellPage() {
             From Cocoa Beach to Melbourne Beach, we know the coastal Brevard market inside and out. Get a free,
             no-obligation valuation and a straightforward plan to get your property sold at the best price.
           </p>
+          {/* Jump to the home value form, which sits below the three cards (2026-12-10). */}
+          <a href="#home-value-form" className="btn btn-gold" style={{ display: 'inline-block', marginTop: 20 }}>
+            Get My Free Home Value &darr;
+          </a>
         </div>
       </div>
 
@@ -74,7 +81,7 @@ export default async function LookingToSellPage() {
             (e.g. megansellsbrevard.com) lead with "instant" results —
             worth heading off that comparison before a visitor fills out
             the form and is surprised it's not immediate. */}
-        <h2 style={{ fontSize: 22, textAlign: 'center', marginBottom: 8 }}>
+        <h2 id="home-value-form" style={{ fontSize: 22, textAlign: 'center', marginBottom: 8, scrollMarginTop: 80 }}>
           Start With a Free Home Value Report
         </h2>
         <p style={{ textAlign: 'center', maxWidth: 560, margin: '0 auto 24px', fontSize: 14, color: 'var(--color-muted-dark)' }}>
