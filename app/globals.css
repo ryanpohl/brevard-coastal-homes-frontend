@@ -754,6 +754,13 @@ textarea:focus {
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
 }
 
+/* Phones: the address in a search suggestion was squeezed to "1…" by the
+   town and MLS# beside it (2026-12-10), so they stack instead. */
+@media (max-width: 640px) {
+  .hero-search-item { flex-direction: column !important; align-items: flex-start !important; gap: 2px !important; }
+  .hero-search-item__addr { white-space: normal !important; }
+}
+
 /* The address suggestion list hangs over the filter pills (2026-11-04), so
    it's solid: see-through, the pill labels showed behind the addresses. */
 .hero-search-panel--suggestions {
@@ -3861,6 +3868,19 @@ body.signup-required .mobile-contact-bar {
 }
 .glance-table-wrap {
   overflow-x: auto;
+}
+/* Phones: these tables scroll sideways and looked cut off (2026-12-10). */
+@media (max-width: 640px) {
+  .glance-table-wrap::before {
+    content: 'Swipe the table to see more \2192';
+    display: block;
+    position: sticky;
+    left: 0;
+    margin-bottom: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-muted-dark);
+  }
 }
 .glance-table {
   font-size: 14px;

@@ -290,6 +290,21 @@ export default function SearchBar({ cities, neighborhoods }) {
       // like Zillow/Realtor.com give.
       const trimmedSearch = searchValue.trim();
         if (trimmedSearch) {
+                // A typed town or neighborhood name goes to that page
+                // (2026-12-10): "Suntree" was opening one listing whose
+                // address happened to contain the word.
+                const norm = (s) => String(s || '').toLowerCase().replace(/,?\s*(fl|florida)\.?$/, '').replace(/[^a-z0-9]/g, '');
+                const typed = norm(trimmedSearch);
+                const hood = neighborhoods.find((n) => norm(n.name) === typed);
+                if (hood) {
+                        router.push(`/neighborhoods/${hood.slug}`);
+                        return;
+                }
+                const city = cities.find((c) => norm(c.name) === typed);
+                if (city) {
+                        router.push(`/${city.slug}`);
+                        return;
+                }
                 router.push(`/search?q=${encodeURIComponent(trimmedSearch)}`);
                 return;
         }
@@ -438,7 +453,7 @@ export default function SearchBar({ cities, neighborhoods }) {
                                         backgroundColor: i === activeSuggestion ? 'rgba(255,255,255,0.1)' : 'transparent',
                   }}
                 >
-                  <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{listing.address}</span>
+                  <span className="hero-search-item__addr" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{listing.address}</span>
                   <span style={{ fontSize: 12, opacity: 0.7, flexShrink: 0 }}>
 {listing.cityName}
 {listing.mlsNumber ? ` · MLS# ${listing.mlsNumber}` : ''}

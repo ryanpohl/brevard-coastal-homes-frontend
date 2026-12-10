@@ -343,6 +343,13 @@ export default function ListingMap({ center, listings = [], zoom = 12, height = 
         marker.addListener('mouseout', () => {
           schedulePopupClose();
         });
+        // Phones have no hover, so a tap on a pin did nothing (2026-12-10).
+        // A tap/click opens the same popup; the popup links to the listing.
+        marker.addListener('click', () => {
+          cancelPopupClose();
+          sharedInfoWindow.setContent(buildPopupContent(listing));
+          sharedInfoWindow.open({ anchor: marker, map });
+        });
         markersRef.current.push({ marker, listingId: listing.id, listing });
         bounds.extend(position);
       });
