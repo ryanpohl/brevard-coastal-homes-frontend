@@ -436,6 +436,15 @@ export default async function ListingDetailPage({ params }) {
                   </Link>
                 </div>
               )}
+              {/* Sold homes were a dead end (2026-12-10, per Ryan): point
+                  visitors to the same place's #listing-alerts signup box. */}
+              {listing.status === 'Sold' && areaAlert && (
+                <div className="home-alert">
+                  <Link href={areaAlert.href} className="home-alert__toggle area-alert-link">
+                    <span aria-hidden="true">🏘️</span> This one&apos;s sold — get alerts when a similar {listing.propertyType === 'Condo' ? 'condo' : listing.propertyType === 'Land' ? 'homesite' : 'home'} in {areaAlert.name} comes up
+                  </Link>
+                </div>
+              )}
               {/* Ready-made questions (2026-10-18, per Ryan). Phones only here;
                   computers show them under the price (2026-12-10, below). */}
               {listing.status === 'Active' && (
