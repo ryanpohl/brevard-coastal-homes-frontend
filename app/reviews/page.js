@@ -53,6 +53,20 @@ export const metadata = withSocialPreview({
   alternates: { canonical: '/reviews' },
 });
 
+// Each review goes in whichever column is shorter so far (by length of text,
+// plus a card's fixed parts), so the first reviews all stay near the top even
+// next to a long one.
+function reviewColumns() {
+  const cols = [[], []];
+  const heights = [0, 0];
+  REVIEWS.forEach((review, i) => {
+    const c = heights[0] <= heights[1] ? 0 : 1;
+    cols[c].push({ review, i });
+    heights[c] += review.quote.length + 160;
+  });
+  return cols;
+}
+
 export default function ReviewsPage() {
   return (
     <div className="container" style={{ padding: '32px clamp(16px, 4vw, 56px) 64px', maxWidth: 860 }}>
@@ -69,18 +83,25 @@ export default function ReviewsPage() {
         </a>
       </p>
 
-      {/* Columns instead of a grid (2026-12-10): each card is as tall as its
-          own review, so a long one doesn't leave empty space beside it. */}
-      <div style={{ columns: '2 260px', columnGap: 20, marginBottom: 48 }}>
-        {REVIEWS.map((review) => (
-          <div key={review.name} className="card" style={{ padding: 24, display: 'flex', flexDirection: 'column', gap: 12, breakInside: 'avoid', marginBottom: 20 }}>
-            <div aria-hidden="true" style={{ color: 'var(--color-gold, #c9a15a)', fontSize: 16, letterSpacing: 2 }}>
-              ★★★★★
-            </div>
-            <p style={{ fontSize: 15, lineHeight: 1.65, color: 'var(--color-muted-dark)', flexGrow: 1 }}>
-              &ldquo;{review.quote}&rdquo;
-            </p>
-            <p style={{ fontSize: 13, fontWeight: 600, fontFamily: 'var(--font-inter-tight)' }}>{review.name}</p>
+      {/* Two columns (2026-12-10, per Ryan: the first reviews in lib/reviews.js
+          always on top; see reviewColumns). Each card is as
+          tall as its own review. Phones: one column in the same order. */}
+      <div className="reviews-cols">
+        {reviewColumns().map((colItems, col) => (
+          <div key={col} className="reviews-col">
+            {colItems.map(({ review, i }) =>
+              review ? (
+                <div key={review.name} className="card" style={{ padding: 24, display: 'flex', flexDirection: 'column', gap: 12, order: i }}>
+                  <div aria-hidden="true" style={{ color: 'var(--color-gold, #c9a15a)', fontSize: 16, letterSpacing: 2 }}>
+                    ★★★★★
+                  </div>
+                  <p style={{ fontSize: 15, lineHeight: 1.65, color: 'var(--color-muted-dark)', flexGrow: 1 }}>
+                    &ldquo;{review.quote}&rdquo;
+                  </p>
+                  <p style={{ fontSize: 13, fontWeight: 600, fontFamily: 'var(--font-inter-tight)' }}>{review.name}</p>
+                </div>
+              ) : null
+            )}
           </div>
         ))}
       </div>

@@ -4100,3 +4100,11 @@ body.signup-required .mobile-contact-bar {
 .review-strip--side { margin-top: 20px; }
 .review-strip--seller { margin: 0 0 40px; }
 .review-strip--flush { margin-top: 0; }
+
+/* Reviews page (2026-12-10): two columns read across; one column on phones. */
+.reviews-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; margin-bottom: 48px; }
+.reviews-col { display: flex; flex-direction: column; gap: 20px; }
+@media (max-width: 640px) {
+  .reviews-cols { display: flex; flex-direction: column; gap: 20px; }
+  .reviews-col { display: contents; }
+}
