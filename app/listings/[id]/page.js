@@ -10,7 +10,7 @@ import { HomeAlertSignup, InfoSheetRequest } from '@/components/ListingAlertSign
 import ListingQuestionButtons from '@/components/ListingQuestionButtons';
 import MortgageCalculator from '@/components/MortgageCalculator';
 import { homeKind, monthlyHoa } from '@/lib/mortgage';
-import { hoaMonthlyTotal } from '@/lib/siteConstants';
+import { hoaMonthlyTotal, PROPERTY_TYPE_TO_SLUG } from '@/lib/siteConstants';
 import { listingPhotoAlt } from '@/lib/listingPhotoAlt';
 import PropertyGallery from '@/components/PropertyGallery';
 import OpenHouseBanner from '@/components/OpenHouseBanner';
@@ -22,6 +22,7 @@ import ListingMap from '@/components/ListingMap';
 import ListingBreadcrumbs, { breadcrumbJsonLd } from '@/components/ListingBreadcrumbs';
 import MoreHomesNearby, { pickMoreHomes } from '@/components/MoreHomesNearby';
 import { listingCommunity, listingCityArea } from '@/lib/listingCommunity';
+import { CONDO_BUILDINGS, condoBuildingHref } from '@/lib/condoBuildings';
 import { keyFeatureLabels } from '@/lib/keyFeatures';
 import { similarHomesBand, shortPrice } from '@/lib/similarHomes';
 
@@ -166,6 +167,23 @@ export default async function ListingDetailPage({ params }) {
         }
       : null;
   const crumbCity = cities.find((c) => c.slug === crumbCitySlug);
+  // "Get alerts for new listings & price drops in <place>" under the info
+  // sheet link (2026-12-10, per Ryan: use the empty space there). It opens the
+  // place's own page at its signup box: the condo building's page, else the
+  // neighborhood's, else the town's Homes or Condos page (not for land).
+  const condoBuilding =
+    listing.propertyType === 'Condo' && listing.subdivision && listing.city?.slug
+      ? (CONDO_BUILDINGS[listing.city.slug] || []).find(
+          (b) => !b.href && b.match && b.match.some((m) => listing.subdivision.toLowerCase().includes(m.toLowerCase()))
+        )
+      : null;
+  const areaAlert = condoBuilding
+    ? { name: condoBuilding.name, href: `${condoBuildingHref(listing.city.slug, condoBuilding)}#listing-alerts` }
+    : community
+      ? { name: community.name, href: `${community.path}#listing-alerts` }
+      : cityArea && cities.some((c) => c.slug === cityArea.slug) && (listing.propertyType === 'Condo' || listing.propertyType === 'Home')
+        ? { name: cityArea.name, href: `/${cityArea.slug}/${PROPERTY_TYPE_TO_SLUG[listing.propertyType]}#listing-alerts` }
+        : null;
   const breadcrumbs = [
     { name: 'Home', href: '/' },
     ...(crumbCity ? [{ name: crumbCity.name, href: `/${crumbCity.slug}` }] : []),
@@ -410,6 +428,13 @@ export default async function ListingDetailPage({ params }) {
               )}
               {/* The property info sheet by email (2026-10-18, per Ryan). */}
               {(listing.status === 'Active' || listing.status === 'Pending') && <InfoSheetRequest listingId={listing.id} />}
+              {(listing.status === 'Active' || listing.status === 'Pending') && areaAlert && (
+                <div className="home-alert">
+                  <Link href={areaAlert.href} className="home-alert__toggle area-alert-link">
+                    <span aria-hidden="true">🏘️</span> Get alerts for new listings &amp; price drops in {areaAlert.name}
+                  </Link>
+                </div>
+              )}
               {/* Ready-made questions (2026-10-18, per Ryan). Phones only here;
                   computers show them under the price (2026-12-10, below). */}
               {listing.status === 'Active' && (

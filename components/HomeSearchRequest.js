@@ -141,7 +141,7 @@ export default function HomeSearchRequest({ cityName, kind = 'home', oceanfront 
     <section id="listing-alerts" className="condo-docs home-search" aria-labelledby={`${place}-title`}>
       <h2 id={`${place}-title`} className="condo-docs__title">
         {/* Wording per Ryan (2026-12-08). */}
-        Tell us what you&rsquo;re looking for in a {cityName} {noun}
+        Tell us what you&rsquo;re looking for in {/^[AEIOU]/i.test(cityName) ? 'an' : 'a'} {cityName} {noun}
       </h2>
       <p className="condo-docs__lead">
         We&rsquo;ll email you every new listing that matches, the day it hits the market.

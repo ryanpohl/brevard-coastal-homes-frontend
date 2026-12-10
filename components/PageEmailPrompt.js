@@ -42,9 +42,12 @@ export default function PageEmailPrompt({ label, filter, kind = 'home', townSlug
       if (done) return;
       // Never cover the condo building docs request box while it is on
       // screen (2026-12-09); it can still open later on scroll or exit.
-      const docs = document.getElementById('condo-docs');
-      if (docs && !onExit) {
-        const r = docs.getBoundingClientRect();
+      // Same for the page's own listing alerts box (2026-12-10): listing
+      // pages link straight to it ("Get alerts ... in <place>").
+      for (const id of ['condo-docs', 'listing-alerts']) {
+        const box = document.getElementById(id);
+        if (!box || onExit) continue;
+        const r = box.getBoundingClientRect();
         if (r.top < window.innerHeight && r.bottom > 0) return;
       }
       done = true;
