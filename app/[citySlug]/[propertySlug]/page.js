@@ -1472,7 +1472,7 @@ export default async function CityListingsPage({ params, searchParams: searchPar
         {citySlug === 'merritt-island' && propertySlug === 'homes-for-sale' && <MerrittIslandNeighborhoods asOf={asOf} />}
         {citySlug === 'merritt-island' && propertySlug === 'homes-for-sale' && <LivingOnMerrittIsland />}
         {citySlug === 'cocoa-beach' && propertySlug === 'homes-for-sale' && (
-          <TownNeighborhoodsCompared cityName="Cocoa Beach" list={COCOA_BEACH_NEIGHBORHOODS} asOf={asOf} />
+          <TownNeighborhoodsCompared cityName="Cocoa Beach" list={COCOA_BEACH_NEIGHBORHOODS} asOf={asOf} bestHref="/best-neighborhoods-cocoa-beach" bestName="Cocoa Beach" />
         )}
         {citySlug === 'satellite-beach' && propertySlug === 'homes-for-sale' && (
           <TownNeighborhoodsCompared cityName="Satellite Beach" list={SATELLITE_BEACH_NEIGHBORHOODS} asOf={asOf} bestHref="/best-neighborhoods-satellite-beach" bestName="Satellite Beach" />

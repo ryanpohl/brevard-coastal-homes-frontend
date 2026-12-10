@@ -70,7 +70,7 @@ const TOWNS = [
 ];
 
 const FITS = [
-  ['Walk to the beach, surf-town energy', [['Cocoa Beach', '/cocoa-beach'], ['Indialantic', '/indialantic']]],
+  ['Walk to the beach, surf-town energy', [['Cocoa Beach', '/cocoa-beach'], ['best Cocoa Beach neighborhoods', '/best-neighborhoods-cocoa-beach'], ['Indialantic', '/indialantic']]],
   ['Quiet, low-rise beach living', [['Melbourne Beach', '/melbourne-beach'], ['Satellite Beach', '/satellite-beach']]],
   ['Established family neighborhoods by the beach', [['Satellite Beach', '/satellite-beach'], ['best Satellite Beach neighborhoods', '/best-neighborhoods-satellite-beach'], ['Indian Harbour Beach', '/indian-harbour-beach']]],
   ['Boating and waterfront without the ocean price', [['Merritt Island', '/merritt-island'], ['best Merritt Island neighborhoods', '/best-neighborhoods-merritt-island']]],
