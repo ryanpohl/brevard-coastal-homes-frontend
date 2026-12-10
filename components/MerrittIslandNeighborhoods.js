@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import NoneForSale from '@/components/NoneForSale';
 import * as api from '@/lib/api';
 import { allListings } from '@/components/CondosAtAGlance';
 import { SOUTH_MERRITT_ISLAND_LAT_MAX, cityListingsQueryParams } from '@/lib/constants';
@@ -127,7 +128,7 @@ export default function MerrittIslandNeighborhoods({ asOf }) {
   return <TownNeighborhoodsCompared cityName="Merritt Island" list={MERRITT_ISLAND_NEIGHBORHOODS} asOf={asOf} bestHref="/best-neighborhoods-merritt-island" bestName="Merritt Island" />;
 }
 
-export async function TownNeighborhoodsCompared({ cityName, list, asOf, showWater = true, bestHref, bestName = 'Viera', heading, lead, minRows = 3 }) {
+export async function TownNeighborhoodsCompared({ cityName, townName = cityName, list, asOf, showWater = true, bestHref, bestName = 'Viera', heading, lead, minRows = 3 }) {
   const headingId = `${cityName.toLowerCase().replace(/[^a-z]+/g, '-')}-neighborhoods-heading`;
   // A few at a time (2026-12-01): 15 neighborhoods at once timed some out.
   const inBatches = async (items, fn, size = 4) => {
@@ -194,7 +195,7 @@ export async function TownNeighborhoodsCompared({ cityName, list, asOf, showWate
             {rows.map((r) => (
               <tr key={r.key}>
                 <th scope="row">{r.href ? <Link href={r.href}>{r.name}</Link> : r.name}</th>
-                <td>{r.count > 0 ? `${r.count}, ${r.low === r.high ? short(r.low) : `${short(r.low)}–${short(r.high)}`}` : '—'}</td>
+                <td>{r.count > 0 ? `${r.count}, ${r.low === r.high ? short(r.low) : `${short(r.low)}–${short(r.high)}`}` : <NoneForSale message={`Hi Ryan, please let me know when a home in ${r.name} (${townName}) comes up for sale.`} />}</td>
                 <td>{r.soldMed ? `${short(r.soldMed)} (${r.soldN} sold)` : r.soldN ? `${r.soldN} sold` : '—'}</td>
                 {showWater && <td>{r.waterPct != null ? `${r.waterPct}%` : '—'}</td>}
                 <td>{r.built ? (r.built[0] === r.built[1] ? r.built[0] : `${r.built[0]}–${r.built[1]}`) : '—'}</td>

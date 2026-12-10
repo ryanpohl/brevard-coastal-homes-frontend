@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { condoBuildingDetail, condoBuildingHref } from '@/lib/condoBuildings';
 import { formatPrice } from '@/lib/constants';
+import NoneForSale from '@/components/NoneForSale';
 
 // Building-by-building comparison table on a city's condo pages
 // (2026-10-15, per Ryan). Rows come from getCondoBuildingComparison in
@@ -50,7 +51,7 @@ export default function CondoBuildingComparison({ rows, citySlug, cityName, ocea
                   </Link>
                   <span className="condo-compare-detail">{condoBuildingDetail(r.building)}</span>
                 </td>
-                <td>{r.forSale || '—'}</td>
+                <td>{r.forSale || <NoneForSale href={`${condoBuildingHref(citySlug, r.building)}#listing-alerts`} />}</td>
                 <td>{r.low == null ? '—' : r.low === r.high ? short(r.low) : `${short(r.low)}–${short(r.high)}`}</td>
                 <td>{r.soldMedian ? `${formatPrice(r.soldMedian)}${r.soldCount ? ` (${r.soldCount} sold)` : ''}` : '—'}</td>
                 <td>{r.feeMedian ? `~${formatPrice(r.feeMedian)}` : '—'}</td>

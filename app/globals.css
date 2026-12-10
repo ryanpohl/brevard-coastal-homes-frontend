@@ -4042,3 +4042,11 @@ body.signup-required .mobile-contact-bar {
 @media (max-width: 760px) {
   .home-value-grid { grid-template-columns: minmax(0, 1fr) !important; }
 }
+
+/* "None right now · Get notified" in comparison tables (2026-12-10). */
+.none-for-sale { white-space: nowrap; color: var(--color-muted-dark); }
+.none-for-sale__link, .none-for-sale .text-qr__btn { color: var(--color-ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--color-gold, #c8a25c); text-underline-offset: 2px; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+#listing-alerts { scroll-margin-top: 90px; }
+
+/* "Get notified" QR inside a comparison table: the table scrolls sideways, so open the popup centered on screen. */
+.none-for-sale .text-qr__pop { white-space: normal; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); }

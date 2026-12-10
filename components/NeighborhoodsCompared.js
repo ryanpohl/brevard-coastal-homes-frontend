@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import NoneForSale from '@/components/NoneForSale';
 import * as api from '@/lib/api';
 import { getMarketSnapshot } from '@/lib/marketSnapshot';
 import { neighborhoodListingsFilter } from '@/lib/neighborhoodFilters';
@@ -108,7 +109,7 @@ export default async function NeighborhoodsCompared({ cityName, neighborhoods, a
                 <td>
                   {r.active?.count > 0
                     ? `${r.active.count}, ${r.active.low === r.active.high ? short(r.active.low) : `${short(r.active.low)}–${short(r.active.high)}`}`
-                    : '—'}
+                    : <NoneForSale message={`Hi Ryan, please let me know when a home in ${r.name} (${cityName}) comes up for sale.`} />}
                 </td>
                 <td>{med(r) ? `${short(r.sold.medianPrice)} (${r.sold.count} sold)` : r.sold?.count ? `${r.sold.count} sold` : '—'}</td>
                 <td style={{ whiteSpace: 'nowrap' }}>{r.publix != null ? `${r.publix} · ${r.inlet} mi` : '—'}</td>

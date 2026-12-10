@@ -132,7 +132,7 @@ async function AreaTables({ asOf }) {
   for (const a of AREAS) {
     out.push(
       <div key={a.key} id={a.key} style={{ marginBottom: 28, scrollMarginTop: 90 }}>
-        {await TownNeighborhoodsCompared({ cityName: a.name, heading: a.name, lead: a.lead, list: a.list, asOf, showWater: true, minRows: 2 })}
+        {await TownNeighborhoodsCompared({ cityName: a.name, townName: 'Merritt Island', heading: a.name, lead: a.lead, list: a.list, asOf, showWater: true, minRows: 2 })}
       </div>
     );
   }
