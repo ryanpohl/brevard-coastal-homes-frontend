@@ -23,6 +23,7 @@ import { condoGuideForTown } from '@/lib/neighborhoodGuides';
 import { formatMiles, nearbyFor } from '@/lib/nearby';
 import { ContactBarMessage } from '@/components/MobileContactBar';
 import CondoDocsRequest from '@/components/CondoDocsRequest';
+import ReviewStrip from '@/components/ReviewStrip';
 
 // Condo building page (2026-10-08, per Ryan): /{city}/condos/{building} —
 // see lib/condoBuildings.js for which buildings and why. Live from the MLS:
@@ -216,6 +217,8 @@ export default async function CondoBuildingPage({ params }) {
           </p>
         )}
         <ListingAlertSignup label={name} filter={condoBuildingFilter(citySlug, building)} kind="condo" />
+        {/* What clients say (2026-12-10, per Ryan), after the signup box. */}
+        <ReviewStrip picks={['jeffrey', 'barbara']} className="review-strip--page" />
         {/* Same alerts as a gentle pop-up offer (2026-10-13) — PageEmailPrompt.js. */}
         <PageEmailPrompt label={name} filter={condoBuildingFilter(citySlug, building)} kind="condo" />
       </div>
