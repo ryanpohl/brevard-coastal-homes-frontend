@@ -87,6 +87,7 @@ import DelWebbVieraPrices from '@/components/DelWebbVieraPrices';
 import { DEL_WEBB_VIERA_SLUG, delWebbVieraFaq, delWebbVieraPriceGuide } from '@/lib/delWebbViera';
 import { showsVieraBuilderPrices, vieraBuilderFaq, vieraBuilderPriceGuide } from '@/lib/vieraBuilders';
 import ListingAlertSignup, { ListingAlertJumpLink } from '@/components/ListingAlertSignup';
+import ReviewStrip from '@/components/ReviewStrip';
 import PageEmailPrompt from '@/components/PageEmailPrompt';
 import Faq from '@/components/Faq';
 import { REALTOR_PAGES } from '@/lib/realtorPages';
@@ -3236,6 +3237,8 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
         ) : (
           <ListingAlertSignup label={neighborhood.name} kind={alertKind} filter={alertFilter} />
         )}
+        {/* What clients say (2026-12-10, per Ryan), next to the signup box. */}
+        <ReviewStrip picks={['vanessa', 'daniel']} className="review-strip--page" />
         {/* Out-of-state buyers: video tour + free relocation guide (2026-11-02). */}
         <OutOfStateBuyers townSlug={GUIDE_TOWN_FOR_NEIGHBORHOOD[slug] || neighborhood.city?.slug} />
         {/* New-listing email alerts (2026-10-09, per Ryan) — matches this
