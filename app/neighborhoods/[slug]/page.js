@@ -2341,11 +2341,14 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
   // in the last 12 months, compared with their final asking price; needs 5+.
   {
     try {
+      // Its own one-year lookup: busy neighborhoods (Suntree, Pangea Park)
+      // have more than one page of two-year sales.
+      const soldYear = await api.getListings({ ...listingsFilterParams, status: 'Sold', closedWithinDays: 365, pageSize: 100 });
       const cutoff = Date.now() - 365 * 864e5;
-      const recent = (soldTwoYears?.results || []).filter(
+      const recent = (soldYear?.results || []).filter(
         (l) => l.propertyType === 'Home' && l.closePrice > 0 && l.price > 0 && l.closeDate && Date.parse(l.closeDate) >= cutoff
       );
-      if (recent.length >= 5 && (soldTwoYears.results.length === (soldTwoYears.total ?? soldTwoYears.results.length))) {
+      if (recent.length >= 5 && soldYear.results.length === (soldYear.total ?? soldYear.results.length)) {
         const ratios = recent.map((l) => l.closePrice / l.price).sort((a, b) => a - b);
         const n = ratios.length;
         const median = n % 2 ? ratios[(n - 1) / 2] : (ratios[n / 2 - 1] + ratios[n / 2]) / 2;
