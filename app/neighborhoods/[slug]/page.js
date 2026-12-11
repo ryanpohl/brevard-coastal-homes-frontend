@@ -459,10 +459,10 @@ function AdelaideAtAGlance({ snapshot, asOf, mode = 'top' }) {
         </h2>
         <ul className="glance-facts">
             <li>
-              <strong>Over 120 homesites in five sections:</strong> The Reserve (18 homesites behind its own private gate),
+              <strong>173 homesites in five sections:</strong> The Reserve (18 homesites behind its own private gate),
               The Lakes (oversized homesites on or next to Lake Adelaide), The Preserve (homesites around a private 25-acre
               water-to-wetlands preserve), The Park (24 homesites near the front, about a quarter to a third of an acre)
-              and The Ranch, the final phase, now selling. Most homesites are half an acre to over an acre, many with
+              and The Ranch (also called Ranch View), the final phase, now selling. Most homesites are half an acre to over an acre, many with
               water views.
             </li>
                 <li>
@@ -474,8 +474,9 @@ function AdelaideAtAGlance({ snapshot, asOf, mode = 'top' }) {
               before you visit and he&rsquo;ll go with you.
             </li>
                 <li>
-              <strong>Amenities:</strong> a community dock and boardwalk on Lake Adelaide for paddling and sailing, a
-              5-acre park, tennis courts, a basketball half-court, jogging trails, and a pavilion and playground. About 15
+              <strong>Amenities:</strong> a community dock and boardwalk on Lake Adelaide for paddling and sailing,
+              Tea Tree Park (a private 5-acre residents&rsquo; park with tennis courts, a basketball half-court, a pavilion
+              and a playground) and jogging trails. About 15
               minutes to the beaches, 30 minutes to Orlando International Airport and 45 minutes to Orlando.
             </li>
             <li>
