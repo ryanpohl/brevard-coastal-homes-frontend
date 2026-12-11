@@ -9,6 +9,7 @@ import {
   cityListingsQueryParams,
 } from '@/lib/constants';
 import Faq from '@/components/Faq';
+import { MOVING_TO } from '@/lib/movingTo';
 import ContactUsTrigger from '@/components/ContactUsTrigger';
 import { listingPreviewPhoto, withSocialPreview } from '@/lib/socialPreview';
 
@@ -54,8 +55,13 @@ async function buildMetadata({ params }) {
       // (app/[citySlug]/page.js) for consistency. Longest city name (Indian
       // Harbour Beach) comes to 55 chars this way — comfortably under the
       // limit for every one of the 10 cities in CITY_AREA_GUIDE_SLUGS.
-      title: `${city.name} Area Guide | Brevard Coastal Homes`,
-      description: `What to know before buying in ${city.name}, FL: schools, flood zones, HOA fees, current market stats, and neighborhoods.`,
+      // "Moving to" title where the page has that section (2026-12-11).
+      title: MOVING_TO[citySlug]
+        ? `Moving to ${city.name}, FL (2026): Area Guide | Brevard Coastal Homes`
+        : `${city.name} Area Guide | Brevard Coastal Homes`,
+      description: MOVING_TO[citySlug]
+        ? `Moving to ${city.name}, FL? Pros and cons, what homes cost (live from the MLS), shopping, commutes, schools, flood zones and HOA fees.`
+        : `What to know before buying in ${city.name}, FL: schools, flood zones, HOA fees, current market stats, and neighborhoods.`,
       alternates: { canonical: `/${citySlug}/area-guide` },
     };
   } catch {
@@ -95,6 +101,32 @@ async function getMarketSnapshot(citySlug, propertyType) {
   return { count: results.length, median };
 }
 
+// Single-family homes sold in the last 12 months, for the Moving section's
+// cost answer. Null unless every sale fits in the pages read.
+async function getSoldHomes(citySlug) {
+  try {
+    let page = 1;
+    let totalPages = 1;
+    let results = [];
+    let total = 0;
+    do {
+      const data = await api.getListings({ ...cityListingsQueryParams(citySlug), propertyType: 'Home', status: 'Sold', closedWithinDays: 365, page, pageSize: 100 });
+      results = results.concat(data.results || []);
+      total = data.total ?? results.length;
+      totalPages = Math.min(data.totalPages || 1, 3);
+      page += 1;
+    } while (page <= totalPages);
+    if (results.length < total) return null;
+    const prices = results.map((l) => l.closePrice ?? l.price).filter((p) => typeof p === 'number' && p > 0).sort((a, b) => a - b);
+    if (!prices.length) return null;
+    const n = prices.length;
+    const median = n % 2 ? prices[(n - 1) / 2] : Math.round((prices[n / 2 - 1] + prices[n / 2]) / 2);
+    return { count: n, median };
+  } catch {
+    return null;
+  }
+}
+
 export default async function AreaGuidePage({ params }) {
   const { citySlug } = await params;
   if (!CITY_AREA_GUIDE_SLUGS.includes(citySlug)) notFound();
@@ -119,7 +151,13 @@ export default async function AreaGuidePage({ params }) {
     getMarketSnapshot(citySlug, 'Land'),
   ]);
 
-  const faqItems = CITY_LISTINGS_FAQ[citySlug];
+  const moving = MOVING_TO[citySlug];
+  const soldHomes = moving ? await getSoldHomes(citySlug) : null;
+  const movingItems = moving ? moving.items({ homes, condos, land, soldHomes }) : [];
+  // The town FAQ's own "good place to live" question would repeat the
+  // Moving section's first one.
+  const movingQs = new Set(movingItems.map((i) => i.q));
+  const faqItems = (CITY_LISTINGS_FAQ[citySlug] || []).filter((i) => !movingQs.has(i.q));
 
   return (
     <div className="container" style={{ padding: '32px clamp(16px, 4vw, 56px) 64px', maxWidth: 760 }}>
@@ -153,7 +191,7 @@ export default async function AreaGuidePage({ params }) {
       </p>
 
       <h1 style={{ fontSize: 'clamp(26px, 3.5vw, 38px)', marginBottom: 12, fontFamily: 'var(--font-inter-tight)' }}>
-        {city.name}, FL Area Guide
+        {moving ? `Moving to ${city.name}, FL: Area Guide` : `${city.name}, FL Area Guide`}
       </h1>
       <p style={{ fontSize: 18, lineHeight: 1.6, color: 'var(--color-muted-dark)', marginBottom: 36 }}>
         {content.intro}
@@ -189,6 +227,18 @@ export default async function AreaGuidePage({ params }) {
         </p>
       </section>
 
+      {moving && (
+        <section style={{ marginBottom: 36 }}>
+          <h2 style={{ fontSize: 22, marginBottom: 12, fontFamily: 'var(--font-inter-tight)' }}>{moving.heading}</h2>
+          {movingItems.map((item) => (
+            <div key={item.q} style={{ marginBottom: 18 }}>
+              <h3 style={{ fontSize: 17, marginBottom: 6, fontFamily: 'var(--font-inter-tight)' }}>{item.q}</h3>
+              <p style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--color-muted-dark)' }}>{item.a}</p>
+            </div>
+          ))}
+        </section>
+      )}
+
       {content.neighborhoods && content.neighborhoods.length > 0 && (
         <section style={{ marginBottom: 36 }}>
           <h2 style={{ fontSize: 22, marginBottom: 12, fontFamily: 'var(--font-inter-tight)' }}>
@@ -210,9 +260,9 @@ export default async function AreaGuidePage({ params }) {
         </section>
       )}
 
-      {faqItems && (
+      {(faqItems.length > 0 || movingItems.length > 0) && (
         <section style={{ marginBottom: 36 }}>
-          <Faq items={faqItems} heading={`Frequently Asked Questions About ${city.name}`} />
+          <Faq items={faqItems} schemaExtra={movingItems} heading={`Frequently Asked Questions About ${city.name}`} />
         </section>
       )}
 
