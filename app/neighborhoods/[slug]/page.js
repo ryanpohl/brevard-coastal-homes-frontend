@@ -1718,8 +1718,8 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
               </>,
               <>
                 <strong>Homes</strong> date mainly from 2006–2007 and run roughly 3,200–9,000 sq ft, often with saltwater
-                pools and summer kitchens, on some of the largest lots in any gated Viera community (about 0.7–0.9
-                acres); most have lake views and many have private docks. The lake supports kayaking, paddle boating
+                pools and summer kitchens, on some of the largest lots in any gated Viera community (most about 0.7
+                to 0.95 acres, a few up to about 1.6 acres); most have lake views and many have private docks. The lake supports kayaking, paddle boating
                 and sailing.
               </>,
               <>
