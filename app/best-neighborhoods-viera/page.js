@@ -90,7 +90,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Which Viera neighborhoods are gated?',
-    a: 'Gated communities include Summer Lakes (guard-gated), Adelaide, Aripeka, Laurasia, Sonoma at Viera and the 55+ communities Del Webb at Viera, Heritage Isle and Bridgewater at Viera. Modern Duran is a private, gated cul-de-sac of 19 modern homesites overlooking Duran Golf Club.',
+    a: 'Gated communities include Summer Lakes, Adelaide, Aripeka, Laurasia, Sonoma at Viera and the 55+ communities Del Webb at Viera, Heritage Isle and Bridgewater at Viera. Modern Duran is a private, gated cul-de-sac of 19 modern homesites overlooking Duran Golf Club.',
   },
   {
     q: 'Where can I buy new construction in Viera?',
