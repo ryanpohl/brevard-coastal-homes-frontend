@@ -1713,7 +1713,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
       types: [{ type: 'Home', one: 'estate home', many: 'estate homes' }],
       facts: [
               <>
-                <strong>A guard-gated lakefront community</strong> of about 94 estate homes in central Viera (Rockledge, FL
+                <strong>A gated lakefront community</strong> of about 94 estate homes in central Viera (Rockledge, FL
                 32955 addresses), built around an approximately 80-acre lake crossed by a pedestrian trestle bridge.
                 Built out, so homes are resales.
               </>,
