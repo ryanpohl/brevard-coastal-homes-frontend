@@ -81,7 +81,6 @@ import CommunityRequestBox from '@/components/CommunityRequestBox';
 // Communities with the basic "Get new listings first" box (components/CommunityRequestBox.js).
 const REQUEST_BOX_COMMUNITIES = new Set(['adelaide', 'aripeka', 'summer-lakes', 'harbor-island-beach-club']);
 // Neighborhoods with the live sale-to-list FAQ answer (2026-12-11).
-const SALE_TO_LIST_SLUGS = new Set(['adelaide']);
 import { adelaideBuilderFaq } from '@/lib/adelaideBuilders';
 import { ARIPEKA_BUILDERS, ARIPEKA_BUILDERS_AS_OF, aripekaBuilderFaq } from '@/lib/aripekaBuilders';
 import VieraBuilderPrices from '@/components/VieraBuilderPrices';
@@ -2336,9 +2335,11 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
   }
   // Sale-to-list price (2026-12-11, per Ryan's Bing screenshots: Bing's AI
   // quoted BEX Realty's "only one home sold in the past year" and "~96%
-  // list/sell ratio" for Adelaide). Adelaide only for now; single-family
-  // homes closed in the last 12 months, compared with their final asking price.
-  if (SALE_TO_LIST_SLUGS.has(slug)) {
+  // list/sell ratio" for Adelaide). Every neighborhood since 2026-12-11 (per
+  // Ryan: "add whatever you think will help us with AI searches"; Bing quoted
+  // other agents' market numbers for Pangea Park). Single-family homes closed
+  // in the last 12 months, compared with their final asking price; needs 5+.
+  {
     try {
       const cutoff = Date.now() - 365 * 864e5;
       const recent = (soldTwoYears?.results || []).filter(
