@@ -2259,7 +2259,13 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
     const types = ['Home', 'Condo', 'Land'].filter((t) => byType[t]);
     const span = (lo, hi) => (hi != null && hi !== lo ? `from ${formatPrice(lo)} to ${formatPrice(hi)}` : `at ${formatPrice(lo)}`);
     let detail;
-    if (types.length > 1 && complete) {
+    // One property type only (2026-12-11, per Ryan's Bing screenshot: Modern
+    // Duran's only listing was a $168,750 homesite, and Bing called it a
+    // "smaller home"): name the type so a lot price isn't read as a home's.
+    const only = types.length === 1 && complete ? TYPE_WORDS[types[0]] : null;
+    if (only) {
+      detail = `: ${count} ${only[count === 1 ? 0 : 1]}, listed ${span(low, high)}${median != null && count > 2 ? `, with a median asking price of ${formatPrice(median)}` : ''}.`;
+    } else if (types.length > 1 && complete) {
       // Mixed types: a range for each, no overall median.
       detail = `: ${types.map((t) => `${byType[t].count} ${TYPE_WORDS[t][byType[t].count === 1 ? 0 : 1]} ${span(byType[t].low, byType[t].high)}`).join(', ')}.`;
     } else {
@@ -3545,6 +3551,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
             <p style={{ marginBottom: 12 }}>
               <strong style={{ color: 'var(--color-ink)' }}>{community.name} market snapshot:</strong>{' '}
               {communitySnapshot.count} active {communitySnapshot.count === 1 ? 'listing' : 'listings'}
+              {communitySnapshot.complete && Object.keys(communitySnapshot.byType || {}).join() === 'Land' && (communitySnapshot.count === 1 ? ' (a homesite)' : ' (all homesites)')}
               {communitySnapshot.median != null && <>, median list price {formatPrice(communitySnapshot.median)}</>}
               {communitySnapshot.low != null && communitySnapshot.high != null && communitySnapshot.low !== communitySnapshot.high && (
                 <>
