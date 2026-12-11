@@ -25,6 +25,45 @@ function placeOf(el) {
   return 'page';
 }
 
+
+// Contact/signup form tracking (2026-12-11, per Ryan). GA4's own form_start
+// also fires on search boxes, so it can't show which lead forms people open
+// but don't send. These fire only for forms with an email or phone box:
+// lead_form_start the first time a form is clicked into (once per form per
+// page), lead_form_submit when its button is pressed. form_name is the
+// form's data-track-name, else its button label. Not key events — the
+// existing lead events (sent after the server accepts a form) stay the
+// leads. Login, password, share and search forms are skipped.
+const SKIP_FORM = /sign in|log in|login|password|reset|share|send to a friend|search/i;
+const startedForms = new WeakSet();
+
+function leadFormInfo(el) {
+  const form = el.closest?.('form');
+  if (!form) return null;
+  if (!form.querySelector('input[type="email"], input[type="tel"], input[name*="email" i], input[name*="phone" i]')) return null;
+  const button = form.querySelector('button[type="submit"], input[type="submit"], button:not([type="button"])');
+  const name = (form.getAttribute('data-track-name') || button?.textContent || button?.value || form.getAttribute('aria-label') || 'form')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 80);
+  if (SKIP_FORM.test(name)) return null;
+  return { form, name };
+}
+
+function sendFormEvent(event, info) {
+  try {
+    if (typeof window.gtag !== 'function') return;
+    window.gtag('event', event, {
+      event_category: 'form',
+      form_name: info.name,
+      form_place: info.form.closest('.modal-overlay') ? 'popup' : 'page',
+      page_path: window.location.pathname,
+    });
+  } catch {
+    // Never let tracking get in the way of a form.
+  }
+}
+
 export default function LeadClickTracker() {
   useEffect(() => {
     recordVisitSource();
@@ -59,6 +98,25 @@ export default function LeadClickTracker() {
     }
     document.addEventListener('click', onClick, true);
     return () => document.removeEventListener('click', onClick, true);
+  }, []);
+
+  useEffect(() => {
+    function onFocusIn(e) {
+      const info = leadFormInfo(e.target);
+      if (!info || startedForms.has(info.form)) return;
+      startedForms.add(info.form);
+      sendFormEvent('lead_form_start', info);
+    }
+    function onSubmit(e) {
+      const info = leadFormInfo(e.target);
+      if (info) sendFormEvent('lead_form_submit', info);
+    }
+    document.addEventListener('focusin', onFocusIn, true);
+    document.addEventListener('submit', onSubmit, true);
+    return () => {
+      document.removeEventListener('focusin', onFocusIn, true);
+      document.removeEventListener('submit', onSubmit, true);
+    };
   }, []);
   return null;
 }
