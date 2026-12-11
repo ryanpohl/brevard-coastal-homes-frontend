@@ -108,15 +108,16 @@ async function getSoldHomes(citySlug) {
     let page = 1;
     let totalPages = 1;
     let results = [];
-    let total = 0;
+    let allPages = true;
     do {
       const data = await api.getListings({ ...cityListingsQueryParams(citySlug), propertyType: 'Home', status: 'Sold', closedWithinDays: 365, page, pageSize: 100 });
       results = results.concat(data.results || []);
-      total = data.total ?? results.length;
+      // getListings drops a few bad records, so compare pages, not counts.
+      allPages = (data.totalPages || 1) <= 3;
       totalPages = Math.min(data.totalPages || 1, 3);
       page += 1;
     } while (page <= totalPages);
-    if (results.length < total) return null;
+    if (!allPages) return null;
     const prices = results.map((l) => l.closePrice ?? l.price).filter((p) => typeof p === 'number' && p > 0).sort((a, b) => a - b);
     if (!prices.length) return null;
     const n = prices.length;
