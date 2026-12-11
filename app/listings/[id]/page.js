@@ -619,10 +619,6 @@ export default async function ListingDetailPage({ params }) {
 
 {listing.description && <p style={{ fontSize: 15, lineHeight: 1.75, color: 'var(--color-muted-dark)', marginTop: 20 }}>{listing.description}</p>}
 
-{/* What clients say (2026-12-10, per Ryan): beside the Request Tour panel
-    on computers, just before the map and contact panel on phones. */}
-{listing.status !== 'Sold' && <ReviewStrip picks={['vanessa', 'chris']} />}
-
           <div style={{ marginTop: 32 }}>
             <h2 style={{ fontSize: 18, marginBottom: 12 }}>Location</h2>
 {/* Height bumped 320 -> 440 (2026-08-16, per Ryan): the popup
@@ -636,6 +632,9 @@ export default async function ListingDetailPage({ params }) {
                   scroll-free) maps on the city/neighborhood results pages. */}
             <ListingMap center={mapCenter} listings={[listing]} height={440} zoom={15} />
               </div>
+{/* What clients say (2026-12-10; moved under the map 2026-12-11, per Ryan:
+    it looked out of place between the description and the map). */}
+{listing.status !== 'Sold' && <ReviewStrip picks={['vanessa', 'chris']} />}
               </div>
 
 {/* RIGHT: contact panel (Call/Text + Make an Offer + Ask a Question + inline Request Showing).
