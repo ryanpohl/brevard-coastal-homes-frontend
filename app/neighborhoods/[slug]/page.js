@@ -80,6 +80,8 @@ import CommunityRequestBox from '@/components/CommunityRequestBox';
 
 // Communities with the basic "Get new listings first" box (components/CommunityRequestBox.js).
 const REQUEST_BOX_COMMUNITIES = new Set(['adelaide', 'aripeka', 'summer-lakes', 'harbor-island-beach-club']);
+// Neighborhoods with the live sale-to-list FAQ answer (2026-12-11).
+const SALE_TO_LIST_SLUGS = new Set(['adelaide']);
 import { adelaideBuilderFaq } from '@/lib/adelaideBuilders';
 import { ARIPEKA_BUILDERS, ARIPEKA_BUILDERS_AS_OF, aripekaBuilderFaq } from '@/lib/aripekaBuilders';
 import VieraBuilderPrices from '@/components/VieraBuilderPrices';
@@ -475,6 +477,9 @@ function AdelaideAtAGlance({ snapshot, asOf, mode = 'top' }) {
               <strong>Amenities:</strong> a community dock and boardwalk on Lake Adelaide for paddling and sailing, a
               5-acre park, tennis courts, a basketball half-court, jogging trails, and a pavilion and playground. About 15
               minutes to the beaches, 30 minutes to Orlando International Airport and 45 minutes to Orlando.
+            </li>
+            <li>
+              <strong>Pets:</strong> dogs and cats are allowed.
             </li>
             </ul>
       </section>
@@ -2327,6 +2332,34 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
     }
   } catch {
     // No range answer rather than a wrong one.
+  }
+  // Sale-to-list price (2026-12-11, per Ryan's Bing screenshots: Bing's AI
+  // quoted BEX Realty's "only one home sold in the past year" and "~96%
+  // list/sell ratio" for Adelaide). Adelaide only for now; single-family
+  // homes closed in the last 12 months, compared with their final asking price.
+  if (SALE_TO_LIST_SLUGS.has(slug)) {
+    try {
+      const cutoff = Date.now() - 365 * 864e5;
+      const recent = (soldTwoYears?.results || []).filter(
+        (l) => l.propertyType === 'Home' && l.closePrice > 0 && l.price > 0 && l.closeDate && Date.parse(l.closeDate) >= cutoff
+      );
+      if (recent.length >= 5 && (soldTwoYears.results.length === (soldTwoYears.total ?? soldTwoYears.results.length))) {
+        const ratios = recent.map((l) => l.closePrice / l.price).sort((a, b) => a - b);
+        const n = ratios.length;
+        const median = n % 2 ? ratios[(n - 1) / 2] : (ratios[n / 2 - 1] + ratios[n / 2]) / 2;
+        const atOrAbove = recent.filter((l) => l.closePrice >= l.price).length;
+        liveFaqItems.push({
+          q: `How many homes sold in ${nbName} in the last year, and for what percent of asking price?`,
+          a:
+            `${n} single-family homes sold in ${nbName} in the last 12 months. The typical home sold for about ` +
+            `${Math.round(median * 100)}% of its final asking price` +
+            `${atOrAbove ? ` (${atOrAbove} of ${n} sold at full asking price or more)` : ''}. ` +
+            'Based on Space Coast MLS records of closed sales.',
+        });
+      }
+    } catch {
+      // No answer rather than a wrong one.
+    }
   }
   if (!writtenHoa) {
     try {
