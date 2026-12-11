@@ -231,12 +231,17 @@ export default async function AreaGuidePage({ params }) {
       {moving && (
         <section style={{ marginBottom: 36 }}>
           <h2 style={{ fontSize: 22, marginBottom: 12, fontFamily: 'var(--font-inter-tight)' }}>{moving.heading}</h2>
-          {movingItems.map((item) => (
-            <div key={item.q} style={{ marginBottom: 18 }}>
-              <h3 style={{ fontSize: 17, marginBottom: 6, fontFamily: 'var(--font-inter-tight)' }}>{item.q}</h3>
-              <p style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--color-muted-dark)' }}>{item.a}</p>
-            </div>
-          ))}
+          {/* Tap-to-open like the site's other FAQs (2026-12-11, per Ryan:
+              keep the page from getting too busy). The answers stay in
+              the HTML and in the FAQPage schema. */}
+          <div>
+            {movingItems.map((item) => (
+              <details key={item.q} className="faq-item">
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
         </section>
       )}
 
