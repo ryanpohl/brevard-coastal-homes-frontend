@@ -1783,7 +1783,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
                 Advantage, with a 2-year builder and 10-year structural warranty.
               </>,
               <>
-                <strong>Model home:</strong> 2755 Pelagornis Drive, Viera (generally Mon–Sat 10–6, Sun 12–5; contact Ryan
+                <strong>Model home:</strong> 2755 Pelagornis Drive, Viera (Mon–Sat 10–5, Sun 12–5; contact Ryan
                 before you visit). HOA $400 a quarter. Schools: Viera Elementary, Viera Middle and Viera High, with
                 Viera Charter (K–8) an option. Close to Duran Golf Club, The Avenue Viera, Costco and the Brevard Zoo.
               </>,
