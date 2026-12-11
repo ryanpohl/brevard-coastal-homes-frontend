@@ -41,7 +41,7 @@ const PICKS = [
   {
     label: 'Best luxury lakefront estates',
     links: [['summer-lakes', 'Summer Lakes']],
-    why: 'Guard-gated, built around an approximately 80-acre central lake, with estate homes on nearly acre-sized lots.',
+    why: 'Gated, built around an approximately 80-acre central lake, with estate homes on nearly acre-sized lots.',
   },
   {
     label: 'Best for building a custom home',
