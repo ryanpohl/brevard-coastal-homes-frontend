@@ -2290,7 +2290,10 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
   // quoted an unsourced "$500 per month" for Lansing Island, whose MLS
   // records show $544-$657). Only where the written FAQ has no HOA answer.
   // A written question or answer that already gives the HOA fee wins (2026-11-07: Modern Duran had both).
-  const writtenHoa = (NEIGHBORHOOD_LISTINGS_FAQ[slug] || []).some((f) => /\bHOA\b|association fee/i.test(f.q) || /\bHOA fees?\b[^.]*\$\d/i.test(f.a));
+  // Arrivas Village's written answer only says there is an HOA (and a CDD),
+  // with no amount (2026-12-11, Ryan's Bing screenshots), so it also gets
+  // the MLS-based fee answer.
+  const writtenHoa = slug !== 'arrivas-village' && (NEIGHBORHOOD_LISTINGS_FAQ[slug] || []).some((f) => /\bHOA\b|association fee/i.test(f.q) || /\bHOA fees?\b[^.]*\$\d/i.test(f.a));
   let soldTwoYears = null;
   try {
     soldTwoYears = await api.getListings({ ...listingsFilterParams, status: 'Sold', closedWithinDays: 730, pageSize: 100 });
