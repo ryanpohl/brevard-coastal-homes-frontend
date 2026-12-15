@@ -49,6 +49,22 @@ export const metadata = withSocialPreview({
 });
 
 const FAQ_ITEMS = [
+  // 2026-12-15: Bing's AI Performance report showed /property-taxes is the
+  // site's most-cited page in Bing/Copilot answers (71 of 393 citations), so
+  // these three answer the most common Brevard property tax questions
+  // directly. Rate figures repeat the page's own Census-based reference.
+  {
+    q: 'What is the property tax rate in Brevard County, FL?',
+    a: "Brevard County's effective property tax rate is roughly 0.7% of a home's value, per recent Census data, with a county-wide median bill in the low-to-mid $2,000s a year. Your actual rate depends on your city and taxing districts (county, school board, city, and special districts each set their own millage) and on whether the home has a homestead exemption. The Brevard County Property Appraiser (BCPAO) shows the exact millage for any address.",
+  },
+  {
+    q: 'Do property taxes go up when you buy a home in Florida?',
+    a: "Often, yes. The seller's Save Our Homes cap and exemptions don't transfer to you: the January 1 after you buy, the home is reassessed at its full market value. Your first tax bill (for the year you close) still reflects the seller's exemptions, so expect the second year's bill to be higher, then file for your own homestead exemption by March 1 to start your own cap. Portability can bring savings over from a previous Florida homestead.",
+  },
+  {
+    q: 'When are Brevard County property taxes due, and is there an early-payment discount?',
+    a: 'Tax bills go out around November 1. Florida gives a 4% discount for paying in November, 3% in December, 2% in January, and 1% in February; the full amount is due by March 31 and becomes delinquent on April 1.',
+  },
   {
     q: 'How much does the Florida homestead exemption actually save me?',
     a: "It removes up to $50,000 from your home's taxable value: the first $25,000 applies to every taxing authority, including school taxes, and a second $25,000 applies only to assessed value between $50,000 and $75,000, and only to non-school taxes. The dollar savings depends on your local millage rate, but it's a meaningful cut on top of the Save Our Homes cap protecting you from future assessment spikes.",
