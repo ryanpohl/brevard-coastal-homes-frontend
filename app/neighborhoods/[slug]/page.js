@@ -186,11 +186,17 @@ function formatShortPrice(price) {
 // "Browse Laurasia homes for sale — a gated…" becomes "9 Laurasia homes for
 // sale from $725K — a gated…" while listings are active; otherwise the
 // hand-written description is used as is.
-function withLivePriceFloor(description, floor) {
+// When the count includes lots (2026-12-15: Aquarina's "9 homes and condos"
+// was 7 homes/condos + 2 lots), say "and lots" so the number reads right.
+function withLivePriceFloor(description, floor, landTotal = 0) {
   if (!description || !floor?.low || !(floor.total >= 2)) return description;
   const match = description.match(/^Browse (.+?) for sale — (.+)$/);
   if (!match) return description;
-  return `${floor.total} ${match[1]} for sale from ${formatShortPrice(floor.low)} — ${match[2]}`;
+  let what = match[1];
+  if (landTotal > 0 && !/\b(lots?|homesites?|land)\b/i.test(what)) {
+    what = / and condos$/.test(what) ? what.replace(/ and condos$/, ', condos and lots') : `${what} and lots`;
+  }
+  return `${floor.total} ${what} for sale from ${formatShortPrice(floor.low)} — ${match[2]}`;
 }
 
 async function buildNeighborhoodListingCountPrefix({ listingsFilterParams, propertyType, neighborhoodName }) {
@@ -739,10 +745,13 @@ async function buildMetadata({ params: paramsPromise, searchParams: searchParams
     const viewSeo = searchParams.propertyType ? communitySeo.seoByType?.[primaryType] : null;
     if (viewSeo || !communitySeo.homeOnly || primaryType === 'Home') {
       const baseSeo = viewSeo || communitySeo.seo;
-      const floor = await fetchActivePriceFloor(listingsFilterParams, countPropertyType);
+      const [floor, landFloor] = await Promise.all([
+        fetchActivePriceFloor(listingsFilterParams, countPropertyType),
+        countPropertyType ? null : fetchActivePriceFloor(listingsFilterParams, 'Land'),
+      ]);
       return {
         ...baseSeo,
-        description: withLivePriceFloor(baseSeo.description, floor),
+        description: withLivePriceFloor(baseSeo.description, floor, landFloor?.total || 0),
         alternates: {
           canonical: viewSeo
             ? neighborhoodViewPath(slug, searchParams.propertyType || primaryType) || `/neighborhoods/${slug}?propertyType=${primaryType}`
