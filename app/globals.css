@@ -4134,3 +4134,8 @@ body.signup-required .mobile-contact-bar {
   max-width: 100%;
   min-width: 0;
 }
+@media (min-width: 640px) {
+  .condo-building-jump select {
+    width: auto;
+  }
+}
