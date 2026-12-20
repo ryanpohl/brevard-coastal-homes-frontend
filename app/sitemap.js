@@ -325,6 +325,11 @@ export default async function sitemap() {
     });
   });
 
+  // VA-approved condos pages (2026-12-20) — see app/[citySlug]/va-approved-condos.
+  ['cocoa-beach', 'cape-canaveral', 'satellite-beach'].forEach((citySlug) => {
+    entries.push({ url: `${SITE_URL}/${citySlug}/va-approved-condos`, lastModified: now, changeFrequency: 'daily', priority: 0.7 });
+  });
+
   // Community photos on each community's own page (COMMUNITY_PHOTOS).
   entries.forEach((entry) => {
     const slug = entry.url.startsWith(`${SITE_URL}/neighborhoods/`) && entry.url.slice(`${SITE_URL}/neighborhoods/`.length);
