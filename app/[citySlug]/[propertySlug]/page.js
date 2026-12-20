@@ -35,7 +35,7 @@ import NeighborhoodLinkRow from '@/components/NeighborhoodLinkRow';
 import CondoBuildingDirectory from '@/components/CondoBuildingDirectory';
 import CondoBuildingJump from '@/components/CondoBuildingJump';
 import CondoBuildingComparison from '@/components/CondoBuildingComparison';
-import { CONDO_BUILDINGS, condoBuildingHref, condoBuildings, getCondoBuildingComparison, VA_APPROVED_NO_PAGE, VA_CONDO_LIST_DATE } from '@/lib/condoBuildings';
+import { condoBuildingHref, condoBuildings, getCondoBuildingComparison, VA_APPROVED_NO_PAGE, VA_CONDO_LIST_DATE, vaApprovedBuildings } from '@/lib/condoBuildings';
 import FilterBar from '@/components/FilterBar';
 import SearchMatchAlert from '@/components/SearchMatchAlert';
 import ListingResultsLayout from '@/components/ListingResultsLayout';
@@ -1101,13 +1101,10 @@ export default async function CityListingsPage({ params, searchParams: searchPar
   // VA-approved condos Q&A (2026-12-20, per Ryan) — from the VA's Condo
   // Report, see VA_CONDO_LIST_DATE in lib/condoBuildings.js.
   if (propertySlug === 'condos-for-sale' && VA_APPROVED_NO_PAGE[citySlug]) {
-    const vaNames = [
-      ...(CONDO_BUILDINGS[citySlug] || []).filter((b) => b.vaApproved).map((b) => b.name),
-      ...VA_APPROVED_NO_PAGE[citySlug],
-    ].sort((a, b) => a.replace(/^The /, '').localeCompare(b.replace(/^The /, '')));
+    const vaNames = vaApprovedBuildings(citySlug).map((b) => b.name);
     liveTypeFaq.push({
       q: `Which ${city.name} condos are VA approved?`,
-      a: `As of ${VA_CONDO_LIST_DATE}, the VA's official Condo Report lists ${vaNames.length} approved condominiums in ${city.name}: ${vaNames.slice(0, -1).join(', ')} and ${vaNames[vaNames.length - 1]}. A VA loan can only be used in a building on that list, and projects can drop off it, so have your lender confirm the building's current status before you make an offer.`,
+      a: `As of ${VA_CONDO_LIST_DATE}, the VA's official Condo Report lists ${vaNames.length} approved condominiums in ${city.name}: ${vaNames.slice(0, -1).join(', ')} and ${vaNames[vaNames.length - 1]}. A VA loan can only be used in a building on that list, and projects can drop off it, so have your lender confirm the building's current status before you make an offer. Every condo for sale in these buildings is on our VA-approved condos page: brevardcoastalhomes.com/${citySlug}/va-approved-condos.`,
     });
   }
   const writtenFaq = (listingsFaqItems || []).filter((it) => !COVERED_BY_LIVING.includes(it.q));
