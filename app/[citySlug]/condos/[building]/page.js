@@ -8,6 +8,7 @@ import {
   findCondoBuilding,
   getCondoBuildingData,
   REMOVED_CONDO_BUILDINGS,
+  VA_CONDO_LIST_DATE,
 } from '@/lib/condoBuildings';
 import { listingPreviewPhoto, withSocialPreview } from '@/lib/socialPreview';
 import ListingCard from '@/components/ListingCard';
@@ -101,6 +102,7 @@ export default async function CondoBuildingPage({ params }) {
           : null,
         fee ? { label: 'HOA fees (recent listings)', value: fee } : null,
         rental ? { label: 'Minimum rental (MLS)', value: rental } : null,
+        building.vaApproved ? { label: `On the VA-approved condo list (${VA_CONDO_LIST_DATE.replace(/ \d+,/, '')})`, value: 'Yes' } : null,
       ].filter(Boolean)
     : [];
 
@@ -135,6 +137,14 @@ export default async function CondoBuildingPage({ params }) {
         a: `MLS listings for ${name} most often show a minimum rental period of ${rental.toLowerCase()}. Rental rules can change and aren't listed on every unit, so confirm the current rules with the association.`,
       });
     }
+  }
+
+  // VA approval (2026-12-20, per Ryan) — see VA_CONDO_LIST_DATE.
+  if (building.vaApproved) {
+    faq.push({
+      q: `Is ${name} VA approved?`,
+      a: `Yes. ${name} was on the VA's official Condo Report of approved condominiums as of ${VA_CONDO_LIST_DATE}, so buyers can use a VA loan there. Approvals can lapse and projects can drop off the report, so have your lender confirm the building's current status before you make an offer.`,
+    });
   }
 
   const nearby = data?.center ? nearbyFor(citySlug, data.center) : null;
