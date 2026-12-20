@@ -4139,3 +4139,15 @@ body.signup-required .mobile-contact-bar {
     width: auto;
   }
 }
+
+/* "Using a VA loan?" line on VA-city condo pages (2026-12-20). */
+.va-condos-link {
+  margin: 10px 0 4px;
+  font-size: 15px;
+  color: var(--color-muted-dark);
+}
+.va-condos-link a {
+  color: var(--color-ink);
+  font-weight: 600;
+  text-decoration: underline;
+}
