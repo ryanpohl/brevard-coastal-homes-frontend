@@ -5,6 +5,7 @@ import { formatPrice } from '@/lib/siteConstants';
 import { VA_CONDO_LIST_DATE, vaApprovedBuildings } from '@/lib/condoBuildings';
 import { CONDO_PRICE_BANDS } from '@/lib/constants';
 import ListingCard from '@/components/ListingCard';
+import CondoBuildingJump from '@/components/CondoBuildingJump';
 import FilterBar from '@/components/FilterBar';
 import ListingAlertSignup from '@/components/ListingAlertSignup';
 import Faq from '@/components/Faq';
@@ -25,8 +26,10 @@ const VA_CITIES = {
   'satellite-beach': 'Satellite Beach',
 };
 
-function vaFilter(citySlug) {
-  const match = vaApprovedBuildings(citySlug).flatMap((b) => b.match);
+function vaFilter(citySlug, only) {
+  const match = vaApprovedBuildings(citySlug)
+    .filter((b) => !only || b.name === only.name)
+    .flatMap((b) => b.match);
   return match.length ? { city: citySlug, propertyType: 'Condo', subdivisionLike: match.join(',') } : null;
 }
 
@@ -46,12 +49,18 @@ const FILTER_KEYS = ['priceMin', 'priceMax', 'beds', 'baths', 'waterfront'];
 export default async function VaApprovedCondosPage({ params, searchParams: searchParamsPromise }) {
   const { citySlug } = await params;
   const searchParams = (await searchParamsPromise) || {};
-  const filtered = FILTER_KEYS.some((k) => searchParams[k]);
+  const filtered = FILTER_KEYS.some((k) => searchParams[k]) || Boolean(searchParams.building);
   const cityName = VA_CITIES[citySlug];
   if (!cityName) notFound();
 
   const buildings = vaApprovedBuildings(citySlug);
-  const filter = vaFilter(citySlug);
+  // Building dropdown (2026-12-20, per Ryan): ?building=<name> narrows the
+  // page to one approved building. Only buildings we can match in the MLS.
+  const pickable = buildings.filter((b) => b.match.length);
+  const building = pickable.find((b) => b.name === searchParams.building) || null;
+  const pageHref = `/${citySlug}/va-approved-condos`;
+  const buildingHref = (b) => `${pageHref}?building=${encodeURIComponent(b.name)}`;
+  const filter = vaFilter(citySlug, building);
   let listings = [];
   let total = 0;
   if (filter) {
@@ -85,7 +94,7 @@ export default async function VaApprovedCondosPage({ params, searchParams: searc
       q: `Which ${cityName} condos are VA approved?`,
       a: `As of ${VA_CONDO_LIST_DATE}, the VA's official Condo Report lists these ${cityName} condominiums as approved: ${nameList}. Projects can drop off the report, so have your lender confirm the building's current status before you make an offer.`,
     },
-    {
+    !filtered && {
       q: `How many VA-approved condos are for sale in ${cityName}?`,
       a: total
         ? `${total} ${total === 1 ? 'condo is' : 'condos are'} for sale in VA-approved buildings in ${cityName}${low != null ? `, from ${formatPrice(low)}${high !== low ? ` to ${formatPrice(high)}` : ''}` : ''}, updated hourly from the Space Coast MLS.`
@@ -95,7 +104,7 @@ export default async function VaApprovedCondosPage({ params, searchParams: searc
       q: 'Can I use a VA loan to buy a condo?',
       a: "Yes, as long as the building is on the VA's approved condo list. The loan still has to meet the VA's usual requirements, and your lender will confirm the building's approval and order a VA appraisal of the unit. Ryan Pohl can help you find VA-approved condos and work with your VA lender from offer to closing.",
     },
-  ];
+  ].filter(Boolean);
 
   const breadcrumb = {
     '@context': 'https://schema.org',
@@ -133,7 +142,7 @@ export default async function VaApprovedCondosPage({ params, searchParams: searc
         </p>
         <p style={{ fontSize: 17, margin: '4px 0 18px' }}>
           <strong>
-            {total} {total === 1 ? 'condo' : 'condos'} for sale
+            {total} {total === 1 ? 'condo' : 'condos'} for sale{building ? ` at ${building.name}` : ''}
           </strong>
           {low != null && (
             <span style={{ color: 'var(--color-muted-dark)' }}>
@@ -142,7 +151,16 @@ export default async function VaApprovedCondosPage({ params, searchParams: searc
             </span>
           )}
         </p>
-
+        {pickable.length > 1 && (
+          <CondoBuildingJump
+            cityName={cityName}
+            label="Looking for a specific VA-approved building?"
+            buildings={pickable.map((b) => ({ name: b.name, href: buildingHref(b) }))}
+            selected={building ? buildingHref(building) : ''}
+            allHref={pageHref}
+            allLabel="All VA-approved buildings"
+          />
+        )}
       </div>
       <div style={{ maxWidth: 1100, margin: '0 auto' }}>
         <FilterBar
@@ -176,7 +194,13 @@ export default async function VaApprovedCondosPage({ params, searchParams: searc
             )}
           </p>
         )}
-        {filter && <ListingAlertSignup label={`VA-approved ${cityName} condos`} filter={filter} kind="condo" />}
+        {filter && (
+          <ListingAlertSignup
+            label={building ? `${building.name} (VA approved)` : `VA-approved ${cityName} condos`}
+            filter={filter}
+            kind="condo"
+          />
+        )}
 
         <section style={{ margin: '28px 0 8px' }}>
           <h2 className="market-report-title">VA-Approved Condo Buildings in {cityName}</h2>

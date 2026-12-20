@@ -1277,6 +1277,14 @@ export default async function CityListingsPage({ params, searchParams: searchPar
             buildings={condoBuildings(citySlug).map((b) => ({ name: b.name, href: condoBuildingHref(citySlug, b) }))}
           />
         )}
+        {/* VA-approved condos link (2026-12-20, per Ryan): one plain line,
+            not a banner, for buyers near Patrick Space Force Base. */}
+        {VA_APPROVED_NO_PAGE[citySlug] && propertySlug === 'condos-for-sale' && (
+          <p className="va-condos-link">
+            Using a VA loan?{' '}
+            <Link href={`/${citySlug}/va-approved-condos`}>See VA-approved {city.name} condos &rarr;</Link>
+          </p>
+        )}
         {HOME_GLANCE_CITIES.has(citySlug) && propertySlug === 'homes-for-sale' && (
           <PropertyAtAGlance citySlug={citySlug} cityName={city.name} asOf={asOf} propertyType="Home" mode="line" />
         )}
