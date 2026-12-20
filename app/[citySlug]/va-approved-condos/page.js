@@ -3,7 +3,9 @@ import { notFound } from 'next/navigation';
 import * as api from '@/lib/api';
 import { formatPrice } from '@/lib/siteConstants';
 import { VA_CONDO_LIST_DATE, vaApprovedBuildings } from '@/lib/condoBuildings';
+import { CONDO_PRICE_BANDS } from '@/lib/constants';
 import ListingCard from '@/components/ListingCard';
+import FilterBar from '@/components/FilterBar';
 import ListingAlertSignup from '@/components/ListingAlertSignup';
 import Faq from '@/components/Faq';
 import { ContactBarMessage } from '@/components/MobileContactBar';
@@ -39,8 +41,12 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default async function VaApprovedCondosPage({ params }) {
+const FILTER_KEYS = ['priceMin', 'priceMax', 'beds', 'baths', 'waterfront'];
+
+export default async function VaApprovedCondosPage({ params, searchParams: searchParamsPromise }) {
   const { citySlug } = await params;
+  const searchParams = (await searchParamsPromise) || {};
+  const filtered = FILTER_KEYS.some((k) => searchParams[k]);
   const cityName = VA_CITIES[citySlug];
   if (!cityName) notFound();
 
@@ -50,7 +56,18 @@ export default async function VaApprovedCondosPage({ params }) {
   let total = 0;
   if (filter) {
     try {
-      const res = await api.getListings({ ...filter, pageSize: 60, sort: 'price_asc' });
+      // Filter bar (2026-12-20, per Ryan): Price, Beds, Baths,
+      // Oceanfront/Riverfront and Sort, no Property Type (always condos).
+      const res = await api.getListings({
+        ...filter,
+        priceMin: searchParams.priceMin,
+        priceMax: searchParams.priceMax,
+        beds: searchParams.beds,
+        baths: searchParams.baths,
+        waterfront: searchParams.waterfront,
+        sort: searchParams.sort,
+        pageSize: 60,
+      });
       listings = (res.results || []).filter((l) => l.price > 0);
       total = typeof res.total === 'number' ? res.total : listings.length;
     } catch {
@@ -126,6 +143,16 @@ export default async function VaApprovedCondosPage({ params }) {
           )}
         </p>
 
+      </div>
+      <div style={{ maxWidth: 1100, margin: '0 auto' }}>
+        <FilterBar
+          waterfrontFlags={{ oceanfront: true, riverfront: true }}
+          hidePropertyType
+          priceBands={CONDO_PRICE_BANDS}
+          hideAcreageSort
+        />
+      </div>
+      <div className="container" style={{ padding: '8px clamp(16px, 4vw, 56px) 8px', maxWidth: 1100 }}>
         {listings.length > 0 ? (
           <div className="condo-listing-grid">
             {listings.map((l) => (
@@ -134,8 +161,19 @@ export default async function VaApprovedCondosPage({ params }) {
           </div>
         ) : (
           <p style={{ fontSize: 16, color: 'var(--color-muted-dark)', marginBottom: 8 }}>
+            {filtered ? (
+              <>
+                No VA-approved {cityName} condos match these filters.{' '}
+                <Link href={`/${citySlug}/va-approved-condos`} style={{ textDecoration: 'underline' }}>
+                  Clear filters
+                </Link>
+              </>
+            ) : (
+              <>
             Nothing is listed in {cityName}&rsquo;s VA-approved buildings right now. Sign up below to get an email when
             one is listed.
+              </>
+            )}
           </p>
         )}
         {filter && <ListingAlertSignup label={`VA-approved ${cityName} condos`} filter={filter} kind="condo" />}
