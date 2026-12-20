@@ -73,12 +73,28 @@ export default async function VaApprovedCondosPage({ params, searchParams: searc
         priceMax: searchParams.priceMax,
         beds: searchParams.beds,
         baths: searchParams.baths,
-        waterfront: searchParams.waterfront,
+        // Waterfront is applied below, not by the API: the MLS tags
+        // waterfront unit by unit and leaves many units in oceanfront
+        // buildings untagged, so Oceanfront also counts every unit in a
+        // building our data marks oceanfront (2026-12-20, per Ryan:
+        // "the list is very short").
         sort: searchParams.sort,
-        pageSize: 60,
+        pageSize: 100,
       });
       listings = (res.results || []).filter((l) => l.price > 0);
       total = typeof res.total === 'number' ? res.total : listings.length;
+      const wf = (searchParams.waterfront || '').split(',').filter(Boolean);
+      if (wf.length) {
+        const oceanBuildings = buildings.filter((b) => b.oceanfront);
+        const inOceanBuilding = (l) =>
+          oceanBuildings.some((b) => b.match.some((m) => (l.subdivision || '').toLowerCase().includes(m.toLowerCase())));
+        listings = listings.filter(
+          (l) =>
+            (wf.includes('Oceanfront') && (l.waterfront === 'Oceanfront' || inOceanBuilding(l))) ||
+            (wf.includes('Riverfront') && l.waterfront === 'Riverfront')
+        );
+        total = listings.length;
+      }
     } catch {
       // Listings fetch failed — the page still shows the approved buildings.
     }
