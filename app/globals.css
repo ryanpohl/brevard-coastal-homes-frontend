@@ -4109,3 +4109,28 @@ body.signup-required .mobile-contact-bar {
   .reviews-col { display: contents; }
 }
 .review-strip--page { margin: 28px 0; }
+
+/* "Jump to a building" dropdown on city condo pages (2026-12-20) —
+   components/CondoBuildingJump.js. */
+.condo-building-jump {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 10px 0 4px;
+  font-size: 15px;
+}
+.condo-building-jump label {
+  color: var(--color-muted-dark);
+}
+.condo-building-jump select {
+  font: inherit;
+  font-size: 16px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--color-ink);
+  max-width: 100%;
+  min-width: 0;
+}

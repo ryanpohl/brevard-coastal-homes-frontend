@@ -33,8 +33,9 @@ import CityMarketReport from '@/components/CityMarketReport';
 import CityAboutSection from '@/components/CityAboutSection';
 import NeighborhoodLinkRow from '@/components/NeighborhoodLinkRow';
 import CondoBuildingDirectory from '@/components/CondoBuildingDirectory';
+import CondoBuildingJump from '@/components/CondoBuildingJump';
 import CondoBuildingComparison from '@/components/CondoBuildingComparison';
-import { CONDO_BUILDINGS, getCondoBuildingComparison, VA_APPROVED_NO_PAGE, VA_CONDO_LIST_DATE } from '@/lib/condoBuildings';
+import { CONDO_BUILDINGS, condoBuildingHref, condoBuildings, getCondoBuildingComparison, VA_APPROVED_NO_PAGE, VA_CONDO_LIST_DATE } from '@/lib/condoBuildings';
 import FilterBar from '@/components/FilterBar';
 import SearchMatchAlert from '@/components/SearchMatchAlert';
 import ListingResultsLayout from '@/components/ListingResultsLayout';
@@ -563,6 +564,8 @@ async function buildMetadata({ params }) {
     }
   }
 }
+
+const CONDO_JUMP_CITIES = new Set(['cocoa-beach']);
 
 export default async function CityListingsPage({ params, searchParams: searchParamsPromise }) {
   // Next.js 15 upgrade (2026-09-03) — see generateMetadata's identical
@@ -1268,6 +1271,14 @@ export default async function CityListingsPage({ params, searchParams: searchPar
             neighborhood links and the guide offer moved below the listings. */}
         {CONDO_GLANCE_CITIES.has(citySlug) && propertySlug === 'condos-for-sale' && (
           <CondosAtAGlance citySlug={citySlug} cityName={city.name} asOf={asOf} mode="line" />
+        )}
+        {/* "Jump to a building" dropdown (2026-12-20, per Ryan) — starting with
+            Cocoa Beach; add towns to CONDO_JUMP_CITIES once Ryan likes it. */}
+        {CONDO_JUMP_CITIES.has(citySlug) && propertySlug === 'condos-for-sale' && (
+          <CondoBuildingJump
+            cityName={city.name}
+            buildings={condoBuildings(citySlug).map((b) => ({ name: b.name, href: condoBuildingHref(citySlug, b) }))}
+          />
         )}
         {HOME_GLANCE_CITIES.has(citySlug) && propertySlug === 'homes-for-sale' && (
           <PropertyAtAGlance citySlug={citySlug} cityName={city.name} asOf={asOf} propertyType="Home" mode="line" />
