@@ -113,6 +113,15 @@ export default async function CondoBuildingPage({ params }) {
     building.newConstruction ? ' It is new construction.' : building.built ? ` It was built in ${building.built}.` : '',
   ].join('');
 
+  const factsLine = [
+    building.oceanfront ? 'Oceanfront' : building.near ? building.near.replace(/^on the /, '') : null,
+    building.newConstruction ? 'New Construction' : building.built ? `Built ${building.built}` : null,
+    fee ? `HOA ${fee}` : null,
+    rental ? (/^no minimum$/i.test(rental) ? 'No Rental Minimum' : `${rental.replace(/^(\d+) (\w+?)s?$/, '$1-$2')} Min. Rental`) : null,
+    ...(building.highlights || []),
+    building.vaApproved ? 'VA Approved' : null,
+  ].filter(Boolean);
+
   const faq = [];
   if (data) {
     faq.push({
@@ -174,6 +183,18 @@ export default async function CondoBuildingPage({ params }) {
         <h1 style={{ fontFamily: 'var(--font-inter-tight)', fontSize: 'clamp(26px, 4vw, 38px)', color: 'var(--color-ink)', marginBottom: 10 }}>
           {name} Condos for Sale &ndash; {cityName}, FL
         </h1>
+        {/* Gold facts line (2026-12-20, per Ryan: amenities and HOA fees matter
+            most to condo buyers) — same strip as Harbor Island Beach Club. */}
+        {factsLine.length > 1 && (
+          <div className="hibc-facts">
+            {factsLine.map((fact, i) => (
+              <span key={fact}>
+                {i > 0 && <span className="hibc-facts__dot" aria-hidden="true">◆</span>}
+                {fact}
+              </span>
+            ))}
+          </div>
+        )}
         <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--color-muted-dark)', maxWidth: 760, marginBottom: 6 }}>
           {intro}
           {building.note ? ` ${building.note}` : ''}
