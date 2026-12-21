@@ -7,6 +7,7 @@ import Link from 'next/link';
  */
 export const GUIDES = [
   ['/moving-to-brevard', 'Moving to Brevard County: which town fits you'],
+  ['/brevard-county-waterfront-homes', 'Waterfront homes in Brevard County by town'],
   ['/best-neighborhoods-melbourne-beach', 'Best neighborhoods in Melbourne Beach'],
   ['/best-neighborhoods-viera', 'Best neighborhoods in Viera'],
   ['/best-neighborhoods-melbourne', 'Best neighborhoods in Melbourne'],
