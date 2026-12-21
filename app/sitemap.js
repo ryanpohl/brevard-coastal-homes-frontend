@@ -122,6 +122,8 @@ export default async function sitemap() {
     { url: `${SITE_URL}/best-neighborhoods-merritt-island`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${SITE_URL}/best-neighborhoods-satellite-beach`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${SITE_URL}/best-neighborhoods-cocoa-beach`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
+    // Brevard County waterfront homes by town (2026-12-21).
+    { url: `${SITE_URL}/brevard-county-waterfront-homes`, lastModified: now, changeFrequency: 'daily', priority: 0.7 },
     { url: `${SITE_URL}/best-condos-cocoa-beach`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE_URL}/best-condos-cape-canaveral`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     // Moving to Brevard County relocation guide (2026-09-25, per Ryan) —
