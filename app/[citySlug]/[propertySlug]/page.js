@@ -565,7 +565,7 @@ async function buildMetadata({ params }) {
   }
 }
 
-const CONDO_JUMP_CITIES = new Set(['cocoa-beach', 'cape-canaveral', 'satellite-beach', 'melbourne-beach', 'indialantic', 'indian-harbour-beach']);
+const CONDO_JUMP_CITIES = new Set(['cocoa-beach', 'cape-canaveral', 'satellite-beach', 'melbourne-beach', 'indialantic', 'indian-harbour-beach', 'merritt-island']);
 
 export default async function CityListingsPage({ params, searchParams: searchParamsPromise }) {
   // Next.js 15 upgrade (2026-09-03) — see generateMetadata's identical
