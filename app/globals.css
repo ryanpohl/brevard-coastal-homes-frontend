@@ -4151,3 +4151,12 @@ body.signup-required .mobile-contact-bar {
   font-weight: 600;
   text-decoration: underline;
 }
+
+/* "Tour the model with Ryan" text button under the intro (2026-12-21), components/ModelTourText.js. */
+.model-tour-text {
+  margin: 4px 0 16px;
+}
+.model-tour-text .model-tour-text__btn {
+  display: inline-flex;
+  text-decoration: none;
+}

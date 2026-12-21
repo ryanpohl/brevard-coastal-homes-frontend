@@ -84,6 +84,7 @@ const REQUEST_BOX_COMMUNITIES = new Set(['adelaide', 'aripeka', 'summer-lakes', 
 import { adelaideBuilderFaq } from '@/lib/adelaideBuilders';
 import { ARIPEKA_BUILDERS, ARIPEKA_BUILDERS_AS_OF, aripekaBuilderFaq } from '@/lib/aripekaBuilders';
 import VieraBuilderPrices from '@/components/VieraBuilderPrices';
+import ModelTourText from '@/components/ModelTourText';
 import DelWebbVieraPrices from '@/components/DelWebbVieraPrices';
 import { DEL_WEBB_VIERA_SLUG, delWebbVieraFaq, delWebbVieraPriceGuide } from '@/lib/delWebbViera';
 import { showsVieraBuilderPrices, vieraBuilderFaq, vieraBuilderPriceGuide } from '@/lib/vieraBuilders';
@@ -2485,6 +2486,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
             {NEIGHBORHOOD_AREA_GUIDE_CONTENT[slug].intro}
           </IntroMore>
         )}
+        <ModelTourText slug={slug} />
         {/* Viera Builders Communities Viera West sub-community links
             (2026-09-15, per Ryan: "I would also like to create live links
             for each neighborhood by Viera Builders... list the
