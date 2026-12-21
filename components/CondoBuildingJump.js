@@ -25,7 +25,7 @@ export default function CondoBuildingJump({ cityName, buildings, selected, allHr
         }}
       >
         <option value="" disabled>
-          Jump to a {cityName} building…
+          Select a condo complex
         </option>
         {allHref && selected && <option value={allHref}>{allLabel}</option>}
         {buildings.map((b) => (
