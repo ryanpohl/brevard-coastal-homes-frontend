@@ -902,6 +902,12 @@ export default async function CityListingsPage({ params, searchParams: searchPar
           },
         }
       : null;
+  // Riverfront page search box (2026-12-22, per Ryan): homes and condos
+  // (lots have their own pages), only when something is for sale there now.
+  const riverfrontAlert =
+    isRiverfrontCombined && total > 0
+      ? { filter: { ...cityListingsQueryParams(citySlug), propertyType: 'Home,Condo', waterfront: 'Riverfront' } }
+      : null;
   // Town-wide alerts on the plain homes/condos pages (2026-11-13, per Ryan:
   // Melbourne Beach homes for sale, the busiest page, had no "new listings
   // in Melbourne Beach" offer except at the very bottom). Oceanfront pages
@@ -1343,18 +1349,32 @@ export default async function CityListingsPage({ params, searchParams: searchPar
           results={results}
           resultsLabel={total === 0 ? '0 results' : `${rangeStart}-${rangeEnd} of ${total} ${typeLabel}`}
           // Hidden while the visitor filters: SearchMatchAlert offers the closer match (2026-11-15).
-          labelExtra={(oceanfrontAlert || townAlert) && !['priceMin', 'priceMax', 'beds', 'baths'].some((k) => searchParams[k]) ? <ListingAlertJumpLink label={city.name} /> : undefined}
+          labelExtra={(oceanfrontAlert || riverfrontAlert || townAlert) && !['priceMin', 'priceMax', 'beds', 'baths'].some((k) => searchParams[k]) ? <ListingAlertJumpLink label={city.name} /> : undefined}
           page={page}
           totalPages={totalPages}
         />
         {/* Calls to action right under the listings (2026-11-30, per Ryan):
             new-listing alerts, then the free relocation guide. */}
+        {/* Oceanfront and riverfront pages get the same "Tell us what you're
+            looking for" box as the town pages (2026-12-22, per Ryan: "add this
+            to ... oceanfront & riverfront pages too"), in place of the plain
+            oceanfront email alert box. Email sign-ups still get the alerts. */}
         {oceanfrontAlert && (
-          <ListingAlertSignup
-            label={oceanfrontAlert.label}
-            filter={oceanfrontAlert.filter}
-            title={isOceanfrontCombined ? `Get new ${city.name} oceanfront listings & price drops by email` : `Get ${oceanfrontAlert.label} & price drops by email`}
-            sub={`Be the first to know when an oceanfront ${isOceanfrontCombined ? 'home or condo' : propertyType === 'Condo' ? 'condo' : 'home'} is listed in ${city.name} or drops its price.`}
+          <HomeSearchRequest
+            cityName={city.name}
+            kind={isOceanfrontCombined ? 'any' : propertyType === 'Condo' ? 'condo' : 'home'}
+            water="oceanfront"
+            baseFilter={oceanfrontAlert.filter}
+            place={`${citySlug.replace(/-/g, '_')}_oceanfront_search`}
+          />
+        )}
+        {riverfrontAlert && (
+          <HomeSearchRequest
+            cityName={city.name}
+            kind="any"
+            water="riverfront"
+            baseFilter={riverfrontAlert.filter}
+            place={`${citySlug.replace(/-/g, '_')}_riverfront_search`}
           />
         )}
         {/* "Tell Ryan what you're looking for" (2026-12-08, per Ryan): price,

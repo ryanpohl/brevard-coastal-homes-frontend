@@ -89,6 +89,7 @@ import DelWebbVieraPrices from '@/components/DelWebbVieraPrices';
 import { DEL_WEBB_VIERA_SLUG, delWebbVieraFaq, delWebbVieraPriceGuide } from '@/lib/delWebbViera';
 import { showsVieraBuilderPrices, vieraBuilderFaq, vieraBuilderPriceGuide } from '@/lib/vieraBuilders';
 import ListingAlertSignup, { ListingAlertJumpLink } from '@/components/ListingAlertSignup';
+import HomeSearchRequest from '@/components/HomeSearchRequest';
 import ReviewStrip from '@/components/ReviewStrip';
 import PageEmailPrompt from '@/components/PageEmailPrompt';
 import Faq from '@/components/Faq';
@@ -1235,6 +1236,16 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
   } catch {
     // Backend unreachable or no matches — render an empty grid rather than crashing.
   }
+
+  // Search box kind (2026-12-22): the page's Homes/Condos view decides;
+  // otherwise ask homes or condos only when this community lists both.
+  const searchKind = searchParams.__viewPropertyType === 'Condo'
+    ? 'condo'
+    : searchParams.__viewPropertyType === 'Home'
+      ? 'home'
+      : results.some((l) => l.propertyType === 'Condo')
+        ? (results.some((l) => l.propertyType === 'Home') ? 'any' : 'condo')
+        : 'home';
 
   // One short line above the listings (2026-12-08, per Ryan: declutter): how
   // many are for sale and, when they all fit on this page, the price range.
@@ -3292,8 +3303,19 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
             kind={searchParams.__viewPropertyType ? alertKind : null}
             alertFilter={alertFilter}
           />
-        ) : (
+        ) : searchParams.__viewPropertyType === 'Land' ? (
           <ListingAlertSignup label={neighborhood.name} kind={alertKind} filter={alertFilter} />
+        ) : (
+          // "Tell us what you're looking for" (2026-12-22, per Ryan: "add this
+          // to all the neighborhood pages for Condos & Single family homes"):
+          // budget, bedrooms and, where the community has both, homes or
+          // condos. Email sign-ups still get the alerts for this community.
+          <HomeSearchRequest
+            cityName={neighborhood.name}
+            kind={searchKind}
+            baseFilter={alertFilter}
+            place={`${slug.replace(/-/g, '_')}_search`}
+          />
         )}
         {/* What clients say (2026-12-10, per Ryan), next to the signup box. */}
         <ReviewStrip picks={['vanessa', 'daniel']} className="review-strip--page" />
