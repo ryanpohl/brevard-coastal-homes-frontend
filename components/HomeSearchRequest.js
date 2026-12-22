@@ -89,7 +89,15 @@ function PriceRange({ minIdx, maxIdx, onChange }) {
 const BEDS = {
   home: [2, 3, 4, 5].map((n) => ({ key: String(n), label: `${n}+`, beds: n })),
   condo: [1, 2, 3].map((n) => ({ key: String(n), label: `${n}+`, beds: n })),
+  any: [1, 2, 3, 4, 5].map((n) => ({ key: String(n), label: `${n}+`, beds: n })),
 };
+// Pages that list both homes and condos (2026-12-22, per Ryan: neighborhood,
+// oceanfront and riverfront pages too) ask which first.
+const TYPES = [
+  { key: 'home', label: 'Homes', propertyType: 'Home', noun: 'home', nouns: 'homes' },
+  { key: 'condo', label: 'Condos', propertyType: 'Condo', noun: 'condo', nouns: 'condos' },
+  { key: 'either', label: 'Either', propertyType: 'Home,Condo', noun: 'home or condo', nouns: 'homes and condos' },
+];
 const OCEAN = [
   { key: 'ocean', label: 'Oceanfront', waterfront: 'Oceanfront', word: 'oceanfront' },
   { key: 'not', label: 'Not oceanfront', waterfront: 'None,Riverfront', word: 'non-oceanfront' },
@@ -115,11 +123,18 @@ function Picks({ name, options, value, onChange }) {
   );
 }
 
-export default function HomeSearchRequest({ cityName, kind = 'home', oceanfront = false, baseFilter, place = 'home_search' }) {
+/**
+ * cityName: the place ("Cocoa Beach", "Aquarina"). kind: 'home', 'condo' or
+ * 'any' (asks homes or condos). oceanfront: ask oceanfront or not (beach
+ * towns). water: 'oceanfront' or 'riverfront' on those pages, where the page
+ * already fixes it (baseFilter carries the waterfront value).
+ */
+export default function HomeSearchRequest({ cityName, kind = 'home', oceanfront = false, water = '', baseFilter, place = 'home_search' }) {
   const pathname = usePathname();
   const [minIdx, setMinIdx] = useState(0);
   const [maxIdx, setMaxIdx] = useState(TOP);
   const [beds, setBeds] = useState('');
+  const [type, setType] = useState('');
   const [ocean, setOcean] = useState('');
   const [form, setForm] = useState({ name: '', email: '', phone: '' });
   const [status, setStatus] = useState({ submitting: false, error: '', success: '' });
@@ -129,36 +144,40 @@ export default function HomeSearchRequest({ cityName, kind = 'home', oceanfront 
   const p = priceFor(minIdx, maxIdx);
   const b = BEDS[kind].find((x) => x.key === beds);
   const o = oceanfront ? OCEAN.find((x) => x.key === ocean) : OCEAN[2];
-  const noun = kind === 'condo' ? 'condo' : 'home';
-  const nouns = kind === 'condo' ? 'condos' : 'homes';
-  const what = [o?.word, noun].filter(Boolean).join(' ');
-  const picks = [p.label, b && `${b.label} bedrooms`, oceanfront && o?.label].filter(Boolean).join(', ');
-  const textMessage = b && o
-    ? `Hi Ryan, I'm looking for a ${what} in ${cityName}: ${picks}. Can you let me know when one comes up?`
-    : `Hi Ryan, I'm looking for a ${noun} in ${cityName}. Can you let me know when one that fits comes up?`;
+  const t = kind === 'any' ? TYPES.find((x) => x.key === type) : TYPES.find((x) => x.key === kind);
+  const noun = t ? t.noun : 'home or condo';
+  const nouns = t ? t.nouns : 'homes and condos';
+  const what = [water || o?.word, noun].filter(Boolean).join(' ');
+  const picks = [kind === 'any' && t?.label, p.label, b && `${b.label} bedrooms`, oceanfront && o?.label].filter(Boolean).join(', ');
+  const an = (w) => `${/^[aeiou]/i.test(w) ? 'an' : 'a'} ${w}`;
+  const textMessage = b && o && t
+    ? `Hi Ryan, I'm looking for ${an(what)} in ${cityName}: ${picks}. Can you let me know when one comes up?`
+    : `Hi Ryan, I'm looking for ${an(water ? `${water} ${noun}` : noun)} in ${cityName}. Can you let me know when one that fits comes up?`;
 
   async function submit(e) {
     e.preventDefault();
-    if (!b || !o) {
-      setStatus({ submitting: false, error: oceanfront ? 'Please pick bedrooms and oceanfront or not.' : 'Please pick bedrooms.', success: '' });
+    if (!b || !o || !t) {
+      const need = [kind === 'any' && !t && 'homes or condos', !b && 'bedrooms', oceanfront && !o && 'oceanfront or not'].filter(Boolean);
+      setStatus({ submitting: false, error: `Please pick ${need.join(' and ')}.`, success: '' });
       return;
     }
     setStatus({ submitting: true, error: '', success: '' });
     try {
       await api.submitAskQuestion({
         ...form,
-        propertyAddress: `${cityName} ${noun} search (${picks})`,
-        message: `${cityName} ${noun} search: ${picks}. Please let me know when a ${noun} that fits comes up.`,
+        propertyAddress: `${cityName} ${what} search (${picks})`,
+        message: `${cityName} ${what} search: ${picks}. Please let me know when ${an(what)} that fits comes up.`,
       });
       let alertNote = '';
       const email = form.email.trim();
       if (email && baseFilter) {
         try {
           const filter = { ...baseFilter, beds: b.beds };
+          if (kind === 'any' || !filter.propertyType) filter.propertyType = t.propertyType;
           if (p.priceMin) filter.priceMin = p.priceMin;
           if (p.priceMax) filter.priceMax = p.priceMax;
           if (o.waterfront) filter.waterfront = o.waterfront;
-          const label = `${cityName} ${o.word ? `${o.word} ` : ''}${nouns}, ${b.label} bd, ${p.label}`;
+          const label = `${cityName} ${water || o.word ? `${water || o.word} ` : ''}${nouns}, ${b.label} bd, ${p.label}`;
           await api.subscribeListingAlert({ email, label, pagePath: pathname, filter });
           rememberAlertEmail(email);
           alertNote = ` You'll also get an email when a ${what} that fits lists in ${cityName}.`;
@@ -176,7 +195,7 @@ export default function HomeSearchRequest({ cityName, kind = 'home', oceanfront 
     <section id="listing-alerts" className="condo-docs home-search" aria-labelledby={`${place}-title`}>
       <h2 id={`${place}-title`} className="condo-docs__title">
         {/* Wording per Ryan (2026-12-08). */}
-        Tell us what you&rsquo;re looking for in {/^[AEIOU]/i.test(cityName) ? 'an' : 'a'} {cityName} {noun}
+        Tell us what you&rsquo;re looking for in {/^[AEIOU]/i.test(cityName) ? 'an' : 'a'} {cityName} {water ? `${water} ` : ''}{kind === 'any' ? 'home or condo' : noun}
       </h2>
       <p className="condo-docs__lead">
         We&rsquo;ll email you every new listing that matches, the day it hits the market.
@@ -185,6 +204,12 @@ export default function HomeSearchRequest({ cityName, kind = 'home', oceanfront 
         <p className="condo-docs__done">{status.success}</p>
       ) : (
         <form onSubmit={submit} className="home-search__form">
+          {kind === 'any' && (
+            <>
+              <div className="home-search__label">Homes or condos?</div>
+              <Picks name="Homes or condos?" options={TYPES} value={type} onChange={(k) => { setType(k); clearError(); }} />
+            </>
+          )}
           <div className="home-search__label">Price</div>
           <PriceRange minIdx={minIdx} maxIdx={maxIdx} onChange={(lo, hi) => { setMinIdx(lo); setMaxIdx(hi); clearError(); }} />
           <div className="home-search__label">Bedrooms</div>
