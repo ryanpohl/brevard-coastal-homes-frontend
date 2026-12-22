@@ -34,7 +34,7 @@ const KINDS = {
 export default function CommunityRequestBox({ community, kind = null, alertFilter = null }) {
   const c = COMMUNITIES[community];
   const pathname = usePathname();
-  const [form, setForm] = useState({ name: '', email: '', phone: '' });
+  const [form, setForm] = useState({ email: '' });
   const [picked, setPicked] = useState(null);
   const [status, setStatus] = useState({ submitting: false, error: '', success: '' });
   if (!c) return null;
@@ -46,7 +46,7 @@ export default function CommunityRequestBox({ community, kind = null, alertFilte
   const things = k ? k.things : c.things || 'listings';
   const thing = k ? k.thing : c.thing || 'home or condo';
   const title = c.split && k ? `Get new ${c.name} ${k.thing} listings first` : `Get new ${c.name} listings first`;
-  const lead = `New ${c.name} ${c.split && !k ? 'homes and condos' : things} don’t come up often. Leave your email or number and you’ll hear the day one lists.`;
+  const lead = `New ${c.name} ${c.split && !k ? 'homes and condos' : things} don’t come up often. Leave your email and you’ll hear the day one lists.`;
   const text = `Hi Ryan, please let me know when a new ${thing} lists in ${c.name}.`;
   const place = `${c.place}${c.split && KINDS[kind] ? `_${kind}` : ''}_listings`;
 
@@ -59,7 +59,10 @@ export default function CommunityRequestBox({ community, kind = null, alertFilte
     setStatus({ submitting: true, error: '', success: '' });
     try {
       const result = await api.submitAskQuestion({
-        ...form,
+        // Email only (2026-12-22, per Ryan: "only one box is needed & thats
+        // for email"); the inquiry API needs a name, so it gets a stand-in.
+        name: 'Website visitor',
+        email: form.email,
         propertyAddress: `${c.name}: new listings (${things})`,
         message: `${c.name} new listings: please let me know when a new ${c.name} ${thing} lists.`,
       });
@@ -114,22 +117,15 @@ export default function CommunityRequestBox({ community, kind = null, alertFilte
           <TextQrButton place={place} message={text} className="btn btn-gold condo-docs__text">
             Text Ryan
           </TextQrButton>
-          <span className="condo-docs__or">or leave your number or email:</span>
+          <span className="condo-docs__or">or leave your email:</span>
           <form onSubmit={submit} className="condo-docs__form">
-            <input aria-label="Your name" placeholder="Your name" required value={form.name} onChange={(e) => update('name', e.target.value)} />
-            <input
-              aria-label="Phone"
-              type="tel"
-              placeholder="Phone (or just email)"
-              required={!(form.email || '').trim()}
-              value={form.phone}
-              onChange={(e) => update('phone', e.target.value)}
-            />
+            {/* Email only, no phone (2026-12-22, per Ryan: "Get rid of the
+                phone number box completely. Just have email"). */}
             <input
               aria-label="Email"
               type="email"
-              placeholder="Email (or just phone)"
-              required={!(form.phone || '').trim()}
+              placeholder="Email"
+              required
               value={form.email}
               onChange={(e) => update('email', e.target.value)}
             />
