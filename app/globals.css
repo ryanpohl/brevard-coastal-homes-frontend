@@ -3985,6 +3985,9 @@ body.signup-required .mobile-contact-bar {
 .home-search__note { width: 100%; }
 .home-search__text { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
 .home-search .condo-docs__form { margin-top: 2px; }
+/* Name + email only (2026-12-22): two fields side by side, stacked on phones. */
+.home-search .condo-docs__form { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; }
+@media (max-width: 720px) { .home-search .condo-docs__form { grid-template-columns: 1fr; } }
 @media (max-width: 720px) {
   .home-search__pick { flex: 1 1 calc(50% - 8px); text-align: center; }
   .home-search__text { flex-direction: column; align-items: stretch; }
