@@ -136,7 +136,7 @@ export default function HomeSearchRequest({ cityName, kind = 'home', oceanfront 
   const [beds, setBeds] = useState('');
   const [type, setType] = useState('');
   const [ocean, setOcean] = useState('');
-  const [form, setForm] = useState({ name: '', email: '', phone: '' });
+  const [form, setForm] = useState({ name: '', email: '' });
   const [status, setStatus] = useState({ submitting: false, error: '', success: '' });
   const update = (k, v) => setForm((f) => ({ ...f, [k]: v }));
   const clearError = () => setStatus((s) => ({ ...s, error: '' }));
@@ -222,19 +222,14 @@ export default function HomeSearchRequest({ cityName, kind = 'home', oceanfront 
           )}
           <div className="condo-docs__form">
             <input aria-label="Your name" placeholder="Your name" required value={form.name} onChange={(e) => update('name', e.target.value)} />
-            <input
-              aria-label="Phone"
-              type="tel"
-              placeholder="Phone (or just email)"
-              required={!(form.email || '').trim()}
-              value={form.phone}
-              onChange={(e) => update('phone', e.target.value)}
-            />
+            {/* Name and email only (2026-12-22, per Ryan: people share an
+                email readily, but many won't give a phone number; "just take
+                out the phone completely"). "Text Ryan" below stays. */}
             <input
               aria-label="Email"
               type="email"
-              placeholder="Email (or just phone)"
-              required={!(form.phone || '').trim()}
+              placeholder="Email"
+              required
               value={form.email}
               onChange={(e) => update('email', e.target.value)}
             />
