@@ -3986,8 +3986,11 @@ body.signup-required .mobile-contact-bar {
 .home-search__text { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
 .home-search .condo-docs__form { margin-top: 2px; }
 /* Name + email only (2026-12-22): two fields side by side, stacked on phones. */
-.home-search .condo-docs__form { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; }
-@media (max-width: 720px) { .home-search .condo-docs__form { grid-template-columns: 1fr; } }
+/* Email only (2026-12-22): the email box and the button on one line, stacked on phones. */
+.home-search .condo-docs__form, .community-request .condo-docs__form { display: flex; flex-wrap: wrap; gap: 8px; max-width: 620px; }
+.home-search .condo-docs__form input, .community-request .condo-docs__form input { flex: 1 1 260px; }
+.home-search .condo-docs__form button, .community-request .condo-docs__form button { flex: 0 0 auto; }
+@media (max-width: 720px) { .home-search .condo-docs__form button, .community-request .condo-docs__form button { flex: 1 1 100%; } }
 @media (max-width: 720px) {
   .home-search__pick { flex: 1 1 calc(50% - 8px); text-align: center; }
   .home-search__text { flex-direction: column; align-items: stretch; }

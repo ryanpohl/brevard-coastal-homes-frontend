@@ -136,7 +136,7 @@ export default function HomeSearchRequest({ cityName, kind = 'home', oceanfront 
   const [beds, setBeds] = useState('');
   const [type, setType] = useState('');
   const [ocean, setOcean] = useState('');
-  const [form, setForm] = useState({ name: '', email: '' });
+  const [form, setForm] = useState({ email: '' });
   const [status, setStatus] = useState({ submitting: false, error: '', success: '' });
   const update = (k, v) => setForm((f) => ({ ...f, [k]: v }));
   const clearError = () => setStatus((s) => ({ ...s, error: '' }));
@@ -164,7 +164,10 @@ export default function HomeSearchRequest({ cityName, kind = 'home', oceanfront 
     setStatus({ submitting: true, error: '', success: '' });
     try {
       await api.submitAskQuestion({
-        ...form,
+        // Email only (2026-12-22, per Ryan: "only one box is needed & thats
+        // for email"); the inquiry API needs a name, so it gets a stand-in.
+        name: 'Website visitor',
+        email: form.email,
         propertyAddress: `${cityName} ${what} search (${picks})`,
         message: `${cityName} ${what} search: ${picks}. Please let me know when ${an(what)} that fits comes up.`,
       });
@@ -221,7 +224,6 @@ export default function HomeSearchRequest({ cityName, kind = 'home', oceanfront 
             </>
           )}
           <div className="condo-docs__form">
-            <input aria-label="Your name" placeholder="Your name" required value={form.name} onChange={(e) => update('name', e.target.value)} />
             {/* Name and email only (2026-12-22, per Ryan: people share an
                 email readily, but many won't give a phone number; "just take
                 out the phone completely"). "Text Ryan" below stays. */}
