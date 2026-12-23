@@ -105,6 +105,9 @@ export default async function sitemap() {
     // Out-of-state and second-home buyer guides (2026-12-23, per Ryan).
     { url: `${SITE_URL}/buying-a-home-in-brevard-from-out-of-state`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${SITE_URL}/buying-a-second-home-in-brevard`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${SITE_URL}/hoa-fees-brevard`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${SITE_URL}/brevard-schools-by-town`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${SITE_URL}/cost-of-living-brevard`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
     // Monthly Brevard County market report (2026-10-07) — see lib/marketReports.js.
     { url: `${SITE_URL}/market-report`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     ...MARKET_REPORTS.slice(1).map((r) => ({ url: `${SITE_URL}/market-report/${r.slug}`, lastModified: now, changeFrequency: 'yearly', priority: 0.4 })),

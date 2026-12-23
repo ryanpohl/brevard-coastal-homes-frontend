@@ -100,6 +100,24 @@ const GUIDES = [
       'Step by step: video tours, online offers, inspections from afar, remote closings and avoiding wire fraud.',
   },
   {
+    title: 'HOA & Condo Fees',
+    href: '/hoa-fees-brevard',
+    description:
+      'Typical condo and HOA fees by town from 2026 MLS data, oceanfront vs. riverfront, 55+ and gated communities, and what to ask.',
+  },
+  {
+    title: 'Schools by Town',
+    href: '/brevard-schools-by-town',
+    description:
+      'Which Brevard Public Schools serve each town and neighborhood, from 2026 MLS listings, plus choice schools.',
+  },
+  {
+    title: 'Cost of Living',
+    href: '/cost-of-living-brevard',
+    description:
+      'Home prices, property taxes, insurance, HOA fees, utilities, rent and no state income tax, with a sample monthly budget.',
+  },
+  {
     title: 'Buying a Second Home',
     href: '/buying-a-second-home-in-brevard',
     description:
