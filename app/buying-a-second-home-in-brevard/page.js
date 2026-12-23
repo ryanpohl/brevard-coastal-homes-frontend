@@ -18,7 +18,8 @@ import { withSocialPreview } from '@/lib/socialPreview';
  * stays of six months or less); s. 509.032(7) (local rules on rental
  * duration only if adopted by June 1, 2011). Condo rental minimums come
  * from the site's own building pages (MLS). Brevard's tourist and surtax
- * rates are stated as "about" with a pointer to the Tax Collector.
+ * rates are stated as "about" with a pointer to the Clerk of Court (the
+ * tourist tax collector since Oct 1, 2025, per brevardtaxcollector.com).
  */
 export const metadata = withSocialPreview({
   title: 'Buying a Second Home in Brevard County, FL: Taxes, Rentals & What to Know (2026) | Brevard Coastal Homes',
@@ -46,7 +47,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'What taxes apply to short-term rentals in Brevard County?',
-    a: 'Rentals of six months or less owe Florida’s 6% sales tax, Brevard County’s local surtax and the county’s tourist development tax, about 12% in all, collected from guests. Rental platforms collect some of these for you; confirm what you owe with the Brevard County Tax Collector.',
+    a: 'Rentals of six months or less owe Florida’s 6% sales tax, Brevard County’s local surtax and the county’s tourist development tax, about 12% in all, collected from guests. Rental platforms collect some of these for you; confirm what you owe with the Brevard County Clerk of Court, which has collected the county tourist tax since October 2025.',
   },
   {
     q: 'Do I need special insurance for a second home in Florida?',
