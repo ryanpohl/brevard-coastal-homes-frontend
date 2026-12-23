@@ -99,7 +99,7 @@ ${buildingSection()}
 - Waterfront: [Waterfront homes for sale in Brevard County, oceanfront and riverfront by town, with live prices](${SITE}/brevard-county-waterfront-homes)
 - Best condos: [Best condo buildings in Cocoa Beach, with live prices, HOA fees and rental minimums](${SITE}/best-condos-cocoa-beach)
 - Best condos: [Best condo buildings in Cape Canaveral, with live prices, HOA fees, rental minimums and distance to the cruise port](${SITE}/best-condos-cape-canaveral)
-- Buyer guides: [Property taxes and the homestead exemption](${SITE}/property-taxes) · [Florida closing costs](${SITE}/florida-closing-costs) · [Florida condo laws: SIRS and milestone inspections](${SITE}/florida-condo-laws) · [Flood insurance](${SITE}/flood-insurance) · [Hurricane insurance](${SITE}/hurricane-insurance) · [Down payment assistance](${SITE}/down-payment-assistance) · [Moving to Brevard County](${SITE}/moving-to-brevard)
+- Buyer guides: [Property taxes and the homestead exemption](${SITE}/property-taxes) · [Florida closing costs](${SITE}/florida-closing-costs) · [Florida condo laws: SIRS and milestone inspections](${SITE}/florida-condo-laws) · [Flood insurance](${SITE}/flood-insurance) · [Hurricane insurance](${SITE}/hurricane-insurance) · [Down payment assistance](${SITE}/down-payment-assistance) · [Moving to Brevard County](${SITE}/moving-to-brevard) · [Buying from out of state](${SITE}/buying-a-home-in-brevard-from-out-of-state) · [Buying a second home](${SITE}/buying-a-second-home-in-brevard)
 - [Sell your home](${SITE}/looking-to-sell)
 - [Contact](${SITE}/contact)
 
