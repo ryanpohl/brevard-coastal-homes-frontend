@@ -85,7 +85,9 @@ export default function CommunityRequestBox({ community, kind = null, alertFilte
           const label = k ? `${c.name} ${k.things}` : c.name;
           await api.subscribeListingAlert({ email, label, pagePath: pathname, filter });
           rememberAlertEmail(email);
-          extra = ` You'll get an email the day a new ${c.name} ${thing} lists.`;
+          extra = slim
+            ? ` You'll get an email when a new ${c.name} ${thing} lists or drops in price.`
+            : ` You'll get an email the day a new ${c.name} ${thing} lists.`;
         } catch {
           // The request reached Ryan; the alert is a bonus.
         }
@@ -104,7 +106,8 @@ export default function CommunityRequestBox({ community, kind = null, alertFilte
         ) : (
           <form onSubmit={submit} className="community-slim__row">
             <span className="community-slim__lead">
-              New {c.name} {c.split && !k ? 'homes and condos' : things} don&rsquo;t come up often. <strong>Get them first:</strong>
+              {/* Wording per Ryan (2026-12-23): the alerts cover new listings and price drops. */}
+              Get new {c.name} listings and price drops by email, the day they happen.
             </span>
             <input
               aria-label="Email"
