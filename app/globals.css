@@ -3957,6 +3957,18 @@ body.signup-required .mobile-contact-bar {
 
 /* Adelaide / Aripeka request boxes (2026-12-08) — components/CommunityRequestBox.js. */
 .community-request { margin: 16px 0 20px; }
+/* Slim signup line above the listings (2026-12-22, per Ryan). */
+.community-slim { margin: 4px 0 14px; padding: 10px 14px; background: #fff; border: 1px solid var(--color-border-light); border-left: 4px solid var(--color-gold); border-radius: 8px; }
+.community-slim__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0; }
+.community-slim__lead { flex: 1 1 auto; font-size: 15px; color: var(--color-ink); }
+.community-slim__row input { flex: 0 1 240px; min-width: 0; padding: 8px 12px; font-size: 15px; }
+.community-slim__row .btn { padding: 9px 18px; font-size: 13px; }
+.community-slim__row .error-text { flex-basis: 100%; margin: 0; }
+.community-slim__done { margin: 0; color: var(--color-success); font-size: 15px; }
+@media (max-width: 720px) {
+  .community-slim__lead { flex-basis: 100%; font-size: 14px; }
+  .community-slim__row input { flex: 1 1 0; }
+}
 .community-request .condo-docs__form .community-request__note { grid-column: 1 / -1; }
 
 /* Budget + kind of home request box (2026-12-08) — components/HomeSearchRequest.js. */

@@ -24,6 +24,10 @@ const COMMUNITIES = {
   aripeka: { name: 'Aripeka', things: 'homes and homesites', thing: 'home or homesite', place: 'aripeka' },
   'summer-lakes': { name: 'Summer Lakes', things: 'homes', thing: 'home', place: 'summer_lakes' },
   'harbor-island-beach-club': { name: 'Harbor Island Beach Club', split: true, place: 'hibc' },
+  // Added with the slim line above the listings (2026-12-22, per Ryan).
+  'tortoise-island': { name: 'Tortoise Island', things: 'homes', thing: 'home', place: 'tortoise_island' },
+  'lansing-island': { name: 'Lansing Island', things: 'homes', thing: 'home', place: 'lansing_island' },
+  laurasia: { name: 'Laurasia', things: 'homes', thing: 'home', place: 'laurasia' },
 };
 
 const KINDS = {
@@ -31,7 +35,14 @@ const KINDS = {
   condo: { things: 'condos', thing: 'condo', propertyType: 'Condo', label: 'Condos' },
 };
 
-export default function CommunityRequestBox({ community, kind = null, alertFilter = null }) {
+/**
+ * slim (2026-12-22, per Ryan: "put this above the listings & make it
+ * smaller"): one short line above the listings (lead, email, button) in
+ * place of the full box below them. No Text Ryan button (it's in the
+ * Call/Text bar) and, on HIBC's main page, no homes-or-condos question: the
+ * alert covers both.
+ */
+export default function CommunityRequestBox({ community, kind = null, alertFilter = null, slim = false }) {
   const c = COMMUNITIES[community];
   const pathname = usePathname();
   const [form, setForm] = useState({ email: '' });
@@ -41,7 +52,7 @@ export default function CommunityRequestBox({ community, kind = null, alertFilte
   const update = (k, val) => setForm((f) => ({ ...f, [k]: val }));
 
   // HIBC: the page's own Homes/Condos view decides; on the main page, the visitor picks.
-  const askKind = c.split && !KINDS[kind];
+  const askKind = c.split && !KINDS[kind] && !slim;
   const k = c.split ? KINDS[kind] || KINDS[picked] || null : null;
   const things = k ? k.things : c.things || 'listings';
   const thing = k ? k.thing : c.thing || 'home or condo';
@@ -83,6 +94,34 @@ export default function CommunityRequestBox({ community, kind = null, alertFilte
     } catch (err) {
       setStatus({ submitting: false, error: err.message || 'Something went wrong. Please try again.', success: '' });
     }
+  }
+
+  if (slim) {
+    return (
+      <section id="listing-alerts" className="community-slim" aria-label={title}>
+        {status.success ? (
+          <p className="community-slim__done">{status.success}</p>
+        ) : (
+          <form onSubmit={submit} className="community-slim__row">
+            <span className="community-slim__lead">
+              New {c.name} {c.split && !k ? 'homes and condos' : things} don&rsquo;t come up often. <strong>Get them first:</strong>
+            </span>
+            <input
+              aria-label="Email"
+              type="email"
+              placeholder="Email"
+              required
+              value={form.email}
+              onChange={(e) => update('email', e.target.value)}
+            />
+            <button type="submit" className="btn btn-primary" disabled={status.submitting}>
+              {status.submitting ? 'Sending…' : 'Get Alerts'}
+            </button>
+            {status.error && <p className="error-text">{status.error}</p>}
+          </form>
+        )}
+      </section>
+    );
   }
 
   return (

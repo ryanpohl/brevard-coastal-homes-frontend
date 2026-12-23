@@ -80,6 +80,11 @@ import CommunityRequestBox from '@/components/CommunityRequestBox';
 
 // Communities with the basic "Get new listings first" box (components/CommunityRequestBox.js).
 const REQUEST_BOX_COMMUNITIES = new Set(['adelaide', 'aripeka', 'summer-lakes', 'harbor-island-beach-club']);
+// Slim "Get them first" email line ABOVE the listings, in place of the box
+// below them (2026-12-22, per Ryan): communities where homes rarely list.
+const SLIM_SIGNUP_COMMUNITIES = new Set([
+  'adelaide', 'aripeka', 'summer-lakes', 'harbor-island-beach-club', 'tortoise-island', 'lansing-island', 'laurasia',
+]);
 // Neighborhoods with the live sale-to-list FAQ answer (2026-12-11).
 import { adelaideBuilderFaq } from '@/lib/adelaideBuilders';
 import { ARIPEKA_BUILDERS, ARIPEKA_BUILDERS_AS_OF, aripekaBuilderFaq } from '@/lib/aripekaBuilders';
@@ -3282,13 +3287,16 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
             }}
           />
         )}
+        {SLIM_SIGNUP_COMMUNITIES.has(slug) && searchParams.__viewPropertyType !== 'Land' && (
+          <CommunityRequestBox slim community={slug} kind={searchParams.__viewPropertyType ? alertKind : null} alertFilter={alertFilter} />
+        )}
         <ListingResultsLayout
           mapCenter={mapCenter}
           results={results}
           mapZoom={neighborhood.mapZoom || 15}
           resultsLabel={total === 0 ? '0 results' : `${rangeStart}-${rangeEnd} of ${total} Homes`}
           // Hidden while the visitor filters: SearchMatchAlert offers the closer match (2026-11-15).
-          labelExtra={['priceMin', 'priceMax', 'beds', 'baths', 'waterfront'].some((k) => searchParams[k]) ? undefined : <ListingAlertJumpLink label={neighborhood.name} />}
+          labelExtra={['priceMin', 'priceMax', 'beds', 'baths', 'waterfront'].some((k) => searchParams[k]) || (SLIM_SIGNUP_COMMUNITIES.has(slug) && searchParams.__viewPropertyType !== 'Land') ? undefined : <ListingAlertJumpLink label={neighborhood.name} />}
           emptyMessage={emptyMessage}
           page={page}
           totalPages={totalPages}
@@ -3297,7 +3305,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
         {/* Adelaide, Aripeka, Summer Lakes and Harbor Island Beach Club (2026-12-08,
             per Ryan): one basic "Get new listings first" box (text, phone or email;
             email also gets the alerts) in place of the plain email alert box. */}
-        {REQUEST_BOX_COMMUNITIES.has(slug) ? (
+        {SLIM_SIGNUP_COMMUNITIES.has(slug) && searchParams.__viewPropertyType !== 'Land' ? null : REQUEST_BOX_COMMUNITIES.has(slug) ? (
           <CommunityRequestBox
             community={slug}
             kind={searchParams.__viewPropertyType ? alertKind : null}
