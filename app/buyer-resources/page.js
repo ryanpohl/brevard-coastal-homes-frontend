@@ -92,6 +92,19 @@ const GUIDES = [
     description:
       'Building new or renovating directly on the water in Melbourne Beach, Indialantic, Merritt Island, Cocoa Beach, Indian Harbour Beach & Satellite Beach.',
   },
+  // Added 2026-12-23, per Ryan: out-of-state and second-home buyer guides.
+  {
+    title: 'Buying from Out of State',
+    href: '/buying-a-home-in-brevard-from-out-of-state',
+    description:
+      'Step by step: video tours, online offers, inspections from afar, remote closings and avoiding wire fraud.',
+  },
+  {
+    title: 'Buying a Second Home',
+    href: '/buying-a-second-home-in-brevard',
+    description:
+      'Taxes without the homestead exemption, short-term rental rules and taxes, insurance for an empty home, and upkeep from afar.',
+  },
 ];
 
 export default function BuyerResourcesPage() {
