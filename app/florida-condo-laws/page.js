@@ -114,7 +114,8 @@ export default function FloridaCondoLawsPage() {
 
       <GuideSection title="What this means for prices, dues and loans">
         <p>
-          Expect higher dues in older buildings than a few years ago, and check for special assessments: an assessment
+          Expect higher dues in older buildings than a few years ago (see typical{' '}
+          <Link href="/hoa-fees-brevard">condo fees by town</Link>), and check for special assessments: an assessment
           already passed is usually the seller&rsquo;s to pay unless the contract says otherwise, while one that&rsquo;s
           only proposed can land on you after closing. Buildings that have finished their inspections and repairs and
           have healthy reserves are generally easier to finance and insure, while buildings with critical open repairs
