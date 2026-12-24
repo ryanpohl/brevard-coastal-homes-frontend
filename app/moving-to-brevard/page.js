@@ -341,6 +341,20 @@ export default async function MovingToBrevardPage() {
         </p>
       </GuideSection>
 
+      <GuideSection title="Budget, schools and buying from out of state">
+        <p>
+          See what it costs to live here in our{' '}
+          <Link href="/cost-of-living-brevard" style={{ color: 'inherit' }}>cost of living guide</Link>, which schools
+          serve each town in{' '}
+          <Link href="/brevard-schools-by-town" style={{ color: 'inherit' }}>schools by town</Link>, and how to buy
+          before you move in{' '}
+          <Link href="/buying-a-home-in-brevard-from-out-of-state" style={{ color: 'inherit' }}>
+            buying from out of state
+          </Link>
+          .
+        </p>
+      </GuideSection>
+
       <GuideSection title="A few practical things to know">
         <ul style={{ paddingLeft: 20, lineHeight: 1.8 }}>
           <li>

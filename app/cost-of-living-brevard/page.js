@@ -123,7 +123,8 @@ export default function CostOfLivingPage() {
         <ul style={{ paddingLeft: 20, lineHeight: 1.8, margin: 0 }}>
           <li>
             <strong>Property taxes reset when you buy.</strong> The seller&rsquo;s tax bill is no guide; the assessment
-            resets to about the sale price the year after closing.
+            resets to about the sale price the year after closing. That is why the county-wide average is only about
+            0.7% of value (long-time owners&rsquo; assessments are capped) while a new buyer should plan on more.
           </li>
           <li>
             <strong>Insurance depends on the roof.</strong> Older roofs and older homes cost more to insure, and some

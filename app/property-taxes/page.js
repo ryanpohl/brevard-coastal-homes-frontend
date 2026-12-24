@@ -146,7 +146,11 @@ export default function PropertyTaxesPage() {
           Once you have homestead status, Florida&apos;s &ldquo;Save Our Homes&rdquo; rule caps how much your assessed
           value can rise each year: the lower of 3%, or the change in the Consumer Price Index. For 2026, that cap
           works out to 2.7%. Non-homesteaded property (second homes, rentals, land) has a separate, higher cap of
-          10% per year.
+          10% per year; see our{' '}
+          <Link href="/buying-a-second-home-in-brevard" style={{ color: 'inherit' }}>
+            second home guide
+          </Link>
+          .
         </p>
         <p>
           This is powerful the longer you own: even if your home&apos;s market value jumps well above 3% in a hot
