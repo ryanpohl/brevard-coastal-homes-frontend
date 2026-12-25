@@ -7,6 +7,10 @@
 // /robots.txt for THIS domain directly from the frontend, with zero backend dependency, so this
 // stays correct even while the backend redeploy question is still open.
 //
+// Google-Extended unblocked (2026-12-25, per Ryan: "ok...unblock it"): it
+// also controls whether the Gemini app can use these pages as sources, and
+// Ryan's #1 goal is being quoted by AI. The rest stay blocked.
+//
 // AI training crawlers blocked (2026-10-29, per Ryan: keep AI from copying the
 // site's writing). These bots collect pages to train AI models and send no
 // visitors. Search engines and the bots AI assistants use to look up and
@@ -18,7 +22,6 @@ const AI_TRAINING_BOTS = [
   'ClaudeBot', // Anthropic training
   'anthropic-ai',
   'CCBot', // Common Crawl, used by many AI companies
-  'Google-Extended', // Gemini training; doesn't affect Google Search
   'Applebot-Extended', // Apple AI training; doesn't affect Siri/Spotlight search
   'Meta-ExternalAgent', // Meta AI training
   'Bytespider', // ByteDance
