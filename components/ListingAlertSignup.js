@@ -40,7 +40,10 @@ export function ListingAlertJumpLink({ label }) {
 
 // `title`/`sub` (2026-10-24): own wording for the city oceanfront pages,
 // e.g. "Get Cocoa Beach oceanfront condos & price drops by email".
-export default function ListingAlertSignup({ label, filter, kind = 'home', title, sub }) {
+// `inline` (2026-12-25, per Ryan: "put the email box on all pages"): the
+// one-line email box beside the results count, the same look as the
+// neighborhood slim line (CommunityRequestBox), in place of the 🔔 jump link.
+export default function ListingAlertSignup({ label, filter, kind = 'home', title, sub, inline = false }) {
   const pathname = usePathname();
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState({ sending: false, error: '', done: '' });
@@ -60,6 +63,25 @@ export default function ListingAlertSignup({ label, filter, kind = 'home', title
     } catch (err) {
       setStatus({ sending: false, error: err.message || 'Something went wrong. Please try again.', done: '' });
     }
+  }
+
+  if (inline) {
+    return (
+      <section className="community-slim community-slim--inline" aria-label={`Listing alerts for ${label}`}>
+        {status.done ? (
+          <p className="community-slim__done" role="status">✓ {status.done}</p>
+        ) : (
+          <form onSubmit={submit} className="community-slim__row">
+            <span className="community-slim__lead">Get new listings &amp; price drops by email</span>
+            <input aria-label="Email" type="email" placeholder="Email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+            <button type="submit" className="btn btn-primary" disabled={status.sending}>
+              {status.sending ? 'Sending…' : 'Get Alerts'}
+            </button>
+            {status.error && <p className="error-text">{status.error}</p>}
+          </form>
+        )}
+      </section>
+    );
   }
 
   return (
