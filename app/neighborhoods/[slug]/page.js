@@ -93,7 +93,7 @@ import ModelTourText, { modelTourTarget } from '@/components/ModelTourText';
 import DelWebbVieraPrices from '@/components/DelWebbVieraPrices';
 import { DEL_WEBB_VIERA_SLUG, delWebbVieraFaq, delWebbVieraPriceGuide } from '@/lib/delWebbViera';
 import { showsVieraBuilderPrices, vieraBuilderFaq, vieraBuilderPriceGuide } from '@/lib/vieraBuilders';
-import ListingAlertSignup from '@/components/ListingAlertSignup';
+import ListingAlertSignup, { AlertJumpLine } from '@/components/ListingAlertSignup';
 import HomeSearchRequest from '@/components/HomeSearchRequest';
 import ReviewStrip from '@/components/ReviewStrip';
 import PageEmailPrompt from '@/components/PageEmailPrompt';
@@ -3321,7 +3321,13 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
           labelExtra={SLIM_SIGNUP_COMMUNITIES.has(slug) && searchParams.__viewPropertyType !== 'Land' ? (
             <CommunityRequestBox slim inline community={slug} kind={searchParams.__viewPropertyType ? alertKind : null} alertFilter={alertFilter} />
           ) : ['priceMin', 'priceMax', 'beds', 'baths', 'waterfront'].some((k) => searchParams[k]) ? undefined : (
-            <ListingAlertSignup inline label={neighborhood.name} kind={alertKind} filter={alertFilter} />
+            // Land views have only the plain alert box below; everything else
+            // has the budget/request box, so link to it (2026-12-25, per Ryan).
+            searchParams.__viewPropertyType === 'Land' ? (
+              <ListingAlertSignup inline label={neighborhood.name} kind={alertKind} filter={alertFilter} />
+            ) : (
+              <AlertJumpLine />
+            )
           )}
           emptyMessage={emptyMessage}
           page={page}
