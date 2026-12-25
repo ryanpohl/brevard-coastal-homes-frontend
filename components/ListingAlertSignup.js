@@ -38,6 +38,33 @@ export function ListingAlertJumpLink({ label }) {
   );
 }
 
+// Same one-line look as the inline email box, but the button scrolls to the
+// budget box below the listings (2026-12-25, per Ryan: on big pages like
+// Cocoa Beach condos people pick their price and bedrooms there, so a
+// 2-bedroom oceanfront buyer doesn't get every $300K 1-bedroom).
+export function AlertJumpLine() {
+  return (
+    <div className="community-slim community-slim--inline">
+      <div className="community-slim__row">
+        <span className="community-slim__lead">Get alerts for your price range &amp; bedrooms</span>
+        <a
+          href="#listing-alerts"
+          className="btn btn-primary"
+          onClick={(e) => {
+            const box = document.getElementById('listing-alerts');
+            if (!box) return;
+            e.preventDefault();
+            box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(() => box.querySelector('select, input')?.focus({ preventScroll: true }), 500);
+          }}
+        >
+          Set Up Alerts ↓
+        </a>
+      </div>
+    </div>
+  );
+}
+
 // `title`/`sub` (2026-10-24): own wording for the city oceanfront pages,
 // e.g. "Get Cocoa Beach oceanfront condos & price drops by email".
 // `inline` (2026-12-25, per Ryan: "put the email box on all pages"): the

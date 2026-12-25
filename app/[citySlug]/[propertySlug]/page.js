@@ -39,7 +39,7 @@ import { condoBuildingHref, condoBuildings, getCondoBuildingComparison, VA_APPRO
 import FilterBar from '@/components/FilterBar';
 import SearchMatchAlert from '@/components/SearchMatchAlert';
 import ListingResultsLayout from '@/components/ListingResultsLayout';
-import ListingAlertSignup from '@/components/ListingAlertSignup';
+import ListingAlertSignup, { AlertJumpLine } from '@/components/ListingAlertSignup';
 import ReviewStrip from '@/components/ReviewStrip';
 import GuideStrip from '@/components/GuideStrip';
 import NeighborhoodGuideStrip from '@/components/NeighborhoodGuideStrip';
@@ -1351,7 +1351,13 @@ export default async function CityListingsPage({ params, searchParams: searchPar
           // Hidden while the visitor filters: SearchMatchAlert offers the closer match (2026-11-15).
           labelExtra={(oceanfrontAlert || riverfrontAlert || townAlert) && !['priceMin', 'priceMax', 'beds', 'baths'].some((k) => searchParams[k]) ? (
             // One-line email box (2026-12-25, per Ryan: same on all pages).
-            <ListingAlertSignup inline label={city.name} kind={(townAlert || {}).kind || (propertyType === 'Condo' ? 'condo' : 'home')} filter={(oceanfrontAlert || riverfrontAlert || townAlert).filter} />
+            // Pages with the budget box below link to it, so alerts match the
+            // visitor's price and bedrooms (2026-12-25, per Ryan).
+            oceanfrontAlert || riverfrontAlert || SEARCH_BOX_TOWNS[citySlug] !== undefined ? (
+              <AlertJumpLine />
+            ) : (
+              <ListingAlertSignup inline label={city.name} kind={townAlert.kind} filter={townAlert.filter} />
+            )
           ) : undefined}
           page={page}
           totalPages={totalPages}
