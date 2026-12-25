@@ -12,7 +12,7 @@ import {
 } from '@/lib/condoBuildings';
 import { listingPreviewPhoto, withSocialPreview } from '@/lib/socialPreview';
 import ListingCard from '@/components/ListingCard';
-import ListingAlertSignup, { ListingAlertJumpLink } from '@/components/ListingAlertSignup';
+import ListingAlertSignup from '@/components/ListingAlertSignup';
 import PageEmailPrompt from '@/components/PageEmailPrompt';
 import RecentlySold from '@/components/RecentlySold';
 import Faq from '@/components/Faq';
@@ -230,9 +230,10 @@ export default async function CondoBuildingPage({ params }) {
         </h2>
         {/* Jump link to the alerts box below — only worth it when listings
             sit between the two. */}
-        {data && data.active.length > 3 && (
+        {/* One-line email box (2026-12-25, per Ryan: same on all pages). */}
+        {data && data.active.length > 0 && (
           <div style={{ margin: '2px 0 14px' }}>
-            <ListingAlertJumpLink label={name} />
+            <ListingAlertSignup inline label={name} filter={condoBuildingFilter(citySlug, building)} kind="condo" />
           </div>
         )}
         {data && data.active.length > 0 ? (
