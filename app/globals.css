@@ -317,6 +317,13 @@ h4 {
   }
 }
 
+/* Schedule a Showing / Ask a Question above the listings (2026-12-25, per
+   Ryan): gold for the main action, sized like the Price/Beds/Baths filters. */
+.filterbar-cta { padding-top: 10px; padding-bottom: 10px; min-height: 0; white-space: nowrap; }
+@media (hover: hover) {
+  .btn-gold.filterbar-cta:hover { background: var(--color-gold-dark, #b8913f); }
+}
+
 .btn:disabled {
   opacity: 0.6;
   cursor: not-allowed;

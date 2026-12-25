@@ -402,6 +402,7 @@ export default function FilterBar({
           // left than pinned to the right edge.
           marginLeft: extraActions ? 0 : 'auto',
           width: extraActions ? '100%' : undefined,
+          alignItems: 'center', // buttons keep their own height (2026-12-25)
         }}
       >
         {/* Schedule a Showing (per Ryan, 2026-08-06): opens the same
@@ -421,7 +422,9 @@ export default function FilterBar({
             just brings every listing page's filter bar in line with that
             existing site-wide default instead of introducing a second,
             page-specific color pair. */}
-        <button type="button" className="btn btn-primary" onClick={() => setScheduleModalOpen(true)}>
+        {/* Gold, same height as the filters (2026-12-25, per Ryan: the dark
+            button blended in with the dark Get Alerts button below). */}
+        <button type="button" className="btn btn-gold filterbar-cta" onClick={() => setScheduleModalOpen(true)}>
           Schedule a Showing
         </button>
 
@@ -436,8 +439,9 @@ export default function FilterBar({
             own btn-primary/btn-outline defaults, same as every other page
             that renders it. */}
         <InquiryModals
-          containerStyle={{ display: 'flex', gap: 10 }}
+          containerStyle={{ display: 'flex', gap: 10, alignItems: 'center' }}
           showSchedule={false}
+          questionClassName="btn btn-outline btn-cta-outline filterbar-cta"
         />
 
         {/* Optional page-specific extra CTA buttons/modals, e.g. Harbor
