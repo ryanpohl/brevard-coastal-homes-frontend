@@ -89,7 +89,7 @@ const SLIM_SIGNUP_COMMUNITIES = new Set([
 import { adelaideBuilderFaq } from '@/lib/adelaideBuilders';
 import { ARIPEKA_BUILDERS, ARIPEKA_BUILDERS_AS_OF, aripekaBuilderFaq } from '@/lib/aripekaBuilders';
 import VieraBuilderPrices from '@/components/VieraBuilderPrices';
-import ModelTourText from '@/components/ModelTourText';
+import ModelTourText, { modelTourTarget } from '@/components/ModelTourText';
 import DelWebbVieraPrices from '@/components/DelWebbVieraPrices';
 import { DEL_WEBB_VIERA_SLUG, delWebbVieraFaq, delWebbVieraPriceGuide } from '@/lib/delWebbViera';
 import { showsVieraBuilderPrices, vieraBuilderFaq, vieraBuilderPriceGuide } from '@/lib/vieraBuilders';
@@ -2502,7 +2502,6 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
             {NEIGHBORHOOD_AREA_GUIDE_CONTENT[slug].intro}
           </IntroMore>
         )}
-        <ModelTourText slug={slug} />
         {/* Viera Builders Communities Viera West sub-community links
             (2026-09-15, per Ryan: "I would also like to create live links
             for each neighborhood by Viera Builders... list the
@@ -2860,7 +2859,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
               <strong>
                 <ContactUsTrigger initialMessage={ARIPEKA_LOTS_MESSAGE}>builders&rsquo; lots not on the MLS</ContactUsTrigger>
               </strong>{' '}
-              or <a href="#model-tours">a private tour of all 4 model homes ↓</a>
+              or <ModelTourText slug={slug} inline>a private tour of all 4 model homes</ModelTourText>.
             </p>
           </IntroMore>
         )}
@@ -2973,7 +2972,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
               <strong>
                 <ContactUsTrigger>Contact Ryan</ContactUsTrigger>
               </strong>{' '}
-              with questions, or <a href="#model-tours">set up a private tour of the model homes ↓</a>
+              with questions, or <ModelTourText slug={slug} inline>set up a private tour of the model homes</ModelTourText>.
             </p>
           </IntroMore>
         )}
@@ -3196,8 +3195,16 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
             <strong>{glanceLine.count} for sale</strong>
             {glanceLine.range ? `, ${glanceLine.range}` : ''}.{' '}
             <a href="#community-glance">Prices &amp; details ↓</a>
+            {/* Model pages other than Adelaide/Aripeka (whose intro offers the tour). */}
+            {!isAdelaide && !isAripeka && modelTourTarget(slug) && (
+              <>
+                {' · '}
+                <ModelTourText slug={slug} inline />
+              </>
+            )}
           </p>
         )}
+        {!glanceLine && !isAdelaide && !isAripeka && <ModelTourText slug={slug} />}
       </div>
 
       <FilterBar
@@ -3287,16 +3294,16 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
             }}
           />
         )}
-        {SLIM_SIGNUP_COMMUNITIES.has(slug) && searchParams.__viewPropertyType !== 'Land' && (
-          <CommunityRequestBox slim community={slug} kind={searchParams.__viewPropertyType ? alertKind : null} alertFilter={alertFilter} />
-        )}
         <ListingResultsLayout
           mapCenter={mapCenter}
           results={results}
           mapZoom={neighborhood.mapZoom || 15}
           resultsLabel={total === 0 ? '0 results' : `${rangeStart}-${rangeEnd} of ${total} Homes`}
           // Hidden while the visitor filters: SearchMatchAlert offers the closer match (2026-11-15).
-          labelExtra={['priceMin', 'priceMax', 'beds', 'baths', 'waterfront'].some((k) => searchParams[k]) || (SLIM_SIGNUP_COMMUNITIES.has(slug) && searchParams.__viewPropertyType !== 'Land') ? undefined : <ListingAlertJumpLink label={neighborhood.name} />}
+          // Slim communities: the email line sits in this row (2026-12-25, per Ryan).
+          labelExtra={SLIM_SIGNUP_COMMUNITIES.has(slug) && searchParams.__viewPropertyType !== 'Land' ? (
+            <CommunityRequestBox slim inline community={slug} kind={searchParams.__viewPropertyType ? alertKind : null} alertFilter={alertFilter} />
+          ) : ['priceMin', 'priceMax', 'beds', 'baths', 'waterfront'].some((k) => searchParams[k]) ? undefined : <ListingAlertJumpLink label={neighborhood.name} />}
           emptyMessage={emptyMessage}
           page={page}
           totalPages={totalPages}

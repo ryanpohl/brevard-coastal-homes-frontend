@@ -42,7 +42,7 @@ const KINDS = {
  * Call/Text bar) and, on HIBC's main page, no homes-or-condos question: the
  * alert covers both.
  */
-export default function CommunityRequestBox({ community, kind = null, alertFilter = null, slim = false }) {
+export default function CommunityRequestBox({ community, kind = null, alertFilter = null, slim = false, inline = false }) {
   const c = COMMUNITIES[community];
   const pathname = usePathname();
   const [form, setForm] = useState({ email: '' });
@@ -100,14 +100,16 @@ export default function CommunityRequestBox({ community, kind = null, alertFilte
 
   if (slim) {
     return (
-      <section id="listing-alerts" className="community-slim" aria-label={title}>
+      // inline (2026-12-25, per Ryan: "make the signup smaller & put it next to
+      // 1-13 of 13 homes"): no card, smaller text, sits in the results row.
+      <section id="listing-alerts" className={inline ? 'community-slim community-slim--inline' : 'community-slim'} aria-label={title}>
         {status.success ? (
           <p className="community-slim__done">{status.success}</p>
         ) : (
           <form onSubmit={submit} className="community-slim__row">
             <span className="community-slim__lead">
               {/* Wording per Ryan (2026-12-23): the alerts cover new listings and price drops. */}
-              Get new {c.name} listings and price drops by email, the day they happen.
+              {inline ? 'Get new listings & price drops by email' : `Get new ${c.name} listings and price drops by email, the day they happen.`}
             </span>
             <input
               aria-label="Email"
