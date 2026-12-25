@@ -1254,6 +1254,23 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
 
   // One short line above the listings (2026-12-08, per Ryan: declutter): how
   // many are for sale and, when they all fit on this page, the price range.
+  // "6 active, 7 pending" after the results count (2026-12-25, per Ryan: the
+  // "6 for sale" line and "1-13 of 13 Homes" looked like they disagreed; the
+  // grid also shows pending and contingent homes). Only when every result is
+  // on this page, so the counts are exact.
+  const statusBreakdown = (() => {
+    if (!total || results.length < total) return '';
+    const n = { active: 0, pending: 0, sold: 0 };
+    for (const l of results) {
+      if (l.status === 'Active') n.active += 1;
+      else if (l.status === 'Pending') n.pending += 1;
+      else if (l.status === 'Sold') n.sold += 1;
+    }
+    if (n.active === total) return '';
+    const parts = [n.active && `${n.active} active`, n.pending && `${n.pending} pending`, n.sold && `${n.sold} sold`].filter(Boolean);
+    return parts.length ? ` · ${parts.join(', ')}` : '';
+  })();
+
   const glanceLine = (() => {
     if (!total) return null;
     const k = (n) => (n >= 1e6 ? `$${Number((n / 1e6).toFixed(2))}M` : `$${Math.round(n / 1000)}K`);
@@ -3298,7 +3315,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
           mapCenter={mapCenter}
           results={results}
           mapZoom={neighborhood.mapZoom || 15}
-          resultsLabel={total === 0 ? '0 results' : `${rangeStart}-${rangeEnd} of ${total} Homes`}
+          resultsLabel={total === 0 ? '0 results' : `${rangeStart}-${rangeEnd} of ${total} Homes${statusBreakdown}`}
           // Hidden while the visitor filters: SearchMatchAlert offers the closer match (2026-11-15).
           // Slim communities: the email line sits in this row (2026-12-25, per Ryan).
           labelExtra={SLIM_SIGNUP_COMMUNITIES.has(slug) && searchParams.__viewPropertyType !== 'Land' ? (
