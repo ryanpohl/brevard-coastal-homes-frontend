@@ -3969,6 +3969,17 @@ body.signup-required .mobile-contact-bar {
   .community-slim__lead { flex-basis: 100%; font-size: 14px; }
   .community-slim__row input { flex: 1 1 0; }
 }
+/* Inline version in the "1-13 of 13 Homes" row (2026-12-25, per Ryan). */
+.community-slim--inline { margin: 0; padding: 0; background: none; border: 0; align-self: center; }
+.community-slim--inline .community-slim__lead { font-size: 14px; }
+.community-slim--inline .community-slim__row { flex-wrap: nowrap; }
+.community-slim--inline .community-slim__row input { flex: 0 1 190px; padding: 6px 10px; font-size: 14px; }
+.community-slim--inline .community-slim__row .btn { padding: 7px 14px; font-size: 12px; }
+.community-slim--inline .community-slim__done { font-size: 14px; }
+@media (max-width: 720px) {
+  .community-slim--inline { order: 3; flex-basis: 100%; }
+  .community-slim--inline .community-slim__row { flex-wrap: wrap; }
+}
 .community-request .condo-docs__form .community-request__note { grid-column: 1 / -1; }
 
 /* Budget + kind of home request box (2026-12-08) — components/HomeSearchRequest.js. */
@@ -4012,6 +4023,8 @@ body.signup-required .mobile-contact-bar {
 .glance-line { font-size: 16px; line-height: 1.5; color: var(--color-muted-dark); margin: 12px 0 4px; }
 .glance-line strong { color: var(--color-ink); }
 .glance-line a { color: #000; text-decoration: underline; white-space: nowrap; }
+/* Tour-the-model link inside a line of text (2026-12-25). */
+a.model-tour-inline { color: #000; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .map-toggle { display: none; }
 @media (max-width: 899px) {
   .listing-page-map { display: none; }
