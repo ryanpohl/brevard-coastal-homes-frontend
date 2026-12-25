@@ -106,6 +106,7 @@ export default async function sitemap() {
     { url: `${SITE_URL}/buying-a-home-in-brevard-from-out-of-state`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${SITE_URL}/buying-a-second-home-in-brevard`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${SITE_URL}/hoa-fees-brevard`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${SITE_URL}/best-neighborhoods-brevard-county`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${SITE_URL}/brevard-schools-by-town`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${SITE_URL}/cost-of-living-brevard`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
     // Monthly Brevard County market report (2026-10-07) — see lib/marketReports.js.
