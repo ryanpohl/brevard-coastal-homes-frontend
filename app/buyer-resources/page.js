@@ -100,6 +100,12 @@ const GUIDES = [
       'Step by step: video tours, online offers, inspections from afar, remote closings and avoiding wire fraud.',
   },
   {
+    title: 'Best Neighborhoods in Brevard County',
+    href: '/best-neighborhoods-brevard-county',
+    description:
+      'Our picks across the county: gated beach communities, boating canals, 55+, custom homes, new construction and value.',
+  },
+  {
     title: 'HOA & Condo Fees',
     href: '/hoa-fees-brevard',
     description:
