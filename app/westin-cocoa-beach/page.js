@@ -48,7 +48,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'How far is the Westin Cocoa Beach from Orlando airport and Port Canaveral?',
-    a: 'Orlando International Airport (MCO) is about 50 miles away, about an hour’s drive via SR 520 and SR 528. The Port Canaveral cruise terminals are about 8 miles away, about 15 minutes. Melbourne Orlando International Airport is about 23 miles, about 35 minutes.',
+    a: 'Orlando International Airport (MCO) is about 51 miles away, about an hour’s drive via SR 520 and SR 528. The Port Canaveral cruise terminals are about 8 miles away, about 15 minutes. Melbourne Orlando International Airport is about 22 miles, about 35 minutes. Marriott says the resort will not offer an airport shuttle.',
   },
   {
     q: 'Will locals be able to use the Westin Cocoa Beach surf pool?',
@@ -115,15 +115,19 @@ export default function WestinCocoaBeachPage() {
       {/* Drive times (2026-12-26, per Ryan: "distance to orlando international
           airport & port canaveral for cruises?"): the Cocoa Beach figures in
           lib/nearby.js, adjusted for the resort being about 1.5 miles south
-          of the SR 520 causeway. */}
+          of the SR 520 causeway; airport miles and "no shuttle" from
+          Marriott's listing (screenshots from Ryan, 2026-12-26). */}
       <GuideSection title="Getting there">
         <ul style={{ paddingLeft: 20, lineHeight: 1.8, margin: 0 }}>
-          <li><strong>Orlando International Airport (MCO):</strong> about 50 miles, about an hour, via SR 520 and SR 528</li>
+          <li><strong>Orlando International Airport (MCO):</strong> about 51 miles, about an hour, via SR 520 and SR 528</li>
           <li><strong>Port Canaveral cruise terminals:</strong> about 8 miles, about 15 minutes</li>
-          <li><strong>Melbourne Orlando International Airport (MLB):</strong> about 23 miles, about 35 minutes</li>
+          <li><strong>Melbourne Orlando International Airport (MLB):</strong> about 22 miles, about 35 minutes</li>
           <li><strong>Kennedy Space Center Visitor Complex:</strong> about 22 miles, about 30–35 minutes</li>
         </ul>
-        <p style={{ fontSize: 14, color: 'var(--color-muted)' }}>Typical drives without traffic.</p>
+        <p style={{ fontSize: 14, color: 'var(--color-muted)' }}>
+          Airport miles are from Marriott, which says the resort will not run an airport shuttle. Drive times are typical
+          without traffic.
+        </p>
       </GuideSection>
 
       <GuideSection title="Condos near the Westin">
