@@ -11,9 +11,11 @@ import { withSocialPreview } from '@/lib/socialPreview';
  * Marriott's listing (summer 2027 opening, 502 rooms, The Lineup surf pool
  * with FlowSurf, Heavenly Spa), developer and trade press (Driftwood Capital,
  * $420M, Gensler, Driftwood Hospitality Management, 15.7 acres, about 800-car
- * garage, up to 11 restaurants and bars) and local news (October 2026: plans
+ * garage, up to 11 restaurants and bars; venue names Terra Fina, The Drift,
+ * The Observatory, Breakwater and Locals Only, added 2026-12-26) and local news (October 2026: plans
  * for local access, no details yet). Kept out on purpose: room rates, the
- * hotel's phone, restaurant names and event-space figures (sources disagree),
+ * hotel's phone, menus or other details from the resort's internal F&B
+ * playbook, and event-space figures (sources disagree),
  * and any prediction about property values. Recheck the opening date and the
  * local-access details in spring 2027.
  */
@@ -53,6 +55,10 @@ const FAQ_ITEMS = [
   {
     q: 'Will locals be able to use the Westin Cocoa Beach surf pool?',
     a: 'The resort has said it plans to offer some access to local residents, not just hotel guests. As of December 2026, it has not announced how it will work or what it will cost.',
+  },
+  {
+    q: 'What restaurants will the Westin Cocoa Beach have?',
+    a: 'Planned restaurants and bars include Terra Fina, the signature restaurant; The Drift, for all-day dining including breakfast; The Observatory, the lobby bar; Breakwater, the pool bar; and Locals Only at The Lineup surf pool. The resort also plans beach service, in-room dining and private dining for events.',
   },
   {
     q: 'Who is building the Westin Cocoa Beach?',
@@ -103,7 +109,14 @@ export default function WestinCocoaBeachPage() {
             and over
           </li>
           <li><strong>Pools</strong> by the beach, and a Heavenly Spa by Westin</li>
-          <li><strong>Up to 11 restaurants and bars</strong>, from casual to fine dining</li>
+          {/* Venue names (2026-12-26, per Ryan): already reported publicly;
+              nothing else is taken from the resort's internal F&B playbook. */}
+          <li>
+            <strong>Restaurants and bars</strong>, including <strong>Terra Fina</strong> (the signature
+            restaurant), <strong>The Drift</strong> (all-day dining, including breakfast), <strong>The
+            Observatory</strong> (the lobby bar), <strong>Breakwater</strong> (the pool bar) and{' '}
+            <strong>Locals Only</strong> at The Lineup, plus beach service and in-room dining
+          </li>
           <li><strong>Conference and event space</strong>, indoors and out, for meetings and weddings</li>
         </ul>
         <p>
