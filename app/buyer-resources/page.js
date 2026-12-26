@@ -118,6 +118,12 @@ const GUIDES = [
       'Which Brevard Public Schools serve each town and neighborhood, from 2026 MLS listings, plus choice schools.',
   },
   {
+    title: 'The Westin Cocoa Beach (Opening 2027)',
+    href: '/westin-cocoa-beach',
+    description:
+      'The new 502-room oceanfront resort at 1300 N Atlantic Ave: opening date, the surf pool and local access, and condos nearby.',
+  },
+  {
     title: 'Cost of Living',
     href: '/cost-of-living-brevard',
     description:
