@@ -209,8 +209,8 @@ export default function Footer({ cities = [], neighborhoods = [] }) {
         </div>
         </div>
 
-        <div>
-          <h2 style={{ color: '#fff', fontSize: 14, marginBottom: 16 }}>Cities</h2>
+        <div className="footer-linkcol">
+          <FooterSection title="Cities">
           {/* One link per city (2026-10-02, per Ryan: footer "looks very
               busy") — was "Homes · Condos · Oceanfront" per city (~27 links,
               most wrapping to 2 lines). Each city's page still offers the
@@ -223,11 +223,11 @@ export default function Footer({ cities = [], neighborhoods = [] }) {
               </Link>
             </div>
           ))}
+          </FooterSection>
           {moreGroups.length > 0 && (
-            <div style={{ marginTop: 28 }}>
-              <h2 style={{ color: '#fff', fontSize: 14, marginBottom: 16 }}>More Neighborhoods</h2>
+            <FooterSection title="More Neighborhoods" className="footer-section--more">
               {renderGroups(moreGroups)}
-            </div>
+            </FooterSection>
           )}
         </div>
 
@@ -237,14 +237,12 @@ export default function Footer({ cities = [], neighborhoods = [] }) {
             get a link from every page, not just the backend's 10. Viera gets
             its own column since it's the longest group; Coming Soon
             communities are left out until they have listings. */}
-        <div>
-          <h2 style={{ color: '#fff', fontSize: 14, marginBottom: 16 }}>Neighborhoods</h2>
-          {renderGroups(firstGroups)}
+        <div className="footer-linkcol">
+          <FooterSection title="Neighborhoods" className="footer-section--nbhd">{renderGroups(firstGroups)}</FooterSection>
         </div>
         {vieraGroup && (
-          <div>
-            <h2 style={{ color: '#fff', fontSize: 14, marginBottom: 16 }}>{vieraGroup.label}</h2>
-            {renderGroupLinks(vieraGroup)}
+          <div className="footer-linkcol">
+            <FooterSection title={vieraGroup.label} className="footer-section--viera">{renderGroupLinks(vieraGroup)}</FooterSection>
           </div>
         )}
 
@@ -265,8 +263,8 @@ export default function Footer({ cities = [], neighborhoods = [] }) {
             straight to one guide or land on the full list. Any future
             guide beyond these 6 should be added to the hub page's GUIDES
             array, not to this column — this column is done growing. */}
-        <div>
-          <h2 style={{ color: '#fff', fontSize: 14, marginBottom: 16 }}>Buyer Guides</h2>
+        <div className="footer-linkcol">
+          <FooterSection title="Buyer Guides" className="footer-section--guides">
           {/* Buyer Resources hub page (2026-09-25, per Ryan — Task #68).
               Listed first, above the 6 individual guides, since it's the
               "see everything" entry point into this column. */}
@@ -391,7 +389,7 @@ export default function Footer({ cities = [], neighborhoods = [] }) {
               VA Home Loans
             </Link>
           </div>
-
+          </FooterSection>
         </div>
       </div>
 
@@ -406,6 +404,26 @@ export default function Footer({ cities = [], neighborhoods = [] }) {
 
       {contactModalOpen && <ContactModal onClose={() => setContactModalOpen(false)} />}
     </footer>
+  );
+}
+
+// Footer link section (2026-12-26, per Ryan: "Build the phone footer").
+// Computers: a plain heading and its links, same as before. Phones: the
+// heading becomes a tap-to-open row and the links stay folded until tapped
+// (CSS in globals.css, "Tap-to-open footer on phones"). Every link is
+// always in the page's HTML, so Google and AI crawlers still see them all.
+function FooterSection({ title, className = '', children }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className={`footer-section ${className}${open ? ' is-open' : ''}`}>
+      <h2 className="footer-section__title" style={{ color: '#fff', fontSize: 14, marginBottom: 16 }}>
+        <button type="button" className="footer-section__toggle" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+          {title}
+          <span className="footer-section__icon" aria-hidden="true">+</span>
+        </button>
+      </h2>
+      <div className="footer-section__body">{children}</div>
+    </div>
   );
 }
 
