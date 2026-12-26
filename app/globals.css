@@ -4134,6 +4134,33 @@ a.model-tour-inline { color: #000; font-weight: 600; text-decoration: underline;
   footer .footer-profile > .footer-company { grid-column: 2; grid-row: 1; margin-top: 0 !important; }
 }
 
+/* Tap-to-open footer (2026-12-26, per Ryan: "Build the phone footer"; it
+   was about 3 screens tall on a phone). Computers: headings look and act
+   like plain headings. Phones: one full-width row per section, folded until
+   tapped; the links are always in the HTML. */
+.footer-section--more { margin-top: 28px; }
+.footer-section__toggle { background: none; border: 0; padding: 0; margin: 0; color: inherit; font: inherit; text-align: left; cursor: default; pointer-events: none; }
+.footer-section__icon { display: none; }
+@media (max-width: 640px) {
+  footer .footer-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 0 !important; }
+  footer .footer-profile { margin-bottom: 24px; }
+  footer .footer-linkcol { display: contents; }
+  footer .footer-section { border-top: 1px solid rgba(255, 255, 255, 0.15); margin-top: 0; }
+  footer .footer-section__title { margin: 0 !important; }
+  footer .footer-section__toggle { pointer-events: auto; cursor: pointer; width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 15px 0; }
+  footer .footer-section__icon { display: inline-block; font-size: 20px; font-weight: 400; line-height: 1; transition: transform 0.2s; }
+  footer .footer-section.is-open .footer-section__icon { transform: rotate(45deg); }
+  footer .footer-section__body { display: none; padding: 2px 0 16px; columns: 2; column-gap: 16px; }
+  footer .footer-section.is-open .footer-section__body { display: block; }
+  footer .footer-section__body .footer-row, footer .footer-section__body .footer-group { break-inside: avoid; }
+  footer .footer-section__body .footer-row { margin-bottom: 10px !important; }
+  /* Phone order: Cities, Neighborhoods, More Neighborhoods, Viera, Buyer Guides. */
+  footer .footer-section--nbhd { order: 2; }
+  footer .footer-section--more { order: 3; }
+  footer .footer-section--viera { order: 4; }
+  footer .footer-section--guides { order: 5; border-bottom: 1px solid rgba(255, 255, 255, 0.15); }
+}
+
 /* "What clients say" strip (components/ReviewStrip.js, 2026-12-10). */
 .review-strip { margin-top: 28px; padding: 20px 22px; background: #fff; border: 1px solid var(--color-border-light); border-radius: 10px; }
 .review-strip__head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; margin-bottom: 12px; }
