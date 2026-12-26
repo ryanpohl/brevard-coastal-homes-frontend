@@ -224,7 +224,8 @@ export default async function BestCondosCocoaBeachPage() {
         <p style={{ fontSize: 16, lineHeight: 1.6, margin: '0 0 28px' }}>
           See all <Link href="/cocoa-beach/condos-for-sale">Cocoa Beach condos for sale</Link>, read our{' '}
           <Link href="/florida-condo-laws">Florida condo laws guide</Link> (milestone inspections and reserve studies),
-          or compare nearby <Link href="/cape-canaveral/condos-for-sale">Cape Canaveral condos</Link>. Want the rental
+          or compare nearby <Link href="/cape-canaveral/condos-for-sale">Cape Canaveral condos</Link>. Curious about
+          the new resort? See <Link href="/westin-cocoa-beach">the Westin Cocoa Beach and the condos near it</Link>. Want the rental
           rules, HOA budget or reserve study for a building? Call or text Ryan Pohl at{' '}
           <a href="tel:+13213507661">321-350-7661</a>.
         </p>
