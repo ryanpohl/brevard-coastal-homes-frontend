@@ -16,7 +16,9 @@ import { isWatchedHome } from '@/lib/alertMemory';
 import { shortOpenHouseLabel } from '@/lib/openHouseLabel';
 import { SAVED_EVENT, requestSaveHome } from './SaveHomeHost';
 
+import { listingBuilderTag } from '@/lib/listingBuilder';
 export default function ListingCard({ listing, onHoverChange, priority = false, openHouse }) {
+  const builderTag = listingBuilderTag(listing);
     const { signedIn, token } = useAuth();
     const [favorited, setFavorited] = useState(listing.isFavorited);
     // Hearts on pages rendered without the account show filled (2026-11-03).
@@ -372,6 +374,12 @@ export default function ListingCard({ listing, onHoverChange, priority = false, 
 </p>
         )}
         <p style={{ fontSize: 13, color: 'var(--color-muted)', marginBottom: 8 }}>{listing.address}</p>
+{/* Aripeka builder tag (2026-12-27, per Ryan) — lib/listingBuilder.js. */}
+{builderTag && (
+            <p className="card-builder-tag" style={{ fontSize: 12, fontWeight: 700, color: 'var(--color-gold-text)', marginBottom: 8, marginTop: -4 }}>
+            {builderTag}
+</p>
+        )}
 {/* MLS # on the card (2026-09-10, per Ryan). Same public listing.mlsNumber
               field already shown on the Property Detail page (app/listings/[id]/page.js)
               — NOT listing.mlsId, which is Spark's internal record id and not meant for
