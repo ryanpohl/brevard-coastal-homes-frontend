@@ -35,7 +35,7 @@ export default function FloorPlanPrices({ slug }) {
         </tbody>
       </table>
       <p className="aripeka-builders__note">
-        {`From Viera Builders, ${FLOOR_PLANS_AS_OF}. All plans have a two-car garage. Lot premiums, options and other exterior styles add to the price. Prices change, so ask Ryan for current numbers.`}
+        {`From Viera Builders, ${FLOOR_PLANS_AS_OF}. ${community.garage || 'All plans have a two-car garage.'} Lot premiums, options and other exterior styles add to the price. Prices change, so ask Ryan for current numbers.`}
       </p>
     </section>
   );
