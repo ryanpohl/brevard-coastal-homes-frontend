@@ -1730,6 +1730,10 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
           now complete, so every home for sale is a resale. HOA dues run about $490&ndash;$550 a month for most homes.
         </>,
         <>
+          <strong>CDD fee (yearly, on the property tax bill):</strong> $135.40 on the 2026 bills we checked, listed as
+          &ldquo;Viera Stewardship CDD.&rdquo;
+        </>,
+        <>
           <strong>Three home types:</strong> Villas (about 1,560&ndash;1,920 sq ft), Grand Villas (about
           1,820&ndash;2,400 sq ft) and Classic homes (about 2,430 to more than 2,700 sq ft).
         </>,
