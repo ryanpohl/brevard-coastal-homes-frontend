@@ -3551,7 +3551,7 @@ a.availability-btn {
   line-height: 1.5;
 }
 
-/* Floor plan prices (2026-12-27), components/AtlinCovePlans.js. Three short
+/* Floor plan prices (2026-12-27), components/FloorPlanPrices.js. Three short
    columns, so it stays a table on phones. */
 .plan-prices {
   width: 100%;

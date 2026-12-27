@@ -89,7 +89,7 @@ const SLIM_SIGNUP_COMMUNITIES = new Set([
 import { adelaideBuilderFaq } from '@/lib/adelaideBuilders';
 import { ARIPEKA_BUILDERS, ARIPEKA_BUILDERS_AS_OF, aripekaBuilderFaq } from '@/lib/aripekaBuilders';
 import VieraBuilderPrices from '@/components/VieraBuilderPrices';
-import AtlinCovePlans from '@/components/AtlinCovePlans';
+import FloorPlanPrices from '@/components/FloorPlanPrices';
 import ModelTourText, { modelTourTarget } from '@/components/ModelTourText';
 import DelWebbVieraPrices from '@/components/DelWebbVieraPrices';
 import { DEL_WEBB_VIERA_SLUG, delWebbVieraFaq, delWebbVieraPriceGuide } from '@/lib/delWebbViera';
@@ -3424,7 +3424,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
           </>
         )}
         {slug === 'adelaide' && <AdelaideBuilderPrices />}
-        {slug === 'atlin-cove' && <AtlinCovePlans />}
+        <FloorPlanPrices slug={slug} />
         {showsVieraBuilderPrices(slug) && <VieraBuilderPrices slug={slug} />}
         {slug === DEL_WEBB_VIERA_SLUG && <DelWebbVieraPrices />}
         {/* Living in Viera West Q&A + distances (2026-11-30, per Ryan). */}
