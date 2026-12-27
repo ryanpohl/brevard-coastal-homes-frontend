@@ -1,11 +1,13 @@
-import { ATLIN_COVE_PLANS, ATLIN_COVE_PLANS_AS_OF } from '@/lib/atlinCovePlans';
+import { FLOOR_PLANS_AS_OF, floorPlansFor } from '@/lib/floorPlanPrices';
 
-/** Atlin Cove floor plans and starting prices (2026-12-27, per Ryan). */
-export default function AtlinCovePlans() {
+/** A neighborhood's floor plans and starting prices (2026-12-27, per Ryan). */
+export default function FloorPlanPrices({ slug }) {
+  const community = floorPlansFor(slug);
+  if (!community) return null;
   return (
-    <section className="aripeka-builders" aria-labelledby="atlin-plans-title">
-      <h2 id="atlin-plans-title" className="aripeka-builders__title">
-        Atlin Cove floor plans and starting prices
+    <section className="aripeka-builders" aria-labelledby="floor-plans-title">
+      <h2 id="floor-plans-title" className="aripeka-builders__title">
+        {`${community.name} floor plans and starting prices`}
       </h2>
       <table className="plan-prices">
         <thead>
@@ -16,7 +18,7 @@ export default function AtlinCovePlans() {
           </tr>
         </thead>
         <tbody>
-          {ATLIN_COVE_PLANS.map((p) => (
+          {community.plans.map((p) => (
             <tr key={p.name}>
               <th scope="row">
                 {p.name}
@@ -33,7 +35,7 @@ export default function AtlinCovePlans() {
         </tbody>
       </table>
       <p className="aripeka-builders__note">
-        {`From Viera Builders, ${ATLIN_COVE_PLANS_AS_OF}. All plans have a two-car garage. Lot premiums, options and other exterior styles add to the price. Prices change, so ask Ryan for current numbers.`}
+        {`From Viera Builders, ${FLOOR_PLANS_AS_OF}. All plans have a two-car garage. Lot premiums, options and other exterior styles add to the price. Prices change, so ask Ryan for current numbers.`}
       </p>
     </section>
   );
