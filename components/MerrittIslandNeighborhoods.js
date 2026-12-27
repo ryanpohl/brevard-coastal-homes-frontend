@@ -140,7 +140,19 @@ export async function TownNeighborhoodsCompared({ cityName, townName = cityName,
       async (n) => {
         // One more try after a failure (2026-12-07): during a busy build some
         // requests time out even after lib/api.js's retries, leaving blanks.
-        const again = (params) => allListings(params).catch(() => allListings(params)).catch(() => []);
+        // The later tries wait first (2026-12-27): retrying at once hit the same
+        // busy moment, and Viera's guide kept showing "—" for sold prices.
+        const again = async (params) => {
+          for (const wait of [0, 1000, 3000]) {
+            if (wait) await new Promise((r) => setTimeout(r, wait));
+            try {
+              return await allListings(params);
+            } catch (err) {
+              if (wait === 3000) console.error(`Neighborhood table: ${n.name} request failed:`, err?.message);
+            }
+          }
+          return [];
+        };
         const [active, sold2] = await Promise.all([again(n.filter), again({ ...n.filter, status: 'Sold', closedWithinDays: 730 })]);
         const forSale = active.filter((l) => l.status === 'Active' && l.price > 0);
         const yearAgo = Date.now() - 365 * 864e5;

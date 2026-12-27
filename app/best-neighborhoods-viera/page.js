@@ -98,8 +98,12 @@ const FAQ_ITEMS = [
   },
 ];
 
-export default function BestNeighborhoodsVieraPage() {
+export default async function BestNeighborhoodsVieraPage() {
   const asOf = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' });
+  // One table at a time (2026-12-27): together they slowed the MLS requests
+  // enough to time some out and leave sold prices blank.
+  const vieraWestTable = await TownNeighborhoodsCompared({ cityName: 'Viera West', list: VIERA_WEST_NEIGHBORHOODS, asOf, showWater: false });
+  const vieraTable = await TownNeighborhoodsCompared({ cityName: 'Viera', list: VIERA_NEIGHBORHOODS, asOf, showWater: false });
   return (
     <div className="container" style={{ padding: '32px clamp(16px, 4vw, 56px) 64px', maxWidth: 900 }}>
       <ContactBarMessage message="Hi Ryan, I'm looking at neighborhoods in Viera. Can you help?" />
@@ -129,9 +133,9 @@ export default function BestNeighborhoodsVieraPage() {
         ))}
       </ol>
 
-      <TownNeighborhoodsCompared cityName="Viera West" list={VIERA_WEST_NEIGHBORHOODS} asOf={asOf} showWater={false} />
+      {vieraWestTable}
       <div style={{ height: 28 }} />
-      <TownNeighborhoodsCompared cityName="Viera" list={VIERA_NEIGHBORHOODS} asOf={asOf} showWater={false} />
+      {vieraTable}
 
       <p style={{ fontSize: 16, lineHeight: 1.6, margin: '20px 0 28px' }}>
         See all <Link href="/viera-west/homes-for-sale">Viera West homes for sale</Link> and{' '}
