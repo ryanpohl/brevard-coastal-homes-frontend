@@ -1556,11 +1556,11 @@ export default async function CityListingsPage({ params, searchParams: searchPar
           <TownNeighborhoodsCompared cityName="Viera" list={VIERA_NEIGHBORHOODS} asOf={asOf} showWater={false} bestHref="/best-neighborhoods-viera" />
         )}
         {citySlug === 'indian-harbour-beach' && propertySlug === 'homes-for-sale' && (
-          <TownNeighborhoodsCompared cityName="Indian Harbour Beach" list={INDIAN_HARBOUR_BEACH_NEIGHBORHOODS} asOf={asOf} />
+          <TownNeighborhoodsCompared cityName="Indian Harbour Beach" list={INDIAN_HARBOUR_BEACH_NEIGHBORHOODS} asOf={asOf} bestHref="/best-neighborhoods-indian-harbour-beach" bestName="Indian Harbour Beach" />
         )}
         {citySlug === 'indian-harbour-beach' && propertySlug === 'homes-for-sale' && <LivingInIndianHarbourBeach />}
         {citySlug === 'indialantic' && propertySlug === 'homes-for-sale' && (
-          <TownNeighborhoodsCompared cityName="Indialantic" list={INDIALANTIC_NEIGHBORHOODS} asOf={asOf} />
+          <TownNeighborhoodsCompared cityName="Indialantic" list={INDIALANTIC_NEIGHBORHOODS} asOf={asOf} bestHref="/best-neighborhoods-indialantic" bestName="Indialantic" />
         )}
         {citySlug === 'indialantic' && propertySlug === 'homes-for-sale' && <LivingInIndialantic />}
         {/* Relocation guide as a gentle pop-up offer (2026-10-13) — PageEmailPrompt.js. */}

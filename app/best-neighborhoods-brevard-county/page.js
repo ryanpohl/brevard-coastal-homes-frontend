@@ -41,6 +41,8 @@ const TOWNS = [
   ['/best-neighborhoods-melbourne-beach', 'Melbourne Beach', 'Gated ocean-to-river communities and quiet beach streets'],
   ['/best-neighborhoods-satellite-beach', 'Satellite Beach', 'Canal homes, Tortoise Island and family beach neighborhoods'],
   ['/best-neighborhoods-cocoa-beach', 'Cocoa Beach', 'Canal homes and walk-to-the-beach streets'],
+  ['/best-neighborhoods-indialantic', 'Indialantic', 'Walk-to-the-beach town streets, gated communities and river homes'],
+  ['/best-neighborhoods-indian-harbour-beach', 'Indian Harbour Beach', 'Lansing Island, canal homes and streets near Gleason Park'],
   ['/best-neighborhoods-merritt-island', 'Merritt Island', 'Canal homes, riverfront estates and space-center access'],
   ['/best-neighborhoods-melbourne', 'Melbourne', 'Downtown districts, big lots, golf and value'],
 ];

@@ -15,6 +15,8 @@ export const GUIDES = [
   ['/best-neighborhoods-merritt-island', 'Best neighborhoods in Merritt Island'],
   ['/best-neighborhoods-satellite-beach', 'Best neighborhoods in Satellite Beach'],
   ['/best-neighborhoods-cocoa-beach', 'Best neighborhoods in Cocoa Beach'],
+  ['/best-neighborhoods-indialantic', 'Best neighborhoods in Indialantic'],
+  ['/best-neighborhoods-indian-harbour-beach', 'Best neighborhoods in Indian Harbour Beach'],
   ['/best-condos-cocoa-beach', 'Best condo buildings in Cocoa Beach'],
   ['/best-condos-cape-canaveral', 'Best condo buildings in Cape Canaveral'],
 ];
