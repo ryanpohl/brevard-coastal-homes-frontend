@@ -28,6 +28,7 @@ import {
 import { getMarketSnapshot } from '@/lib/marketSnapshot';
 import { waterfrontPriceLine } from '@/lib/waterfrontFaq';
 import { condoFeeFaq } from '@/lib/condoFeeFaq';
+import { waterfrontHomesFaq } from '@/lib/waterfrontHomesFaq';
 import { buildingsFromListings, exampleText, neighborhoodsFromListings, priceSpreadExamples, rentalPhrase } from '@/lib/listingExamples';
 import { getCityMarketReport, showsMarketReport } from '@/lib/cityMarketReport';
 import CityMarketReport from '@/components/CityMarketReport';
@@ -1046,6 +1047,9 @@ export default async function CityListingsPage({ params, searchParams: searchPar
       });
     }
   }
+  // Oceanfront vs. river vs. canal homes on the riverfront page (2026-12-27, per Ryan).
+  const waterfrontItem = isRiverfrontCombined ? await waterfrontHomesFaq({ citySlug, cityName: city.name, asOf }) : null;
+  if (waterfrontItem) liveTypeFaq.push(waterfrontItem);
   // Typical HOA fees and reserves on the condo pages (2026-12-27, per Ryan);
   // takes the place of the town's written HOA answer there.
   const feeItem =
