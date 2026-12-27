@@ -1717,6 +1717,42 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
   // Community "at a Glance" boxes (2026-11-27), one entry per page; the
   // top half renders above the listings, the details half below them.
   const GLANCE_PROPS = {
+    // Heritage Isle (2026-12-27): on Google's page 2 with buyers searching
+    // for homes there; the page had no prices or fees by home type. Sources
+    // are in its COMMUNITY_SEO entry. hideHoaRange: some MLS dues are
+    // entered with the wrong frequency.
+    'heritage-isle': {
+      name: 'Heritage Isle',
+      hideHoaRange: true,
+      filter: listingsFilterParams,
+      asOf: snapshotUpdated,
+      types: [
+        { type: 'Home', one: 'home', many: 'homes' },
+        { type: 'Condo', one: 'condo or villa', many: 'condos and villas' },
+      ],
+      facts: [
+        <>
+          A gated 55+ community of about 1,600 homes in Viera West (Melbourne, FL 32940), next to Duran Golf Club. Every
+          home for sale is a resale. HOA dues run about $380&ndash;$410 a month for most houses, $530&ndash;$555 for most
+          villas and $650 for the golf-view condos.
+        </>,
+        <>
+          <strong>CDD fee (yearly, on the property tax bill):</strong> $1,141&ndash;$1,144 for condos and villas, $1,284
+          for duplexes and $1,400&ndash;$1,565 for single-family homes, from the Heritage Isle at Viera CDD&rsquo;s
+          2026&ndash;27 budget.
+        </>,
+        <>
+          <strong>Amenities:</strong> a 21,000-square-foot clubhouse with a fitness center, ballroom and library, a
+          resort-style pool, and courts for tennis, pickleball, bocce and shuffleboard, with a full-time activities
+          director.
+        </>,
+        <>
+          <strong>Compare:</strong> Viera West&rsquo;s other gated 55+ communities are{' '}
+          <Link href="/neighborhoods/del-webb-viera">Del Webb at Viera</Link>, with new and resale homes, and{' '}
+          <Link href="/neighborhoods/bridgewater-at-viera">Bridgewater at Viera</Link>, built 2017&ndash;2023.
+        </>,
+      ],
+    },
     'pangea-park': {
       name: "Pangea Park",
       filter: listingsFilterParams,
