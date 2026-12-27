@@ -28,7 +28,7 @@ import { withSocialPreview } from '@/lib/socialPreview';
  *     the property-taxes guide — not used here. The real, BCPAO-confirmed
  *     figures are a $5,000 exemption for a 10%+ service-connected
  *     disability rating (stacking with the up-to-$50,000 standard
- *     homestead exemption, for up to $55,000 off assessed value combined),
+ *     homestead exemption, which grew under Amendment 3 from 2027),
  *     full exemption from all ad valorem property tax for veterans with a
  *     service-connected total & permanent disability, an age-65+ combat-
  *     related disability discount, a deployed-servicemember exemption, and
@@ -165,8 +165,7 @@ export default function VaLoansPage() {
             property taxes &amp; homestead exemption guide
           </Link>
           . An honorably discharged veteran with a 10% or greater service-connected disability rating qualifies for
-          a $5,000 exemption, which stacks with the standard homestead exemption for up to $55,000 off your
-          home&apos;s assessed value combined. Veterans with a service-connected total and permanent disability can
+          a $5,000 exemption, on top of the standard homestead exemption. Veterans with a service-connected total and permanent disability can
           qualify for a full exemption from all ad valorem property tax on their homestead. There&apos;s also an
           age-65+ combat-related disability discount, an exemption for active-duty members deployed outside the U.S.
           on a designated operation during the prior year, and 100% ad valorem tax relief for surviving spouses of

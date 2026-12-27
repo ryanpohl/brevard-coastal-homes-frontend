@@ -45,10 +45,11 @@ const QA = [
         The home is reassessed the year after you close, so a long-time
         owner&rsquo;s low tax bill isn&rsquo;t what you&rsquo;ll pay. If
         it&rsquo;s your permanent residence on January 1, the homestead
-        exemption takes up to $50,000 off its taxable value (file with the
+        exemption takes up to $150,000 off its taxable value for non-school
+        taxes in 2027 (about $50,000 for new Florida residents; file with the
         Brevard County Property Appraiser by March 1), and Save Our Homes then
         caps increases in the assessed value at 3% a year. Second homes and
-        rentals have a 10% cap instead, and portability lets you bring up to
+        rentals have a 5% cap from 2027 instead, and portability lets you bring up to
         $500,000 of savings from a previous Florida homestead. More on{" "}
         <Link href="/property-taxes">Brevard County property taxes</Link>.
       </>

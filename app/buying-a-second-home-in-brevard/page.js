@@ -12,7 +12,7 @@ import { withSocialPreview } from '@/lib/socialPreview';
  * here, where buyers look, closing, FAQ), written fresh for Florida.
  *
  * Sources: Florida Constitution / s. 193.155 and 193.1555 (3% Save Our
- * Homes cap for homesteads, 10% non-school cap for non-homestead
+ * Homes cap for homesteads, 5% non-school cap for non-homestead (from 2027; was 10%)
  * residential); s. 509.242 (vacation rental license: rented more than three
  * times a year for less than 30 days); s. 212.03 (transient rental tax on
  * stays of six months or less); s. 509.032(7) (local rules on rental
@@ -29,8 +29,8 @@ export const metadata = withSocialPreview({
 });
 
 const ROWS = [
-  ['Homestead exemption', 'Yes, up to $50,000 off the assessed value', 'No', 'No'],
-  ['Yearly cap on assessed value', '3% or inflation, whichever is lower', '10% (non-school taxes)', '10% (non-school taxes)'],
+  ['Homestead exemption', 'Yes: up to $150,000 off non-school taxable value in 2027, $250,000 in 2028 (less for new Florida residents)', 'No', 'No'],
+  ['Yearly cap on assessed value', '3% or inflation, whichever is lower', '5% from 2027 (non-school taxes)', '5% from 2027 (non-school taxes)'],
   ['Rental license', 'None', 'None (long-term rentals only)', 'Florida vacation rental license, plus any city rules'],
   ['Tax on rent collected', 'None', 'None on rentals over 6 months', 'About 12% on stays of 6 months or less'],
   ['Insurance', 'Standard homeowners policy', 'Seasonal or secondary-home policy', 'Short-term rental or landlord policy'],
@@ -39,7 +39,7 @@ const ROWS = [
 const FAQ_ITEMS = [
   {
     q: 'Do second homes pay more property tax in Florida?',
-    a: 'Usually, yes. A second home can’t get the homestead exemption, which takes up to $50,000 off a main home’s assessed value, and its assessed value can rise up to 10% a year for non-school taxes instead of the 3% cap on homesteads. The tax rate itself is the same; the difference is the value it’s applied to.',
+    a: 'Usually, yes. A second home can’t get the homestead exemption, which for 2027 takes up to $150,000 off a main home’s value for non-school taxes, and its assessed value can rise up to 5% a year for non-school taxes (10% before 2027) instead of the 3% cap on homesteads. The tax rate itself is the same; the difference is the value it’s applied to.',
   },
   {
     q: 'Can I rent my Brevard County second home when I’m not using it?',
@@ -109,16 +109,17 @@ export default function SecondHomePage() {
 
       <GuideSection title="How Florida taxes a second home">
         <p>
-          Florida&rsquo;s homestead exemption, up to $50,000 off the assessed value, and the 3% Save Our Homes cap only
+          Florida&rsquo;s homestead exemption (up to $150,000 off for non-school taxes in 2027) and the 3% Save Our Homes cap only
           apply to your permanent residence. A second home pays the same tax rate, but on its full assessed value, and
-          that value can rise up to 10% a year for non-school taxes. The rate depends on the city and taxing districts;
+          that value can rise up to 5% a year for non-school taxes, down from 10% before 2027. The rate depends on the city and taxing districts;
           the Brevard County Property Appraiser shows the exact rate for any address. Bills come out in November, with a 4% discount for paying that month,
           and are due by March 31. Our{' '}
           <Link href="/property-taxes" style={{ color: 'inherit' }}>property taxes guide</Link> has the details.
         </p>
         <p>
           Florida has no state income tax, which is why many second-home owners eventually make the move and claim the
-          homestead exemption here.
+          homestead exemption here. New residents start at about $50,000 and qualify for the larger amount after four
+          years.
         </p>
       </GuideSection>
 

@@ -110,7 +110,8 @@ export default function CostOfLivingPage() {
             <strong>No state income tax</strong> on wages, pensions, Social Security or investment income.
           </li>
           <li>
-            <strong>The homestead exemption</strong> takes up to $50,000 off a primary home&rsquo;s taxable value, and
+            <strong>The homestead exemption</strong> takes up to $150,000 off a primary home&rsquo;s taxable value for
+            non-school taxes in 2027 and $250,000 in 2028 (about $50,000 for the first four years if you&rsquo;re new to Florida), and
             Save Our Homes caps yearly increases in its assessed value at 3%.
           </li>
           <li>

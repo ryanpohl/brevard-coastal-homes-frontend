@@ -40,15 +40,35 @@ import { withSocialPreview } from '@/lib/socialPreview';
  *     estimates, for the illustrative effective tax rate / median bill —
  *     used instead of the two realtor blogs' figures since it's the only
  *     one of the bunch citing a checkable underlying dataset
+ *
+ * 2026-12-27: Amendment 3 (passed Nov 3, 2026, effective Jan 1, 2027).
+ * Sources: Hillsborough County Tax Collector (hillstaxfl.gov/property-tax-
+ * reform: amounts, 5% cap, no reapplying, school taxes unchanged) and the
+ * Volusia County Property Appraiser's Amendment 3 FAQ (new-resident rule and
+ * the December 31, 2026 cutoff). Recheck after the 2027 legislative session.
  */
 export const metadata = withSocialPreview({
-  title: 'Property Taxes & Homestead Exemption in Brevard County, FL | Brevard Coastal Homes',
+  title: 'Brevard County, FL Property Taxes & the 2027 Homestead Exemption | Brevard Coastal Homes',
   description:
-    'A 2026 guide to Brevard County property taxes and the Florida homestead exemption — how much it saves, the Save Our Homes cap, portability, and how to file by March 1.',
+    'Brevard County property taxes and the Florida homestead exemption: $150,000 in 2027 and $250,000 in 2028 on non-school taxes, the rule for new residents, the Save Our Homes cap, due dates and how to file by March 1.',
   alternates: { canonical: '/property-taxes' },
 });
 
+const HOMESTEAD_YEARS = [
+  ['2026', 'Up to $50,000', '$25,000'],
+  ['2027', 'Up to $150,000', '$25,000'],
+  ['2028', 'Up to $250,000', '$25,000'],
+];
+
 const FAQ_ITEMS = [
+  {
+    q: 'What is changing with Florida’s homestead exemption in 2027?',
+    a: 'Florida voters approved Amendment 3 in November 2026. The homestead exemption on non-school property taxes rises from up to $50,000 to up to $150,000 for 2027 and up to $250,000 for 2028, then adjusts for inflation. The school-tax exemption stays at $25,000. The yearly cap on assessment increases for second homes, rentals and other non-homestead property drops from 10% to 5% on non-school taxes. The first tax bills to show it go out in November 2027, and homeowners who already have the exemption don’t need to reapply.',
+  },
+  {
+    q: 'Do new Florida residents get the $150,000 homestead exemption?',
+    a: 'Not right away. People who become permanent Florida residents on or after January 1, 2027 start at about $50,000 and get the larger exemption after keeping a Florida homestead for four years. People who were permanent Florida residents by December 31, 2026 don’t have that wait, even if they buy their first home here later. The Brevard County Property Appraiser decides who qualifies, so confirm your own case there.',
+  },
   // 2026-12-15: Bing's AI Performance report showed /property-taxes is the
   // site's most-cited page in Bing/Copilot answers (71 of 393 citations), so
   // these three answer the most common Brevard property tax questions
@@ -67,7 +87,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'How much does the Florida homestead exemption actually save me?',
-    a: "It removes up to $50,000 from your home's taxable value: the first $25,000 applies to every taxing authority, including school taxes, and a second $25,000 applies only to assessed value between $50,000 and $75,000, and only to non-school taxes. The dollar savings depends on your local millage rate, but it's a meaningful cut on top of the Save Our Homes cap protecting you from future assessment spikes.",
+    a: "For 2027 it removes up to $150,000 from your home's taxable value for county, city and other non-school taxes, and $25,000 for school taxes. In 2028 the non-school amount rises to $250,000. New Florida residents start at about $50,000. The dollar savings depends on your local millage rate, and it comes on top of the Save Our Homes cap, which limits how fast your assessed value can rise.",
   },
   {
     q: "What's the filing deadline, and can I file online?",
@@ -99,8 +119,8 @@ export default function PropertyTaxesPage() {
         and how it protects you over time.
       </p>
       <p style={{ fontSize: 13, lineHeight: 1.6, color: 'var(--color-muted)', marginBottom: 36 }}>
-        Figures below are current as of 2026 and sourced from the Brevard County Property Appraiser and the Florida
-        Department of Revenue, but exemption amounts, caps, and deadlines can change. This page is general
+        Updated December 2026 with the changes that start January 1, 2027. Figures come from Florida county property tax
+        offices and the Florida Department of Revenue, but exemption amounts, caps, and deadlines can change. This page is general
         information, not tax or legal advice — confirm your specific numbers with BCPAO or a tax professional.
       </p>
 
@@ -122,17 +142,43 @@ export default function PropertyTaxesPage() {
       <GuideSection title="The Florida homestead exemption">
         <p>
           If you own a home in Florida and it&apos;s your permanent residence as of January 1 of the tax year, you can
-          apply for the homestead exemption. It removes up to $50,000 from your taxable value in two parts:
+          apply for the homestead exemption. Florida voters approved a larger exemption (Amendment 3) in November
+          2026. For most homesteads it now works like this:
         </p>
-        <ul style={{ paddingLeft: 20, lineHeight: 1.8, color: 'var(--color-muted-dark)' }}>
-          <li>
-            <strong>The first $25,000</strong> applies to every taxing authority, including school district taxes.
-          </li>
-          <li>
-            <strong>An additional exemption up to $25,000</strong> applies only to the portion of your assessed value
-            between $50,000 and $75,000, and excludes school taxes.
-          </li>
-        </ul>
+        <div style={{ overflowX: 'auto' }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 15 }}>
+            <thead>
+              <tr style={{ textAlign: 'left', borderBottom: '2px solid var(--color-border-light)' }}>
+                <th style={{ padding: '8px 10px 8px 0' }}>Tax year</th>
+                <th style={{ padding: '8px 10px 8px 0' }}>Off non-school taxes</th>
+                <th style={{ padding: '8px 0' }}>Off school taxes</th>
+              </tr>
+            </thead>
+            <tbody>
+              {HOMESTEAD_YEARS.map(([year, other, school]) => (
+                <tr key={year} style={{ borderBottom: '1px solid var(--color-border-light)' }}>
+                  <td style={{ padding: '8px 10px 8px 0', fontWeight: 600 }}>{year}</td>
+                  <td style={{ padding: '8px 10px 8px 0' }}>{other}</td>
+                  <td style={{ padding: '8px 0' }}>{school}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          These amounts come off your home&apos;s taxable value, not off the bill itself. After 2028 the larger
+          exemption adjusts for inflation. If you already have a homestead exemption, you don&apos;t need to reapply.
+        </p>
+        <p>
+          <strong>New to Florida?</strong> If you become a permanent resident on or after January 1, 2027, you start
+          at about $50,000 and get the larger exemption after keeping a Florida homestead for four years. If you were a
+          permanent Florida resident by December 31, 2026, that wait doesn&apos;t apply. Confirm your own case with
+          the{' '}
+          <a href="https://www.bcpao.us/" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit' }}>
+            Brevard County Property Appraiser
+          </a>
+          , since the state may still add details.
+        </p>
         <p>
           You must file with BCPAO by March 1 of the year you want the exemption applied — buy in 2026, and you&apos;d
           file by March 1, 2027 for that tax year (the year you close, you&apos;re taxed as the prior owner&apos;s
@@ -145,8 +191,8 @@ export default function PropertyTaxesPage() {
         <p>
           Once you have homestead status, Florida&apos;s &ldquo;Save Our Homes&rdquo; rule caps how much your assessed
           value can rise each year: the lower of 3%, or the change in the Consumer Price Index. For 2026, that cap
-          works out to 2.7%. Non-homesteaded property (second homes, rentals, land) has a separate, higher cap of
-          10% per year; see our{' '}
+          works out to 2.7%. Non-homesteaded property (second homes, rentals, land) has a separate cap on
+          non-school taxes: 10% a year through 2026, and 5% a year starting in 2027. See our{' '}
           <Link href="/buying-a-second-home-in-brevard" style={{ color: 'inherit' }}>
             second home guide
           </Link>

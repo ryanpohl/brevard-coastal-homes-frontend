@@ -333,7 +333,8 @@ export default async function MovingToBrevardPage() {
         <p>
           It&apos;s also worth registering to vote and updating your driver&apos;s license address early: both are
           commonly used as proof of permanent residency when you file for the homestead exemption (by March 1), which
-          can save you real money on property taxes. See our{' '}
+          can save you real money on property taxes. If you become a resident on or after January 1, 2027, you start with
+          a smaller exemption (about $50,000) for the first four years. See our{' '}
           <Link href="/property-taxes" style={{ color: 'inherit' }}>
             property taxes &amp; homestead exemption guide
           </Link>{' '}
