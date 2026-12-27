@@ -76,8 +76,8 @@ const AREAS = [
     name: 'South Merritt Island',
     lead: (
       <>
-        The quieter, residential south end between the Indian and Banana Rivers, with riverfront homes, larger lots and
-        some of the island’s highest prices. See the{' '}
+        The quieter, residential south end between the Indian and Banana Rivers, with riverfront homes along
+        South Tropical Trail and Banana River Drive, larger lots and some of the island’s highest prices. See the{' '}
         <Link href="/neighborhoods/south-merritt-island">South Merritt Island page</Link> for what’s for sale.
       </>
     ),
@@ -99,14 +99,17 @@ const PICKS = [
   ['Best for pool homes, with canal-front options', 'Villa de Palmas and Sykes Cove', 'canals', 'Single-family pool homes, with canal-front homes in the Sykes Cove section off Sykes Creek.'],
   ['Best for new construction near KSC', 'Island Forest Preserve and Egrets Landing', 'north', 'Homes built since 2018 (Island Forest Preserve since 2023), at the north end of the island, the closest to Kennedy Space Center.'],
   ['Best for larger lots in the north', 'Indian Bay Estates', 'north', 'Homes from the 1980s and 1990s on lots of about a third of an acre, with an HOA.'],
-  ['Best riverfront and big lots', 'South Merritt Island', 'south', 'Riverfront homes along Banana River Drive and historic Georgiana, the island’s priciest area, on larger lots.'],
-  ['Best for the most home for the money', 'Central Merritt Island', 'central', 'Established inland streets where many homes sell for under $400K, close to shopping.'],
+  // 2026-12-27: the course was renamed from The Savannahs (golf listings and
+  // 2026 MLS remarks agree).
+  ['Best golf community', 'The Savannahs', 'north', 'Homes built mostly from 1990 to 2003, with an HOA, around the 18-hole public Space Coast Golf Club (formerly The Savannahs golf course).'],
+  ['Best riverfront and big lots', 'South Merritt Island', 'south', 'Riverfront homes along South Tropical Trail, Banana River Drive and historic Georgiana, the island’s priciest area, on larger lots.'],
+  ['Best for the most home for the money', 'Hampton Homes and central Merritt Island', 'central', 'Established inland streets where many homes sell for under $400K, close to shopping. Hampton Homes, built mostly in the 1960s with no HOA, has some of the lowest prices on the island.'],
 ];
 
 const FAQ_ITEMS = [
   {
     q: 'What are the best neighborhoods in Merritt Island, FL?',
-    a: 'It depends on what you want. For boating, Diana Shores has canal-front homes off the Banana River, Catalina Isle Estates is the lower-priced canal option off Sykes Creek, and Villa de Palmas and Sykes Cove have canal pool homes. For new construction close to Kennedy Space Center, look at Island Forest Preserve and Egrets Landing on the north end. For riverfront homes and larger lots, South Merritt Island. The tables on this page show current prices for each, live from the MLS.',
+    a: 'It depends on what you want. For boating, Diana Shores has canal-front homes off the Banana River, Catalina Isle Estates is the lower-priced canal option off Sykes Creek, and Villa de Palmas and Sykes Cove have canal pool homes. For new construction close to Kennedy Space Center, look at Island Forest Preserve and Egrets Landing on the north end, and for golf, The Savannahs. For riverfront homes and larger lots, South Merritt Island along South Tropical Trail and Banana River Drive. For the lowest prices, Hampton Homes and other inland streets in the middle of the island. The tables on this page show current prices for each, live from the MLS.',
   },
   {
     q: 'Where are the canal homes on Merritt Island?',
