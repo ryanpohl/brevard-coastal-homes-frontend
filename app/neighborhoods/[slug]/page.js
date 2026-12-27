@@ -1717,6 +1717,32 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
   // Community "at a Glance" boxes (2026-11-27), one entry per page; the
   // top half renders above the listings, the details half below them.
   const GLANCE_PROPS = {
+    // Modern Duran (2026-12-27): averaged about 10th on Google. hideHoaRange:
+    // the homesite and homes list dues on different schedules.
+    'modern-duran': {
+      name: 'Modern Duran',
+      hideHoaRange: true,
+      filter: listingsFilterParams,
+      asOf: snapshotUpdated,
+      types: [
+        { type: 'Home', one: 'home', many: 'homes' },
+        { type: 'Land', one: 'homesite', many: 'homesites' },
+      ],
+      facts: [
+        <>
+          A private, gated cul-de-sac of 19 modern homesites on the third fairway of Duran Golf Club in Viera (Melbourne,
+          FL 32940). HOA dues run about $1,900 a quarter (about $633 a month), including lawn care and irrigation.
+        </>,
+        <>
+          <strong>Homes:</strong> designed by architect Phil Kean, AIA, and built by &Eacute;lan Builders. Homes sold since
+          April 2025 had about 2,850&ndash;3,480 sq ft and four or five bedrooms.
+        </>,
+        <>
+          <strong>Homesites:</strong> a homesite&rsquo;s price doesn&rsquo;t include the home. &Eacute;lan is the exclusive
+          builder, and you need a building agreement with them to buy one.
+        </>,
+      ],
+    },
     // Bridgewater at Viera (2026-12-27): same work as Heritage Isle below.
     'bridgewater-at-viera': {
       name: 'Bridgewater at Viera',
