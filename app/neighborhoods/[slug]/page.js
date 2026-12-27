@@ -1717,6 +1717,33 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
   // Community "at a Glance" boxes (2026-11-27), one entry per page; the
   // top half renders above the listings, the details half below them.
   const GLANCE_PROPS = {
+    // Bridgewater at Viera (2026-12-27): same work as Heritage Isle below.
+    'bridgewater-at-viera': {
+      name: 'Bridgewater at Viera',
+      hideHoaRange: true,
+      filter: listingsFilterParams,
+      asOf: snapshotUpdated,
+      types: [{ type: 'Home', one: 'home', many: 'homes' }],
+      facts: [
+        <>
+          A gated 55+ community of about 870 Lennar homes in Viera West (Melbourne, FL 32940), built 2017&ndash;2023 and
+          now complete, so every home for sale is a resale. HOA dues run about $490&ndash;$550 a month for most homes.
+        </>,
+        <>
+          <strong>Three home types:</strong> Villas (about 1,560&ndash;1,920 sq ft), Grand Villas (about
+          1,820&ndash;2,400 sq ft) and Classic homes (about 2,430 to more than 2,700 sq ft).
+        </>,
+        <>
+          <strong>Amenities:</strong> a 23,000-square-foot clubhouse with a fitness center, theater and caf&eacute;, a
+          resort-style pool, and courts for tennis, pickleball and bocce.
+        </>,
+        <>
+          <strong>Compare:</strong> Viera West&rsquo;s other gated 55+ communities are{' '}
+          <Link href="/neighborhoods/heritage-isle">Heritage Isle</Link>, with lower starting prices, and{' '}
+          <Link href="/neighborhoods/del-webb-viera">Del Webb at Viera</Link>, with new and resale homes.
+        </>,
+      ],
+    },
     // Heritage Isle (2026-12-27): on Google's page 2 with buyers searching
     // for homes there; the page had no prices or fees by home type. Sources
     // are in its COMMUNITY_SEO entry. hideHoaRange: some MLS dues are
