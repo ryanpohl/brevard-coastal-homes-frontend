@@ -11,7 +11,7 @@ import {
   TORTOISE_ISLAND_SUBDIVISION_NAMES,
   SUMMER_LAKES_SUBDIVISION_NAMES,
   LANSING_ISLAND_LISTINGS_FILTER,
-  SUNTREE_SUBDIVISION_NAMES,
+  SUNTREE_LISTINGS_FILTER,
   formatPrice,
 } from '@/lib/constants';
 import Faq from '@/components/Faq';
@@ -49,7 +49,7 @@ function getListingsFilterParams(slug) {
   if (slug === 'tortoise-island') return { subdivision: TORTOISE_ISLAND_SUBDIVISION_NAMES.join(',') };
   if (slug === 'summer-lakes') return { subdivision: SUMMER_LAKES_SUBDIVISION_NAMES.join(',') };
   if (slug === 'lansing-island') return LANSING_ISLAND_LISTINGS_FILTER;
-  if (slug === 'suntree') return { subdivision: SUNTREE_SUBDIVISION_NAMES.join(',') };
+  if (slug === 'suntree') return SUNTREE_LISTINGS_FILTER;
   if (slug === 'aripeka') return ARIPEKA_LISTINGS_FILTER;
   return { neighborhood: slug };
 }
