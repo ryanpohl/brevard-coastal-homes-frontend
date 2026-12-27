@@ -5,6 +5,7 @@ import MoreGuides from '@/components/MoreGuides';
 import { TownNeighborhoodsCompared } from '@/components/MerrittIslandNeighborhoods';
 import { ContactBarMessage } from '@/components/MobileContactBar';
 import { withSocialPreview } from '@/lib/socialPreview';
+import { allListings } from '@/components/CondosAtAGlance';
 
 /**
  * "Best Neighborhoods in Cocoa Beach" (2026-12-10, per Ryan; held until the
@@ -21,14 +22,30 @@ export const revalidate = 3600;
 export const metadata = withSocialPreview({
   title: 'Best Neighborhoods in Cocoa Beach, FL (2026): Canal Homes, Beach Streets & Prices',
   description:
-    'The best neighborhoods in Cocoa Beach, Florida, with live MLS prices: canal-front Cocoa Isles, River Isles and Snug Harbor Estates, walk-to-the-beach streets at the north and south ends, and Cape Royal, with schools for each.',
+    'The best neighborhoods in Cocoa Beach, Florida, with live MLS prices: canal-front Cocoa Isles, River Isles and Snug Harbor Estates, walkable Downtown, beach streets at the north and south ends, and Cape Royal, with schools for each.',
   alternates: { canonical: '/best-neighborhoods-cocoa-beach' },
 });
 
 const CB = { city: 'cocoa-beach', propertyType: 'Home' };
 const m = (name, like, href, extra = {}) => ({ key: like, name, href, filter: { ...CB, subdivisionLike: like, ...extra } });
 
+// Downtown (2026-12-27, per Ryan: Google's AI answer names "The Original
+// Plat/Downtown" as a top pick). The original "Cocoa Beach" plat and its
+// additions, within about half a mile of Minutemen Causeway; the east edge
+// leaves out the few oceanfront houses, which sell for several times more.
+const DOWNTOWN_BOX = { latMin: 28.311, latMax: 28.3262, lngMax: -80.6086 };
+
 const AREAS = [
+  {
+    key: 'downtown',
+    name: 'Downtown Cocoa Beach',
+    lead: 'The streets around Minutemen Causeway, where you can walk to shops, restaurants and the beach: mostly 1950s and 1960s homes on the city’s original streets, plus newer townhomes and small communities just to the south.',
+    list: [
+      { key: 'downtown', name: 'Downtown (original streets)', filter: { ...CB, subdivisionLike: 'Cocoa Beach', ...DOWNTOWN_BOX } },
+      m('Del Real townhomes', 'Del Real'),
+      m('Enclave at 3 Hundred', 'Enclave at 3 Hundred'),
+    ],
+  },
   {
     key: 'canals',
     name: 'Canal neighborhoods in central Cocoa Beach',
@@ -79,6 +96,7 @@ const AREAS = [
 const PICKS = [
   ['Best for boaters', 'River Isles', 'canals', 'Every home sold here in the past two years was on the water: 1960s homes on canals off the Banana River.'],
   ['Most choices', 'Cocoa Isles', 'canals', 'The busiest neighborhood in Cocoa Beach, with about 45 home sales in two years, roughly half of them on a canal.'],
+  ['Best for walking to shops and restaurants', 'Downtown', 'downtown', 'Mostly 1950s and 1960s homes on the streets around Minutemen Causeway, a few blocks from the beach.'],
   ['Best high-end waterfront', 'Cape Royal', 'premium', 'Homes on the Banana River and its canals, all on the water, with some of the highest prices in Cocoa Beach.'],
   ['Best larger canal homes', 'Snug Harbor Estates and West Point', 'premium', 'Bigger homes (about 2,400–2,500 sq ft is typical), most on the water, at the south end.'],
   ['Best by the golf course', 'Cocoa Isles Country Club', 'premium', 'Next to the Cocoa Beach Country Club, the city’s golf course on the river.'],
@@ -89,7 +107,7 @@ const PICKS = [
 const FAQ_ITEMS = [
   {
     q: 'What are the best neighborhoods in Cocoa Beach, FL?',
-    a: 'It depends on what you want. For a boat dock, River Isles, Yacht Haven and Surfside are almost all on canals, and Cocoa Isles has the most homes to choose from. For the highest-end waterfront, Cape Royal, Snug Harbor Estates and West Point. To walk to the beach for less, Cocoa Ocean Beach at the north end and Cleggmoor at the south end. For newer homes near the beach, Crescent Beach at the south end. The tables on this page show current prices for each, live from the MLS.',
+    a: 'It depends on what you want. For a boat dock, River Isles, Yacht Haven and Surfside are almost all on canals, and Cocoa Isles has the most homes to choose from. For the highest-end waterfront, Cape Royal, Snug Harbor Estates and West Point. To walk to shops and restaurants, Downtown, around Minutemen Causeway. To walk to the beach for less, Cocoa Ocean Beach at the north end and Cleggmoor at the south end. For newer homes near the beach, Crescent Beach at the south end. The tables on this page show current prices for each, live from the MLS.',
   },
   {
     q: 'Where are the canal homes in Cocoa Beach?',
@@ -109,6 +127,32 @@ const FAQ_ITEMS = [
   },
 ];
 
+// "Do Cocoa Beach neighborhoods have HOAs?" from the past year's sales
+// (2026-12-27, per Ryan). A blank MLS fee isn't proof there's no HOA, so the
+// answer says how many listed one and to confirm.
+// The numbers drop out, but the answer stays, when the sales can't be read
+// (requests can time out during a busy build) or HOAs stop being rare.
+async function hoaFaq() {
+  const query = { ...CB, status: 'Sold', closedWithinDays: 365 };
+  const sold = await allListings(query)
+    .catch(() => allListings(query))
+    .catch((err) => {
+      console.error('Cocoa Beach HOA answer: sales request failed:', err?.message);
+      return [];
+    });
+  const withFee = sold.filter((l) => l.assocFee > 0 || l.assocFee2 > 0).length;
+  const numbers =
+    sold.length >= 20 && withFee / sold.length <= 0.15
+      ? `Of the ${sold.length} single-family homes sold in Cocoa Beach in the past 12 months, ${withFee === 0 ? 'none' : `only ${withFee}`} listed an HOA fee in the Space Coast MLS. `
+      : '';
+  return {
+    q: 'Do Cocoa Beach neighborhoods have HOAs?',
+    a:
+      `Most single-family neighborhoods don’t. ${numbers}` +
+      'The exceptions are mostly small communities such as Enclave at 3 Hundred, River Falls Estates and Bayview Park. Condos are different: expect a monthly fee. Confirm the fee and any deed restrictions on the specific home before you buy.',
+  };
+}
+
 // One area at a time, so the MLS requests don't time out (see Melbourne's page).
 async function AreaTables({ asOf }) {
   const out = [];
@@ -122,7 +166,9 @@ async function AreaTables({ asOf }) {
   return out;
 }
 
-export default function BestNeighborhoodsCocoaBeachPage() {
+export default async function BestNeighborhoodsCocoaBeachPage() {
+  const hoaItem = await hoaFaq();
+  const faqItems = [FAQ_ITEMS[0], hoaItem, ...FAQ_ITEMS.slice(1)];
   const asOf = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' });
   return (
     <div className="container" style={{ padding: '32px clamp(16px, 4vw, 56px) 64px', maxWidth: 900 }}>
@@ -158,7 +204,7 @@ export default function BestNeighborhoodsCocoaBeachPage() {
         Call or text Ryan Pohl at <a href="tel:+13213507661">321-350-7661</a>.
       </p>
 
-      <Faq items={FAQ_ITEMS} />
+      <Faq items={faqItems} />
       <div style={{ marginTop: 32 }}>
         <RelocationGuidePromo townSlug="cocoa-beach" />
       </div>
