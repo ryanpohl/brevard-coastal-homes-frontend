@@ -27,6 +27,7 @@ import {
 } from '@/lib/constants';
 import { getMarketSnapshot } from '@/lib/marketSnapshot';
 import { waterfrontPriceLine } from '@/lib/waterfrontFaq';
+import { condoFeeFaq } from '@/lib/condoFeeFaq';
 import { buildingsFromListings, exampleText, neighborhoodsFromListings, priceSpreadExamples, rentalPhrase } from '@/lib/listingExamples';
 import { getCityMarketReport, showsMarketReport } from '@/lib/cityMarketReport';
 import CityMarketReport from '@/components/CityMarketReport';
@@ -1045,6 +1046,13 @@ export default async function CityListingsPage({ params, searchParams: searchPar
       });
     }
   }
+  // Typical HOA fees and reserves on the condo pages (2026-12-27, per Ryan);
+  // takes the place of the town's written HOA answer there.
+  const feeItem =
+    propertySlug === 'condos-for-sale' || comparisonOceanfront
+      ? await condoFeeFaq({ cityName: city.name, params: cityListingsQueryParams(citySlug), oceanfront: comparisonOceanfront, asOf })
+      : null;
+  if (feeItem) liveTypeFaq.push(feeItem);
   // The town's own name ("Indian Harbour Beach Sec 3") isn't a neighborhood.
   const homeNeighborhoods = neighborhoodsFromListings(homeListings)
     .filter((n) => n.name.toLowerCase() !== city.name.toLowerCase())
@@ -1113,7 +1121,9 @@ export default async function CityListingsPage({ params, searchParams: searchPar
       a: `As of ${VA_CONDO_LIST_DATE}, the VA's official Condo Report lists ${vaNames.length} approved condominiums in ${city.name}: ${vaNames.slice(0, -1).join(', ')} and ${vaNames[vaNames.length - 1]}. A VA loan can only be used in a building on that list, and projects can drop off it, so have your lender confirm the building's current status before you make an offer. Every condo for sale in these buildings is on our VA-approved condos page: brevardcoastalhomes.com/${citySlug}/va-approved-condos.`,
     });
   }
-  const writtenFaq = (listingsFaqItems || []).filter((it) => !COVERED_BY_LIVING.includes(it.q));
+  const writtenFaq = (listingsFaqItems || []).filter(
+    (it) => !COVERED_BY_LIVING.includes(it.q) && !(feeItem && it.q.startsWith('Are there HOA fees'))
+  );
   const faqItems =
     writtenFaq.length || liveSoldFaq.length || liveTypeFaq.length ? [...liveTypeFaq, ...liveSoldFaq, ...writtenFaq] : null;
   const pageTitle = isOceanfrontCombined

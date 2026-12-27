@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 /**
  * Collapsed, tap-to-open FAQ accordion (2026-09-24, per Ryan: "Add a
  * collapsed FAQ at the bottom, below the listings. Show 4-5 questions that
@@ -46,7 +48,17 @@ export default function Faq({ items, heading = 'Frequently Asked Questions', sch
             {items.map((item, i) => (
               <details key={i} className="faq-item">
                 <summary>{item.q}</summary>
-                <p>{item.a}</p>
+                <p>
+                  {item.a}
+                  {item.link && (
+                    <>
+                      {' '}
+                      <Link href={item.link.href} style={{ textDecoration: 'underline' }}>
+                        {item.link.label}
+                      </Link>
+                    </>
+                  )}
+                </p>
               </details>
             ))}
           </div>
