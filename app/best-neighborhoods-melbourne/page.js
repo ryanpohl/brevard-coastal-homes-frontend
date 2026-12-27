@@ -3,6 +3,8 @@ import Faq from '@/components/Faq';
 import RelocationGuidePromo from '@/components/RelocationGuidePromo';
 import MoreGuides from '@/components/MoreGuides';
 import { TownNeighborhoodsCompared } from '@/components/MerrittIslandNeighborhoods';
+import { allListings } from '@/components/CondosAtAGlance';
+import { medianOf } from '@/lib/median';
 import { ContactBarMessage } from '@/components/MobileContactBar';
 import { neighborhoodListingsFilter } from '@/lib/neighborhoodFilters';
 import { withSocialPreview } from '@/lib/socialPreview';
@@ -16,19 +18,44 @@ import { withSocialPreview } from '@/lib/socialPreview';
  * by the numbers (price, lot size, year built) plus facts already on the
  * site (Suntree Country Club; downtown and Eau Gallie from the relocation
  * guide). Tables are live.
+ *
+ * 2026-12-27 (per Ryan): picks, tables and the first answer now lead with whole
+ * areas (Suntree and Baytree, Downtown, Eau Gallie, West and South Melbourne),
+ * the way Google's AI answer does, with live medians, and point to Viera and
+ * the beach towns next door.
  */
 export const revalidate = 3600;
 
 export const metadata = withSocialPreview({
   title: 'Best Neighborhoods in Melbourne, FL (2026): Areas, Prices & Who Each Suits',
   description:
-    'The best neighborhoods in Melbourne, Florida, area by area with live MLS prices: Downtown, Eau Gallie, Wickham Road, Lake Washington, Suntree, West Melbourne and South Melbourne.',
+    'The best neighborhoods in Melbourne, Florida, area by area with live MLS prices: Suntree and Baytree, Downtown, the Eau Gallie Arts District, West Melbourne, South Melbourne and Lake Washington.',
   alternates: { canonical: '/best-neighborhoods-melbourne' },
 });
 
 const m = (name, like) => ({ key: like, name, filter: { city: 'melbourne', propertyType: 'Home', subdivisionLike: like } });
 
 const AREAS = [
+  {
+    key: 'suntree',
+    name: 'Suntree and Baytree',
+    lead: (
+      <>
+        A large, established master-planned community along North Wickham Road between Melbourne and Viera, centered on
+        Suntree Country Club, with Viera’s shops a few minutes north. Baytree, close by, is a guard-gated golf
+        community of about 650 homes. See the <Link href="/neighborhoods/suntree">Suntree</Link> and{' '}
+        <Link href="/neighborhoods/baytree">Baytree</Link> pages for what’s for sale.
+      </>
+    ),
+    list: [
+      { key: 'suntree', name: 'Suntree (all)', href: '/neighborhoods/suntree', filter: { ...neighborhoodListingsFilter('suntree'), propertyType: 'Home' } },
+      { key: 'baytree', name: 'Baytree', href: '/neighborhoods/baytree', filter: { ...neighborhoodListingsFilter('baytree'), propertyType: 'Home' } },
+      m('Spanish Wells', 'Spanish Wells'),
+      m('Summer Brook', 'Summer Brook'),
+      m('Live Oak', 'Live Oak'),
+      m('Holiday Springs', 'Holiday Springs'),
+    ],
+  },
   {
     key: 'downtown',
     name: 'Historic Downtown Melbourne & Florida Tech',
@@ -42,10 +69,16 @@ const AREAS = [
     list: [m('Rivermont Estates', 'Rivermont Estates'), m('Loveridge Heights', 'Loveridge Heights'), m('Bowe Gardens', 'Bowe Gardens'), m('Ixora Park', 'Ixora Park'), m('Cresthaven', 'Cresthaven'), m('Sherwood Park', 'Sherwood Park')],
   },
   {
-    key: 'wickham',
-    name: 'Wickham Road & north-central Melbourne',
-    lead: 'Family neighborhoods from the late 1980s and 1990s along Wickham Road and Post Road, close to shopping on Wickham Road and a short drive to I-95, the airport and the Eau Gallie Causeway to the beach.',
-    list: [m('Windover Farms', 'Windover Farms'), m('Veranda Place', 'Veranda Place'), m('Greystone', 'Greystone'), m('Post Road Cascades', 'Post Road Cascades'), m('Wickham Forest', 'Wickham Forest'), m('Kingsmill', 'Kingsmill'), m('Lansing Ridge', 'Lansing Ridge')],
+    key: 'west',
+    name: 'West Melbourne',
+    lead: 'The west side, toward I-95: newer subdivisions, including some of the area’s newest homes for the money, plus older neighborhoods with half-acre lots, close to shopping on US 192 and Palm Bay Road.',
+    list: [m('Green Leaf', 'Green Leaf'), m('Brandywine Estates', 'Brandywine Estates'), m('Carriage Gate', 'Carriage Gate'), m('Melbourne Village', 'Melbourne Village'), m('Crystal Lakes West', 'Crystal Lakes West'), m('Manchester Lakes', 'Manchester Lakes'), m('Westbrooke', 'Westbrooke')],
+  },
+  {
+    key: 'south',
+    name: 'South Melbourne',
+    lead: 'The south end toward Palm Bay, within about a mile and a half of Florida Tech: mostly 1980s–2000s subdivisions with HOAs, some of Melbourne’s lowest prices, and a few newer communities such as Laguna Village.',
+    list: [m('Laguna Village', 'Laguna Village'), m('Bel Aire Palms', 'Bel Aire Palms'), m('South Oaks', 'South Oaks'), m('Alamanda Key', 'Alamanda Key'), m('Pine Creek', 'Pine Creek')],
   },
   {
     key: 'lake-washington',
@@ -60,52 +93,24 @@ const AREAS = [
     list: [m('Woodshire Preserve', 'Woodshire Preserve'), m('Enclave at Lake Washington', 'Enclave at Lake Washington'), m('Indian River Groves and Gardens', 'Indian River Groves')],
   },
   {
-    key: 'suntree',
-    name: 'Suntree',
-    lead: (
-      <>
-        A large, established master-planned community along North Wickham Road between Melbourne and Viera, centered on
-        Suntree Country Club, with Viera’s shops a few minutes north. See the{' '}
-        <Link href="/neighborhoods/suntree">Suntree page</Link> for what’s for sale.
-      </>
-    ),
-    list: [
-      { key: 'suntree', name: 'Suntree (all)', href: '/neighborhoods/suntree', filter: { ...neighborhoodListingsFilter('suntree'), propertyType: 'Home' } },
-      m('Spanish Wells', 'Spanish Wells'),
-      m('Summer Brook', 'Summer Brook'),
-      m('Live Oak', 'Live Oak'),
-      m('Holiday Springs', 'Holiday Springs'),
-    ],
-  },
-  {
-    key: 'west',
-    name: 'West Melbourne',
-    lead: 'The west side, toward I-95: newer subdivisions, including some of the area’s newest homes for the money, plus older neighborhoods with half-acre lots, close to shopping on US 192 and Palm Bay Road.',
-    list: [m('Green Leaf', 'Green Leaf'), m('Brandywine Estates', 'Brandywine Estates'), m('Carriage Gate', 'Carriage Gate'), m('Melbourne Village', 'Melbourne Village'), m('Crystal Lakes West', 'Crystal Lakes West'), m('Manchester Lakes', 'Manchester Lakes'), m('Westbrooke', 'Westbrooke')],
-  },
-  {
-    key: 'south',
-    name: 'South Melbourne',
-    lead: 'The south end toward Palm Bay: mostly 1980s–2000s subdivisions with HOAs, some of Melbourne’s lowest prices, and a few newer communities such as Laguna Village.',
-    list: [m('Laguna Village', 'Laguna Village'), m('Bel Aire Palms', 'Bel Aire Palms'), m('South Oaks', 'South Oaks'), m('Alamanda Key', 'Alamanda Key'), m('Pine Creek', 'Pine Creek')],
+    key: 'wickham',
+    name: 'Wickham Road & north-central Melbourne',
+    lead: 'Family neighborhoods from the late 1980s and 1990s along Wickham Road and Post Road, close to shopping on Wickham Road and a short drive to I-95, the airport and the Eau Gallie Causeway to the beach.',
+    list: [m('Windover Farms', 'Windover Farms'), m('Veranda Place', 'Veranda Place'), m('Greystone', 'Greystone'), m('Post Road Cascades', 'Post Road Cascades'), m('Wickham Forest', 'Wickham Forest'), m('Kingsmill', 'Kingsmill'), m('Lansing Ridge', 'Lansing Ridge')],
   },
 ];
 
 const PICKS = [
-  ['Best for luxury homes on larger lots', 'Woodshire Preserve and the Enclave at Lake Washington', 'lake-washington', 'Melbourne’s highest median prices, in homes built since 2015, near Lake Washington.'],
-  ['Best established neighborhood with big lots', 'Windover Farms', 'wickham', 'One of Melbourne’s most-sold neighborhoods, with homes built from the late 1980s on, many on lots of more than half an acre.'],
-  ['Best for golf', 'Suntree', 'suntree', 'Built around Suntree Country Club, between Melbourne and Viera.'],
-  ['Best for new homes at a lower price', 'Green Leaf', 'west', 'New construction in West Melbourne, with a median price around $450K over the past two years.'],
-  ['Best for walking to restaurants and the river', 'Historic Downtown Melbourne and Eau Gallie', 'downtown', 'Older, character homes near the two downtown districts, most with no HOA.'],
-  ['Best for the most home for the money', 'Eau Gallie and South Melbourne', 'eau-gallie', 'Established neighborhoods where many homes sell for under $350K.'],
-  ['Best for a big, wooded lot', 'Melbourne Village', 'west', 'A small, separately incorporated town inside Melbourne, with homes on wooded lots of about half an acre.'],
+  ['Best established master-planned area', 'Suntree and Baytree', 'suntree', 'Suntree has mature trees, lakes, trails and two golf courses at Suntree Country Club, with everything from villas to golf-course homes. Baytree, close by, is guard-gated with its own golf course.'],
+  ['Best near downtown restaurants and nightlife', 'Historic Downtown Melbourne', 'downtown', 'Older neighborhoods within a mile or two of New Haven Avenue’s shops and restaurants, the river and Florida Tech, most with no HOA.'],
+  ['Best for arts and lower prices', 'Eau Gallie', 'eau-gallie', 'Established 1950s and 1960s streets around the Eau Gallie Arts District, where many homes sell for under $350K. Rivermont Estates and Loveridge Heights are less than a mile from the district.'],
+  ['Best for newer homes and shopping', 'West Melbourne', 'west', 'A separate city toward I-95 with shopping on US 192 and Palm Bay Road, new construction in Green Leaf, and older half-acre lots nearby in Melbourne Village.'],
+  ['Best near Florida Tech', 'South Melbourne', 'south', '1980s to 2000s subdivisions within about a mile and a half of Florida Tech, many priced under $350K, plus newer homes in Laguna Village.'],
+  ['Best for luxury homes on larger lots', 'Lake Washington', 'lake-washington', 'Woodshire Preserve and the Enclave at Lake Washington have Melbourne’s highest median prices, in homes built since 2015.'],
+  ['Best established neighborhood with big lots', 'Windover Farms', 'wickham', 'One of Melbourne’s most-sold neighborhoods, off Wickham Road, with many homes on more than half an acre.'],
 ];
 
 const FAQ_ITEMS = [
-  {
-    q: 'What are the best neighborhoods in Melbourne, FL?',
-    a: 'It depends on what you want. For luxury homes on larger lots, Woodshire Preserve and the Enclave at Lake Washington have Melbourne’s highest prices. Windover Farms is a popular established neighborhood with big lots off Wickham Road, Suntree is built around a country club, Green Leaf in West Melbourne has new homes at lower prices, and the neighborhoods near Historic Downtown Melbourne and the Eau Gallie Arts District are best for walking to restaurants and the river. The tables on this page show current prices for each, live from the MLS.',
-  },
   {
     q: 'What are the cheapest areas to buy a home in Melbourne, FL?',
     a: 'Eau Gallie and South Melbourne have many of the lowest-priced homes, in established neighborhoods built mostly from the 1950s to the 1990s, such as Bowe Gardens, Ixora Park, Sherwood Park and South Oaks. The tables on this page show each neighborhood’s median sale price over the past 12 months.',
@@ -124,6 +129,45 @@ const FAQ_ITEMS = [
   },
 ];
 
+// The first answer, with each area's median sale over the past year from the
+// same neighborhoods as its table. A price drops out if its sales can't be read.
+const PRICED_AREAS = ['suntree', 'downtown', 'eau-gallie', 'west', 'south'];
+async function bestFaq() {
+  const med = {};
+  for (const key of PRICED_AREAS) {
+    const area = AREAS.find((a) => a.key === key);
+    // Suntree's own row covers all of Suntree; the rest combine their rows.
+    const filter =
+      key === 'suntree'
+        ? area.list[0].filter
+        : { city: 'melbourne', propertyType: 'Home', subdivisionLike: area.list.map((n) => n.filter.subdivisionLike).join(',') };
+    // Two years, like the tables, so Suntree's slow request is shared with its
+    // row; then the past 12 months are picked out here.
+    const query = { ...filter, status: 'Sold', closedWithinDays: 730 };
+    let sold = [];
+    for (const wait of [0, 1000, 3000]) {
+      if (wait) await new Promise((r) => setTimeout(r, wait));
+      try {
+        sold = await allListings(query);
+        break;
+      } catch (err) {
+        if (wait === 3000) console.error(`Melbourne answer: ${area.name} request failed:`, err?.message);
+      }
+    }
+    const yearAgo = Date.now() - 365 * 864e5;
+    const prices = sold.filter((l) => l.closeDate && Date.parse(l.closeDate) >= yearAgo).map((l) => l.closePrice || l.price).filter((v) => v > 0);
+    med[key] = prices.length >= 5 ? ` (median about $${Math.round(medianOf(prices) / 1000)}K)` : '';
+  }
+  return {
+    q: 'What are the best neighborhoods in Melbourne, FL?',
+    a:
+      `It depends on what you want. Suntree${med.suntree} is the best-known established master-planned area, with golf, trails and mature trees, and Baytree close by is guard-gated. ` +
+      `Historic Downtown Melbourne${med.downtown} and the Eau Gallie Arts District${med['eau-gallie']} put you close to restaurants, nightlife and the river. ` +
+      `West Melbourne${med.west} has newer homes and shopping, and South Melbourne${med.south} is close to Florida Tech. For luxury homes on larger lots, look near Lake Washington. ` +
+      'Just outside Melbourne, Viera has the most new construction, and Indialantic and Melbourne Beach are across the causeways on the ocean. Medians are single-family homes sold in the past 12 months in the neighborhoods in our tables, from the Space Coast MLS.',
+  };
+}
+
 // One area at a time (2026-12-07): all seven tables at once sent about 70
 // MLS requests together and some timed out, leaving rows blank.
 async function AreaTables({ asOf }) {
@@ -138,7 +182,8 @@ async function AreaTables({ asOf }) {
   return out;
 }
 
-export default function BestNeighborhoodsMelbournePage() {
+export default async function BestNeighborhoodsMelbournePage() {
+  const faqItems = [await bestFaq(), ...FAQ_ITEMS];
   const asOf = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' });
   return (
     <div className="container" style={{ padding: '32px clamp(16px, 4vw, 56px) 64px', maxWidth: 900 }}>
@@ -160,6 +205,11 @@ export default function BestNeighborhoodsMelbournePage() {
             <strong>{label}:</strong> <a href={`#${area}`}>{name}</a>. {why}
           </li>
         ))}
+        <li style={{ marginBottom: 14, fontSize: 16.5, lineHeight: 1.6 }}>
+          <strong>Best just outside Melbourne:</strong> <Link href="/best-neighborhoods-viera">Viera</Link> for new
+          construction and 55+ communities, or <Link href="/best-neighborhoods-indialantic">Indialantic</Link> and{' '}
+          <Link href="/best-neighborhoods-melbourne-beach">Melbourne Beach</Link>, across the causeways, for the ocean.
+        </li>
       </ol>
 
       <p style={{ fontSize: 16, lineHeight: 1.6, marginBottom: 24 }}>
@@ -181,7 +231,7 @@ export default function BestNeighborhoodsMelbournePage() {
         neighborhood? Call or text Ryan Pohl at <a href="tel:+13213507661">321-350-7661</a>.
       </p>
 
-      <Faq items={FAQ_ITEMS} />
+      <Faq items={faqItems} />
       <div style={{ marginTop: 32 }}>
         <RelocationGuidePromo townSlug="melbourne" />
       </div>
