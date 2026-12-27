@@ -3551,6 +3551,39 @@ a.availability-btn {
   line-height: 1.5;
 }
 
+/* Floor plan prices (2026-12-27), components/AtlinCovePlans.js. Three short
+   columns, so it stays a table on phones. */
+.plan-prices {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-card);
+  border: 1px solid var(--color-border-warm);
+  font-size: 15px;
+}
+.plan-prices th,
+.plan-prices td {
+  text-align: left;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--color-border-warm);
+  vertical-align: top;
+}
+.plan-prices td {
+  white-space: nowrap;
+}
+.plan-prices thead th {
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-muted-dark);
+}
+.plan-prices tbody th {
+  font-weight: 700;
+  color: var(--color-ink-dark);
+}
+.plan-prices .aripeka-builders__specs {
+  font-weight: 400;
+}
+
 /* Phones: one card per builder instead of a wide table. */
 @media (max-width: 640px) {
   .aripeka-builders__table {
