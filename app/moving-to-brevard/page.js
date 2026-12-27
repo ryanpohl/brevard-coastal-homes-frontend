@@ -142,7 +142,7 @@ function buildFaq(rows) {
     },
     {
       q: 'What should I know about insurance and hurricanes before moving here?',
-      a: "Hurricane season runs June through November. Homeowners insurance covers wind damage but with a separate hurricane deductible, and flood is always a separate policy. Get insurance quotes during your inspection period, not after: it's one of the biggest ongoing costs here and varies a lot by home. Our hurricane insurance and flood insurance guides cover the details.",
+      a: "Hurricane season runs June through November. Homeowners insurance covers wind damage but with a separate hurricane deductible, and flood is always a separate policy. Get insurance quotes during your inspection period, not after: it's one of the biggest ongoing costs here and varies a lot by home. The barrier island and Merritt Island are usually told to evacuate first, so check any address on the state's Know Your Zone map. Our hurricane insurance and flood insurance guides cover the details.",
     },
   ];
 }
@@ -355,33 +355,53 @@ export default async function MovingToBrevardPage() {
         </p>
       </GuideSection>
 
-      <GuideSection title="A few practical things to know">
+      {/* 2026-12-27: was "A few practical things to know". Evacuation zones,
+          tax-bill assessments, the $225 fee (s. 320.072, F.S.) and roof age
+          (s. 627.7011, F.S.) added from county and state sources. */}
+      <GuideSection title="What catches people off guard">
         <ul style={{ paddingLeft: 20, lineHeight: 1.8 }}>
           <li>
-            <strong>Salt air is real:</strong> homes near the beach see faster wear on AC units, exterior finishes,
-            and metal fixtures — factor that into maintenance expectations.
+            <strong>Evacuation zones:</strong> the barrier island and Merritt Island are usually told to evacuate first
+            when a hurricane threatens, along with mobile homes and some low-lying mainland areas. The causeways can stay
+            closed afterward until the bridges are inspected, so plan on a delay getting home. Look up any address on the
+            state&rsquo;s{' '}
+            <a href="https://www.floridadisaster.org/knowyourzone/" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit' }}>
+              Know Your Zone map
+            </a>
+            .
           </li>
           <li>
-            <strong>Termite inspections still matter</strong> even on concrete block homes, since interior framing
-            and trim are often still wood.
+            <strong>Roof age and insurance:</strong> an older roof can raise the price or limit which companies will
+            insure the home. In Florida, an insurer can&rsquo;t turn a home down only for the roof&rsquo;s age if the roof
+            is under 15 years old. Ask the roof&rsquo;s age before you make an offer, and get insurance quotes early.
           </li>
           <li>
-            <strong>Condo and HOA rules vary a lot,</strong> from what the fees cover to rental minimums. See our{' '}
+            <strong>Extra charges on the tax bill:</strong> besides property tax and HOA dues, some neighborhoods,
+            including parts of Viera, have yearly district assessments. They&rsquo;re set amounts, not based on the
+            home&rsquo;s value, so ask for the current tax bill on any home you like.
+          </li>
+          <li>
+            <strong>Registering your car:</strong> Florida charges a one-time $225 fee, on top of the usual title and
+            registration costs, when you don&rsquo;t already have a Florida plate to transfer. There&rsquo;s an exemption
+            for some military members.
+          </li>
+          <li>
+            <strong>Salt air:</strong> homes near the beach see faster wear on AC units, exterior finishes and metal
+            fixtures.
+          </li>
+          <li>
+            <strong>Termites:</strong> inspections matter even on concrete block homes, since interior framing and trim
+            are often still wood.
+          </li>
+          <li>
+            <strong>Condo and HOA rules</strong> vary a lot, from what the fees cover to rental minimums. See our{' '}
             <Link href="/florida-condo-laws" style={{ color: 'inherit' }}>
               Florida condo laws guide
             </Link>{' '}
-            for the post-2022 inspection and reserve rules.
+            for the inspection and reserve rules.
           </li>
           <li>
-            <strong>Schools are zoned by address,</strong> not by city: Brevard Public Schools serves the whole county,
-            so check the specific home.
-          </li>
-          <li>
-            <strong>Budget for insurance early,</strong> not as an afterthought, and see our{' '}
-            <Link href="/down-payment-assistance" style={{ color: 'inherit' }}>
-              down payment assistance guide
-            </Link>{' '}
-            if financing is a factor.
+            <strong>Schools are zoned by address,</strong> not by city, so check the specific home.
           </li>
         </ul>
       </GuideSection>
