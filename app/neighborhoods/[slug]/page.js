@@ -32,7 +32,7 @@ import {
   SUMMER_LAKES_SUBDIVISION_NAMES,
   LANSING_ISLAND_LISTINGS_FILTER,
   SOUTH_MERRITT_ISLAND_LAT_MAX,
-  SUNTREE_SUBDIVISION_NAMES,
+  SUNTREE_LISTINGS_FILTER,
   NEIGHBORHOOD_AREA_GUIDE_CONTENT,
   NEIGHBORHOOD_LISTINGS_FAQ,
   buildItemListSchema,
@@ -1204,7 +1204,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
                 : slug === 'south-merritt-island'
                   ? { city: 'merritt-island', latMax: SOUTH_MERRITT_ISLAND_LAT_MAX }
                   : slug === 'suntree'
-                    ? { subdivision: SUNTREE_SUBDIVISION_NAMES.join(',') }
+                    ? SUNTREE_LISTINGS_FILTER
                     : slug === 'aripeka'
                       ? ARIPEKA_LISTINGS_FILTER
                       : { neighborhood: slug };
@@ -1273,13 +1273,32 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
     return parts.length ? ` · ${parts.join(', ')}` : '';
   })();
 
+  // Over one page of listings (Suntree), `total` also counts pending and
+  // recently sold homes, so ask for the active count alone (2026-12-27).
+  const activeTotal =
+    total && results.length < total
+      ? await api
+          .getListings({
+            ...listingsFilterParams,
+            propertyType: searchParams.propertyType ? searchParams.propertyType.split(',') : undefined,
+            priceMin: searchParams.priceMin,
+            priceMax: searchParams.priceMax,
+            beds: searchParams.beds,
+            baths: searchParams.baths,
+            waterfront: searchParams.waterfront,
+            pageSize: 1,
+          })
+          .then((d) => d.total || 0)
+          .catch(() => 0)
+      : 0;
+
   const glanceLine = (() => {
     if (!total) return null;
     const k = (n) => (n >= 1e6 ? `$${Number((n / 1e6).toFixed(2))}M` : `$${Math.round(n / 1000)}K`);
     // Some pages also show recent sales in the grid (Adelaide), so only
     // active listings count, and only when they all fit on this page.
     const active = results.filter((l) => l.status === 'Active');
-    if (results.length < total) return active.length === results.length ? { count: total, range: '' } : null;
+    if (results.length < total) return activeTotal ? { count: activeTotal, range: '' } : null;
     if (!active.length) return null;
     const prices = active.map((l) => l.price).filter((x) => typeof x === 'number' && x > 0).sort((a, b) => a - b);
     const range = prices.length >= 2 ? `${k(prices[0])}–${k(prices[prices.length - 1])}` : prices.length === 1 ? k(prices[0]) : '';
