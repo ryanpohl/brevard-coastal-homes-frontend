@@ -1,3 +1,4 @@
+import { medianOf } from '@/lib/median';
 import IntroMore from '@/components/IntroMore';
 import { buildingsFromListings, rentalPhrase } from '@/lib/listingExamples';
 import { notFound } from 'next/navigation';
@@ -506,7 +507,7 @@ function AdelaideAtAGlance({ snapshot, asOf, mode = 'top' }) {
   const lots = snapshot.byType?.Land;
   const hoa = snapshot.hoaByType?.Home;
   const list = snapshot.homesForSale || [];
-  const median = list.length ? [...list].sort((a, b) => a.price - b.price)[Math.floor((list.length - 1) / 2)].price : null;
+  const median = medianOf(list.map((l) => l.price));
   return (
     <section className="hibc-prices" aria-labelledby="adelaide-glance-heading">
       <h2 id="adelaide-glance-heading" className="hibc-prices__title">
@@ -1669,7 +1670,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
         // Village AI screenshot, which named the buildings from other sites).
         condoBuildings: buildingsFromListings((data.results || []).filter((l) => l.propertyType === 'Condo' && l.status !== 'Sold')),
         count: typeof data.total === 'number' ? data.total : prices.length,
-        median: prices.length ? prices[Math.floor(prices.length / 2)] : null,
+        median: medianOf(prices),
         low: prices[0] ?? null,
         high: prices[prices.length - 1] ?? null,
         byType,
@@ -2376,7 +2377,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
         a:
           `${homes.length} single-family homes sold in ${nbName} in the last two years${sinceText ? ` (since ${sinceText})` : ''}, ` +
           `from ${formatPrice(prices[0])} to ${formatPrice(prices[prices.length - 1])}` +
-          `${prices.length > 2 ? `, with a median of ${formatPrice(prices[Math.floor(prices.length / 2)])}` : ''}. ` +
+          `${prices.length > 2 ? `, with a median of ${formatPrice(medianOf(prices))}` : ''}. ` +
           (lots.length >= 3 && lots[lots.length - 1] > lots[0]
             ? `Their lots ran from about ${acres(lots[0])} to ${acres(lots[lots.length - 1])}. `
             : '') +
@@ -2434,7 +2435,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
       // as monthly, a typo): the middle 80% when there are 20+ sales, and
       // no answer where the typical fee is under $25 a month (voluntary or
       // yearly dues, not a real HOA fee).
-      const mid = fees.length ? fees[Math.floor(fees.length / 2)] : 0;
+      const mid = medianOf(fees) || 0;
       const trim = fees.length >= 20 ? Math.floor(fees.length * 0.1) : 0;
       const kept = fees.slice(trim, fees.length - trim);
       if (fees.length >= 3 && mid >= 25) {

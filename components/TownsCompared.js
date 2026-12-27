@@ -1,3 +1,4 @@
+import { medianOf } from '@/lib/median';
 import Link from 'next/link';
 import * as api from '@/lib/api';
 import { allListings } from '@/components/CondosAtAGlance';
@@ -34,7 +35,7 @@ export default async function TownsCompared() {
       // Counted the same way as the town pages' boxes (active, priced, rental rows dropped).
       const snap = (list) => {
         const prices = (list || []).filter((l) => l.status === 'Active' && l.price > 0).map((l) => l.price).sort((a, z) => a - z);
-        return prices.length ? { count: prices.length, median: prices[Math.floor((prices.length - 1) / 2)] } : { count: 0 };
+        return prices.length ? { count: prices.length, median: medianOf(prices) } : { count: 0 };
       };
       const [homeRows, condoRows, sold] = await Promise.all([
         allListings({ ...base, propertyType: 'Home' }).catch(() => null),
