@@ -1,3 +1,4 @@
+import { medianOf } from '@/lib/median';
 import * as api from '@/lib/api';
 import { cityListingsQueryParams } from '@/lib/constants';
 import { hoaMonthlyTotal } from '@/lib/siteConstants';
@@ -26,10 +27,7 @@ const PER_MONTH = { Monthly: 1, Quarterly: 1 / 3, Annually: 1 / 12, Yearly: 1 / 
 const short = (n) => (n >= 1e6 ? `$${parseFloat((n / 1e6).toFixed(2))}M` : `$${Math.round(n / 1000)}K`);
 const money = (n) => `$${Math.round(n).toLocaleString('en-US')}`;
 const v = (n, many, one) => (n === 1 ? one : many);
-const median = (xs) => {
-  const s = [...xs].sort((a, b) => a - b);
-  return s.length ? s[Math.floor((s.length - 1) / 2)] : null;
-};
+const median = medianOf;
 const list = (parts) => (parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}` : parts[0]);
 
 const TIERS = {

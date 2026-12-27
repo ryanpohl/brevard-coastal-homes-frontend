@@ -1,3 +1,4 @@
+import { medianOf } from '@/lib/median';
 import Link from 'next/link';
 import NoneForSale from '@/components/NoneForSale';
 import * as api from '@/lib/api';
@@ -119,10 +120,7 @@ export const MERRITT_ISLAND_NEIGHBORHOODS = [
 ];
 
 const short = (n) => (n >= 999500 ? `$${parseFloat((n / 1e6).toFixed(2))}M` : `$${Math.round(n / 1000)}K`);
-const median = (xs) => {
-  const s = [...xs].sort((a, b) => a - b);
-  return s.length ? s[Math.floor((s.length - 1) / 2)] : null;
-};
+const median = medianOf;
 
 export default function MerrittIslandNeighborhoods({ asOf }) {
   return <TownNeighborhoodsCompared cityName="Merritt Island" list={MERRITT_ISLAND_NEIGHBORHOODS} asOf={asOf} bestHref="/best-neighborhoods-merritt-island" bestName="Merritt Island" />;

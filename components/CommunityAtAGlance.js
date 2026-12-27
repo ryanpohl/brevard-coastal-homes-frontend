@@ -1,3 +1,4 @@
+import { medianOf } from '@/lib/median';
 import * as api from '@/lib/api';
 import { rangeSentence } from '@/lib/rangeSentence';
 import { hoaMonthlyTotal } from '@/lib/siteConstants';
@@ -48,7 +49,7 @@ export default async function CommunityAtAGlance({ name, filter, asOf, types, fa
       if (!ls.length) return null;
       const prices = ls.map((l) => l.price);
       const sorted = [...prices].sort((a, b) => a - b);
-      return { ...t, count: ls.length, low: sorted[0], high: sorted[sorted.length - 1], median: sorted[Math.floor((sorted.length - 1) / 2)] };
+      return { ...t, count: ls.length, low: sorted[0], high: sorted[sorted.length - 1], median: medianOf(sorted) };
     })
     .filter(Boolean);
   const fees = listings

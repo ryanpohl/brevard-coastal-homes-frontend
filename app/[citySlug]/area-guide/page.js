@@ -1,3 +1,4 @@
+import { medianOf } from '@/lib/median';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import * as api from '@/lib/api';
@@ -97,7 +98,7 @@ async function getMarketSnapshot(citySlug, propertyType) {
     return { count: 0, median: null };
   }
   const prices = results.map((l) => l.price).filter((p) => typeof p === 'number').sort((a, b) => a - b);
-  const median = prices.length ? prices[Math.floor(prices.length / 2)] : null;
+  const median = medianOf(prices);
   return { count: results.length, median };
 }
 
