@@ -31,7 +31,7 @@ const PICKS = [
   {
     label: 'Best established 55+ community next to golf',
     links: [['heritage-isle', 'Heritage Isle']],
-    why: 'A gated, 478-acre community of about 1,500 homes built between 2005 and 2017, centered on a 21,000-square-foot clubhouse next to Duran Golf Club. Resale only.',
+    why: 'A gated, 478-acre community of about 1,600 homes built between 2004 and 2017, centered on a 21,000-square-foot clubhouse next to Duran Golf Club. Resale only.',
   },
   {
     label: 'Best newer 55+ resales',
@@ -82,7 +82,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'What are the 55+ communities in Viera?',
-    a: 'The main 55+ communities are Del Webb at Viera (gated, new and resale homes, a 30,000-square-foot clubhouse), Heritage Isle (gated, about 1,500 homes built 2005–2017, next to Duran Golf Club) and Bridgewater at Viera (gated, about 870 Lennar homes built 2017–2023), all in Viera West, plus Indian River Colony Club on the east side of I-95.',
+    a: 'The main 55+ communities are Del Webb at Viera (gated, new and resale homes, a 30,000-square-foot clubhouse), Heritage Isle (gated, about 1,600 homes built 2004–2017, next to Duran Golf Club) and Bridgewater at Viera (gated, about 870 Lennar homes built 2017–2023), all in Viera West, plus Indian River Colony Club on the east side of I-95.',
   },
   {
     q: 'What is the difference between Viera and Viera West?',

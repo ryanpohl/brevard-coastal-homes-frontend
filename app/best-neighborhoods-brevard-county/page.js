@@ -29,7 +29,7 @@ const PICKS = [
   ['Best for boaters (value)', 'Diana Shores and Catalina Isle Estates', '/best-neighborhoods-merritt-island', 'Merritt Island', 'Canal-front homes off the Banana River and Sykes Creek, without beachside prices.'],
   ['Best canal homes near the beach', 'Cocoa Isles and River Isles', '/best-neighborhoods-cocoa-beach', 'Cocoa Beach', '1960s canal homes off the Banana River, minutes from the beach and the pier.'],
   ['Best 55+ community for amenities', 'Del Webb at Viera', '/neighborhoods/del-webb-viera', 'Viera', 'Gated, with new and resale homes, a 30,000-square-foot clubhouse, a resort pool and 12 pickleball courts.'],
-  ['Best established 55+ community', 'Heritage Isle', '/neighborhoods/heritage-isle', 'Viera', 'Gated, about 1,500 homes around a 21,000-square-foot clubhouse next to Duran Golf Club.'],
+  ['Best established 55+ community', 'Heritage Isle', '/neighborhoods/heritage-isle', 'Viera', 'Gated, about 1,600 homes around a 21,000-square-foot clubhouse next to Duran Golf Club.'],
   ['Best 55+ club living', 'Indian River Colony Club', '/neighborhoods/indian-river-colony-club', 'Viera', 'A gated 55+ country club community with golf, dining and a home maintenance program, with many military veterans.'],
   ['Best for a custom home', 'Adelaide and Aripeka', '/neighborhoods/adelaide', 'Viera', 'Gated custom-home communities: Adelaide around Lake Adelaide, Aripeka among mature oaks.'],
   ['Best guard-gated golf community', 'Baytree', '/neighborhoods/baytree', 'Viera', 'About 650 homes behind a 24-hour gate, with championship golf, a clubhouse, pool and fitness center.'],
