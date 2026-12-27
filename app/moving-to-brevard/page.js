@@ -70,9 +70,9 @@ const TOWNS = [
 ];
 
 const FITS = [
-  ['Walk to the beach, surf-town energy', [['Cocoa Beach', '/cocoa-beach'], ['best Cocoa Beach neighborhoods', '/best-neighborhoods-cocoa-beach'], ['Indialantic', '/indialantic']]],
+  ['Walk to the beach, surf-town energy', [['Cocoa Beach', '/cocoa-beach'], ['best Cocoa Beach neighborhoods', '/best-neighborhoods-cocoa-beach'], ['Indialantic', '/indialantic'], ['best Indialantic neighborhoods', '/best-neighborhoods-indialantic']]],
   ['Quiet, low-rise beach living', [['Melbourne Beach', '/melbourne-beach'], ['Satellite Beach', '/satellite-beach']]],
-  ['Established family neighborhoods by the beach', [['Satellite Beach', '/satellite-beach'], ['best Satellite Beach neighborhoods', '/best-neighborhoods-satellite-beach'], ['Indian Harbour Beach', '/indian-harbour-beach']]],
+  ['Established family neighborhoods by the beach', [['Satellite Beach', '/satellite-beach'], ['best Satellite Beach neighborhoods', '/best-neighborhoods-satellite-beach'], ['Indian Harbour Beach', '/indian-harbour-beach'], ['best Indian Harbour Beach neighborhoods', '/best-neighborhoods-indian-harbour-beach']]],
   ['Boating and waterfront without the ocean price', [['Merritt Island', '/merritt-island'], ['best Merritt Island neighborhoods', '/best-neighborhoods-merritt-island']]],
   ['New construction and newer schools', [['Viera', '/viera'], ['Viera West', '/viera-west'], ['best Viera neighborhoods', '/best-neighborhoods-viera']]],
   ['55+ active-adult communities', [['Del Webb, Heritage Isle and Bridgewater in Viera', '/best-neighborhoods-viera']]],
