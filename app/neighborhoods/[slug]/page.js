@@ -1734,6 +1734,9 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
           FL 32940). HOA dues run about $1,900 a quarter (about $633 a month), including lawn care and irrigation.
         </>,
         <>
+          <strong>CDD fee:</strong> none on the 2026 property tax bill we checked.
+        </>,
+        <>
           <strong>Homes:</strong> designed by architect Phil Kean, AIA, and built by &Eacute;lan Builders. Homes sold since
           April 2025 had about 2,850&ndash;3,480 sq ft and four or five bedrooms.
         </>,
