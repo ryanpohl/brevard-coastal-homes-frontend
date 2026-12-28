@@ -57,7 +57,7 @@ export default function FloridaCondoLawsPage() {
         before you buy.
       </p>
       <p style={{ fontSize: 13, lineHeight: 1.6, color: 'var(--color-muted)', marginBottom: 36 }}>
-        Current as of 2026. Florida has amended these rules every year since 2022, so details and deadlines can change.
+        Current as of 2026. Florida amended these rules every year from 2022 through 2025, so details and deadlines can change.
         This is general information, not legal advice: review the building&rsquo;s documents with the association and,
         for anything significant, a Florida real estate attorney.
       </p>
@@ -102,7 +102,8 @@ export default function FloridaCondoLawsPage() {
           walls, fireproofing and fire protection, plumbing, electrical, waterproofing and exterior painting, windows
           and exterior doors, and any other item over $10,000 whose failure would affect those. It estimates each
           component&rsquo;s remaining life and replacement cost, and sets the reserve funding the association must
-          collect.
+          collect. Most owner-run associations had to finish their first study by December 31, 2025; one paired with a
+          milestone inspection due by December 31, 2026 has until that date.
         </p>
         <p>
           Before 2022, owners could vote to waive reserves and keep dues low. For SIRS components that&rsquo;s no longer

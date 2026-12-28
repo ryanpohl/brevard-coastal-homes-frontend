@@ -94,7 +94,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Where can I buy new construction in Viera?',
-    a: 'Viera Builders is building in communities such as Laurasia, Reeling Park, Avalonia and Pangea Park (twinhomes), Del Webb is still building in its 55+ community, and Adelaide and Aripeka offer custom homesites. Each neighborhood page on this site shows the new and resale homes listed on the MLS. Contact Ryan before your first visit to a model: when a buyer registers with a builder without an agent, the builder may not allow one to represent them later, and Ryan represents you at no cost to you.',
+    a: 'Viera Builders is building in communities such as Laurasia, Reeling Park, Atlin Cove and Pangea Park (twinhomes), Del Webb is still building in its 55+ community, and Adelaide and Aripeka offer custom homesites. Each neighborhood page on this site shows the new and resale homes listed on the MLS. Contact Ryan before your first visit to a model: when a buyer registers with a builder without an agent, the builder may not allow one to represent them later, and Ryan represents you at no cost to you.',
   },
 ];
 
