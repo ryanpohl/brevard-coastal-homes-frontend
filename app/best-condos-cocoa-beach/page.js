@@ -196,7 +196,7 @@ export default async function BestCondosCocoaBeachPage() {
           Best Condo Buildings in Cocoa Beach, FL (2026)
         </h1>
         <p style={{ fontSize: 18, lineHeight: 1.6, color: 'var(--color-muted-dark)', marginBottom: 24 }}>
-          Cocoa Beach has about as many condos as single-family homes, from 1960s oceanfront buildings to brand-new
+          Cocoa Beach has far more condos for sale than single-family homes, from 1960s oceanfront buildings to brand-new
           luxury residences. Which building fits depends on your budget, the HOA fee, and whether you plan to rent it
           out. Here are our picks, with live prices, HOA fees and rental minimums from the Space Coast MLS, updated{' '}
           {asOf}.

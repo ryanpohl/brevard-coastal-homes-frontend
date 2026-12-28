@@ -138,7 +138,7 @@ const QA = [
     q: "What is everyday life like in Cocoa Beach?",
     a: (
       <>
-        Cocoa Beach is a barrier-island town of about 5.6 miles of Atlantic
+        Cocoa Beach is a barrier-island town of about 6 miles of Atlantic
         beach, with the Banana River and the Thousand Islands, popular for
         kayaking and paddleboarding, on its west side. Downtown, along Minutemen
         Causeway, has restaurants and shops a short walk from the beach, and

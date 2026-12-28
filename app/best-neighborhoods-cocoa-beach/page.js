@@ -73,7 +73,7 @@ const AREAS = [
   {
     key: 'north',
     name: 'North end, toward Cape Canaveral',
-    lead: 'Quieter streets near the Cape Canaveral line, zoned for Cape View Elementary: 1950s beach cottages a short walk to the sand, and canal homes on the river side.',
+    lead: 'Quieter streets near the Cape Canaveral line: 1950s beach cottages a short walk to the sand, and canal homes on the river side.',
     list: [
       m('Avon by the Sea', 'Avon By The Sea'),
       m('Cocoa Ocean Beach', 'Cocoa Ocean Beach'),
@@ -123,7 +123,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Which schools are Cocoa Beach neighborhoods zoned for?',
-    a: 'Based on recent MLS sales: the north end (Avon by the Sea, Cocoa Ocean Beach, Venetian Way, Bayview Park and Cape Royal) is zoned for Cape View Elementary, and the rest of Cocoa Beach for Roosevelt Elementary. Almost every home then goes to Cocoa Beach Junior/Senior High. Zoning is set by address, so confirm it with Brevard Public Schools.',
+    a: 'Roosevelt Elementary for elementary school, then Cocoa Beach Junior/Senior High for almost every home. The north end used to be zoned for Cape View Elementary, which closed after the 2025–26 school year and merged into Roosevelt; some MLS listings still show the old name. Zoning is set by address, so confirm it with Brevard Public Schools.',
   },
 ];
 

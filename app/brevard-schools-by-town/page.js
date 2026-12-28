@@ -28,7 +28,7 @@ const TOWNS = [
   ['Indian Harbour Beach', 'Satellite High', 'Hoover Middle (some DeLaura)', 'Ocean Breeze', '/indian-harbour-beach/homes-for-sale'],
   ['Indialantic', 'Melbourne High', 'Hoover Middle', 'Indialantic Elementary', '/indialantic/homes-for-sale'],
   ['Melbourne Beach and the south beaches', 'Melbourne High', 'Hoover Middle', 'Gemini Elementary', '/melbourne-beach/homes-for-sale'],
-  ['Cocoa Beach and Cape Canaveral', 'Cocoa Beach Jr./Sr. High', 'Cocoa Beach Jr./Sr. High', 'Roosevelt (Cocoa Beach) or Cape View', '/cocoa-beach/homes-for-sale'],
+  ['Cocoa Beach and Cape Canaveral', 'Cocoa Beach Jr./Sr. High', 'Cocoa Beach Jr./Sr. High', 'Roosevelt (Cape View merged into it in 2026)', '/cocoa-beach/homes-for-sale'],
 ];
 
 const NEIGHBORHOODS = [

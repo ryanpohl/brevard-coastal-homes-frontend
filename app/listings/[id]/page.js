@@ -694,7 +694,9 @@ function StatItem({ value, label, big, color }) {
 // the other stat tiles.
 function SchoolsStatItem({ elementary, middle, high }) {
     const rows = [
-          ['Elem School', elementary],
+          // Cape View closed after 2025-26 and merged into Roosevelt; the MLS
+          // still lists it (2026-12-28).
+          ['Elem School', /^cape ?view/i.test(elementary || '') ? 'Roosevelt (formerly Cape View)' : elementary],
           ['Middle School', middle],
           ['High School', high],
         ];
