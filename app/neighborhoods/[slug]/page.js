@@ -1830,8 +1830,8 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
                 $150&ndash;$240 for houses, or $640&ndash;$690 with lawn care.
               </>,
               <>
-                <strong>CDD fee (yearly, on the property tax bill):</strong> $1,135.30 on the 2026 bill we checked for a
-                single-family home, listed as &ldquo;Viera Stewardship CDD.&rdquo;
+                <strong>CDD fee (yearly, on the property tax bill):</strong> $1,135.30 for a single-family home and
+                $885.32 for a villa on the 2026 bills we checked, listed as &ldquo;Viera Stewardship CDD.&rdquo;
               </>,
               <>
                 <strong>Villas</strong> run about 1,480–1,920 sq ft from the Iris, Lilac, Emerald and Sapphire plans; the
