@@ -1815,6 +1815,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
     },
     'pangea-park': {
       name: "Pangea Park",
+      hideHoaRange: true,
       filter: listingsFilterParams,
       asOf: snapshotUpdated,
       types: [
@@ -1825,7 +1826,12 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
               <>
                 <strong>A Viera Builders community</strong> in South Viera (Melbourne, FL 32940), mixing single-family
                 homes in Craftsman, Modern Coastal and Farmhouse styles with maintenance-free paired and multiplex villas
-                (listed as condos on the MLS).
+                (listed as condos on the MLS). HOA dues run about $1,225&ndash;$1,480 a quarter for villas and mostly
+                $150&ndash;$240 for houses, or $640&ndash;$690 with lawn care.
+              </>,
+              <>
+                <strong>CDD fee (yearly, on the property tax bill):</strong> $1,135.30 on the 2026 bill we checked for a
+                single-family home, listed as &ldquo;Viera Stewardship CDD.&rdquo;
               </>,
               <>
                 <strong>Villas</strong> run about 1,480–1,920 sq ft from the Iris, Lilac, Emerald and Sapphire plans; the

@@ -45,7 +45,7 @@ const COMMUNITIES = [
   ['Summer Lakes', 'about $190', 'Gated Viera community', '/neighborhoods/summer-lakes'],
   ['Aripeka', 'about $150', 'Gated custom-home community', '/neighborhoods/aripeka'],
   ['Laurasia', 'about $135', 'Viera Builders community', '/neighborhoods/laurasia'],
-  ['Pangea Park', 'about $80', 'Viera Builders community', '/neighborhoods/pangea-park'],
+  ['Pangea Park', 'about $80 for most houses; villas about $490', 'Viera Builders community', '/neighborhoods/pangea-park'],
   ['Suntree', 'about $45, varies by section', 'Master association plus some sub-associations', '/neighborhoods/suntree'],
   ['Baytree', 'about $8 master fee; some sections about $90–$270', 'Guard-gated golf community', '/neighborhoods/baytree'],
 ];
