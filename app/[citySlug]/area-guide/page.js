@@ -12,7 +12,19 @@ import {
 import Faq from '@/components/Faq';
 import { MOVING_TO } from '@/lib/movingTo';
 import ContactUsTrigger from '@/components/ContactUsTrigger';
+import { TownNeighborhoodsCompared, VIERA_NEIGHBORHOODS, VIERA_WEST_NEIGHBORHOODS } from '@/components/MerrittIslandNeighborhoods';
 import { listingPreviewPhoto, withSocialPreview } from '@/lib/socialPreview';
+
+// Built on first visit, then served from cache and refreshed in the background
+// (2026-12-28): Viera's live neighborhood table makes about 20 MLS requests.
+export function generateStaticParams() {
+  return [];
+}
+
+// Viera's guide compares a short list from both sides of I-95; the full
+// tables are on /best-neighborhoods-viera.
+const VIERA_GUIDE_KEYS = ['adelaide', 'aripeka', 'summer-lakes', 'laurasia', 'del-webb-viera', 'heritage-isle', 'bridgewater-at-viera', 'pangea-park', 'arrivas-village', 'baytree', 'grand-haven', 'suntree'];
+const VIERA_GUIDE_NEIGHBORHOODS = [...VIERA_WEST_NEIGHBORHOODS, ...VIERA_NEIGHBORHOODS].filter((n) => VIERA_GUIDE_KEYS.includes(n.key));
 
 /**
  * City "Area Guide" page (2026-09-24, per Ryan — see CITY_AREA_GUIDE_SLUGS/
@@ -57,10 +69,10 @@ async function buildMetadata({ params }) {
       // Harbour Beach) comes to 55 chars this way — comfortably under the
       // limit for every one of the 10 cities in CITY_AREA_GUIDE_SLUGS.
       // "Moving to" title where the page has that section (2026-12-11).
-      title: MOVING_TO[citySlug]
+      title: MOVING_TO[citySlug]?.title ? { absolute: MOVING_TO[citySlug].title } : MOVING_TO[citySlug]
         ? `Moving to ${city.name}, FL (2026): Area Guide | Brevard Coastal Homes`
         : `${city.name} Area Guide | Brevard Coastal Homes`,
-      description: MOVING_TO[citySlug]
+      description: MOVING_TO[citySlug]?.description ? MOVING_TO[citySlug].description : MOVING_TO[citySlug]
         ? `Moving to ${city.name}, FL? Pros and cons, what homes cost (live from the MLS), shopping, commutes, schools, flood zones and HOA fees.`
         : `What to know before buying in ${city.name}, FL: schools, flood zones, HOA fees, current market stats, and neighborhoods.`,
       alternates: { canonical: `/${citySlug}/area-guide` },
@@ -133,8 +145,10 @@ export default async function AreaGuidePage({ params }) {
   const { citySlug } = await params;
   if (!CITY_AREA_GUIDE_SLUGS.includes(citySlug)) notFound();
 
-  const content = CITY_AREA_GUIDE_CONTENT[citySlug];
-  if (!content) notFound();
+  const base = CITY_AREA_GUIDE_CONTENT[citySlug];
+  if (!base) notFound();
+  const { intro, lifestyle, schools, hoa } = MOVING_TO[citySlug] || {};
+  const content = { ...base, ...(intro ? { intro, lifestyle, schools, hoa } : {}) };
 
   let city;
   try {
@@ -154,8 +168,30 @@ export default async function AreaGuidePage({ params }) {
   ]);
 
   const moving = MOVING_TO[citySlug];
-  const soldHomes = moving ? await getSoldHomes(citySlug) : null;
-  const movingItems = moving ? moving.items({ homes, condos, land, soldHomes }) : [];
+  // Viera's guide covers Viera West too (2026-12-28).
+  const isViera = citySlug === 'viera';
+  const [westHomes, westCondos, westLand] = isViera
+    ? await Promise.all(['Home', 'Condo', 'Land'].map((t) => getMarketSnapshot('viera-west', t)))
+    : [];
+  const west = isViera ? { homes: westHomes, condos: westCondos, land: westLand } : null;
+  const asOf = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' });
+  const neighborhoodTable = isViera
+    ? await TownNeighborhoodsCompared({
+        cityName: 'Viera',
+        list: VIERA_GUIDE_NEIGHBORHOODS,
+        asOf,
+        showWater: false,
+        heading: 'Viera Neighborhoods and Prices',
+        lead: (
+          <>
+            A dozen of the best-known neighborhoods in and next to Viera, on both sides of I-95. See{' '}
+            <Link href="/best-neighborhoods-viera">our picks and the full list of Viera neighborhoods</Link>.
+          </>
+        ),
+      })
+    : null;
+  const soldHomes = moving && !isViera ? await getSoldHomes(citySlug) : null;
+  const movingItems = moving ? moving.items({ homes, condos, land, soldHomes, west }) : [];
   // The town FAQ's own "good place to live" question would repeat the
   // Moving section's first one.
   const movingQs = new Set(movingItems.map((i) => i.q));
@@ -193,7 +229,7 @@ export default async function AreaGuidePage({ params }) {
       </p>
 
       <h1 style={{ fontSize: 'clamp(26px, 3.5vw, 38px)', marginBottom: 12, fontFamily: 'var(--font-inter-tight)' }}>
-        {moving ? `Moving to ${city.name}, FL: Area Guide` : `${city.name}, FL Area Guide`}
+        {moving?.h1 ? moving.h1 : moving ? `Moving to ${city.name}, FL: Area Guide` : `${city.name}, FL Area Guide`}
       </h1>
       <p style={{ fontSize: 18, lineHeight: 1.6, color: 'var(--color-muted-dark)', marginBottom: 36 }}>
         {content.intro}
@@ -219,11 +255,22 @@ export default async function AreaGuidePage({ params }) {
 
       <section style={{ marginBottom: 36 }}>
         <h2 style={{ fontSize: 22, marginBottom: 12, fontFamily: 'var(--font-inter-tight)' }}>Market Snapshot</h2>
+        {west && <h3 style={{ fontSize: 16, margin: '0 0 8px' }}>Viera (east of I-95)</h3>}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 12 }}>
           <StatTile label="Homes For Sale" count={homes.count} median={homes.median} href={`/${citySlug}/homes-for-sale`} />
           <StatTile label="Condos For Sale" count={condos.count} median={condos.median} href={`/${citySlug}/condos-for-sale`} />
           <StatTile label="Land For Sale" count={land.count} median={land.median} href={`/${citySlug}/land-for-sale`} />
         </div>
+        {west && (
+          <>
+            <h3 style={{ fontSize: 16, margin: '18px 0 8px' }}>Viera West</h3>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 12 }}>
+              <StatTile label="Homes For Sale" count={west.homes.count} median={west.homes.median} href="/viera-west/homes-for-sale" />
+              <StatTile label="Condos For Sale" count={west.condos.count} median={west.condos.median} href="/viera-west/condos-for-sale" />
+              <StatTile label="Land For Sale" count={west.land.count} median={west.land.median} href="/viera-west/land-for-sale" />
+            </div>
+          </>
+        )}
         <p style={{ fontSize: 13, color: 'var(--color-muted)', marginTop: 8 }}>
           Live counts and median list prices, updated continuously from the MLS.
         </p>
@@ -246,7 +293,8 @@ export default async function AreaGuidePage({ params }) {
         </section>
       )}
 
-      {content.neighborhoods && content.neighborhoods.length > 0 && (
+      {neighborhoodTable && <div style={{ marginBottom: 36 }}>{neighborhoodTable}</div>}
+      {!neighborhoodTable && content.neighborhoods && content.neighborhoods.length > 0 && (
         <section style={{ marginBottom: 36 }}>
           <h2 style={{ fontSize: 22, marginBottom: 12, fontFamily: 'var(--font-inter-tight)' }}>
             Neighborhoods in {city.name}
