@@ -11,6 +11,7 @@ import {
 } from '@/lib/constants';
 import Faq from '@/components/Faq';
 import ReviewedBy from '@/components/ReviewedBy';
+import RyansTake from '@/components/RyansTake';
 import { MOVING_TO } from '@/lib/movingTo';
 import ContactUsTrigger from '@/components/ContactUsTrigger';
 import { TownNeighborhoodsCompared, VIERA_NEIGHBORHOODS, VIERA_WEST_NEIGHBORHOODS } from '@/components/MerrittIslandNeighborhoods';
@@ -238,6 +239,7 @@ export default async function AreaGuidePage({ params }) {
       </p>
 
       <GuideSection title="Lifestyle & Character" text={content.lifestyle} />
+      <RyansTake slug={`eat-${citySlug}`} />
       <GuideSection title="Schools" text={content.schools} />
       <GuideSection title="Flood Zones & Insurance" text={content.floodZones} />
       {/* Cross-link to the full Flood Insurance guide (2026-09-25, per
