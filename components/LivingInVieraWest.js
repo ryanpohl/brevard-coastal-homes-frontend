@@ -83,9 +83,9 @@ const QA = [
         Two Publix stores sit on Stadium Parkway, right in Viera West: Publix at
         Addison Center (7655 Stadium Pkwy) on the south end and Publix at
         Stadium Corners (5380 Stadium Pkwy) on the north end. Whole Foods Market
-        is at 2035 Viera Blvd, and Costco (4305 Pineda Causeway), Target (8455 N
-        Wickham Rd) and a Walmart Supercenter (8500 N Wickham Rd) are just east
-        of I-95.
+        is at 2035 Viera Blvd, and Costco (4305 Pineda Causeway) is just west of
+        I-95. Target (8455 N Wickham Rd) and a Walmart Supercenter (8500 N
+        Wickham Rd) are just east of I-95.
       </>
     ),
   },
