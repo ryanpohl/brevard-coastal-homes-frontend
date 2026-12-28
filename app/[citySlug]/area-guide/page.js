@@ -256,6 +256,7 @@ export default async function AreaGuidePage({ params }) {
         </p>
       )}
       <GuideSection title="HOA & Community Fees" text={content.hoa} />
+      <RyansTake slug={`buy-${citySlug}`} />
 
       <section style={{ marginBottom: 36 }}>
         <h2 style={{ fontSize: 22, marginBottom: 12, fontFamily: 'var(--font-inter-tight)' }}>Market Snapshot</h2>
