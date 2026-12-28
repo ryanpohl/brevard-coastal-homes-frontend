@@ -272,7 +272,7 @@ function VieraBuildersLinks({ currentSlug, heading }) {
       <ul
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(340px, 100%), 1fr))',
           maxWidth: 760,
           columnGap: 40,
           rowGap: 14,
@@ -1866,7 +1866,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
               <>
                 <strong>Amenities:</strong> a dog park, half-basketball court, playground, sand volleyball, a soccer field,
                 picnic areas and a pavilion, plus Addison Village Club membership with two pools, tennis and pickleball.
-                Schools: mostly Quest Elementary, DeLaura Middle and Viera High (confirm by address).
+                Schools: mostly Quest Elementary, Viera or DeLaura Middle, and Viera High (confirm by address).
               </>,
             ],
     },
@@ -1883,7 +1883,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
                 Built out, so homes are resales.
               </>,
               <>
-                <strong>Homes</strong> date mainly from 2006–2007 and run roughly 3,200–9,000 sq ft, often with saltwater
+                <strong>Homes</strong> date mainly from 2005–2007 and run roughly 3,050–5,700 sq ft, often with saltwater
                 pools and summer kitchens, on some of the largest lots in any gated Viera community (most about 0.7
                 to 0.95 acres, a few up to about 1.6 acres); most have lake views and many have private docks. The lake supports kayaking, paddle boating
                 and sailing.
@@ -1975,7 +1975,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
               <>
                 <strong>Amenities and HOA:</strong> a community pool, dog park and playground; the association, the Central
                 Viera Community Association, handles exterior painting and landscaping for many homes. Most homes also
-                carry a Viera West CDD fee; confirm both on each listing.
+                carry a CDD fee; confirm both on each listing.
               </>,
             ],
     },
@@ -2014,7 +2014,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
                 Pineda Causeway. Built out mostly from the late 1970s to the early 2000s, so homes are resales.
               </>,
               <>
-                <strong>On the water:</strong> most homesites (about a third to nearly a full acre) sit on deep-water canals
+                <strong>On the water:</strong> most homesites (mostly a quarter to just under half an acre) sit on deep-water canals
                 or the Banana River with private docks, with boating access to the Indian River Lagoon and the
                 Intracoastal Waterway. Homes run roughly 2,300–6,700 sq ft. Canal depths vary; confirm for your boat.
               </>,
@@ -2226,7 +2226,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
               </>,
               <>
                 <strong>Single-family homes and single-story paired and 4-plex villas</strong> (the MLS lists the villas
-                as condos), mostly 3 bedrooms and 2 baths, about 1,450–2,550 sq ft. The villas come in four floor plans of
+                as condos), mostly 3 bedrooms and 2 baths, about 1,400–1,800 sq ft. The villas come in four floor plans of
                 about 1,481–1,809 sq ft with 2-car garages. Viera Builders features include foam-filled concrete block
                 construction, impact-resistant front windows, gas ranges and tankless gas water heaters.
               </>,
@@ -2235,7 +2235,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
                 maintenance, exterior paint and pressure washing, lawn care, landscaping, irrigation and pest control,
                 according to Viera Builders and recent listings. Residents can join the Addison Village Club, with a
                 clubhouse, zero-entry and lap pools, fitness and sports courts (membership fees apply). Most homes also
-                carry a Viera West CDD fee; confirm dues and what they cover on each listing.
+                carry a CDD fee; confirm dues and what they cover on each listing.
               </>,
             ],
     },
@@ -2731,7 +2731,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
               // 720px two 340px-columns need, and silently collapsed to 1
               // column. 760 leaves enough room for the padding plus a
               // little slack.
-              gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(340px, 100%), 1fr))',
               maxWidth: 760,
               columnGap: 40,
               rowGap: 14,
