@@ -2205,7 +2205,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
                 1,400–3,600 sq ft, with no HOA.
               </>,
               <>
-                <strong>Schools:</strong> Roosevelt or Cape View Elementary and Cocoa Beach Jr./Sr. High. Near the Cocoa
+                <strong>Schools:</strong> Roosevelt Elementary and Cocoa Beach Jr./Sr. High. Near the Cocoa
                 Beach Country Club, Ron Jon Surf Shop and downtown Cocoa Beach.
               </>,
             ],
