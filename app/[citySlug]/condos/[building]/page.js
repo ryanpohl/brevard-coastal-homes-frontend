@@ -122,6 +122,16 @@ export default async function CondoBuildingPage({ params }) {
     building.vaApproved ? 'VA Approved' : null,
   ].filter(Boolean);
 
+  // Prices and fees by bedroom count (2026-12-28), when the building has more
+  // than one size on record.
+  const bedRows = (data?.byBeds || []).filter((r) => r.forSale || r.soldCount);
+  const money = (n) => formatPrice(n);
+  const range = (a, b, f) => (a === b ? f(a) : `${f(a)}–${f(b)}`);
+  const soldBySize = bedRows
+    .filter((r) => r.soldCount && r.soldMedian)
+    .map((r) => `${r.beds}-bedroom units, ${money(r.soldMedian)} (${r.soldCount} sold)`);
+  const feeBySize = bedRows.filter((r) => r.fee).map((r) => `${money(r.fee)} for a ${r.beds}-bedroom`);
+
   const faq = [];
   if (data) {
     faq.push({
@@ -131,22 +141,24 @@ export default async function CondoBuildingPage({ params }) {
     if (sold?.medianPrice) {
       faq.push({
         q: `What have condos at ${name} sold for?`,
-        a: `${sold.count} ${sold.count === 1 ? 'unit' : 'units'} sold at ${name} in the last 12 months, with a median sold price of ${formatPrice(sold.medianPrice)}${sold.medianPerSqft ? ` (about ${formatPrice(sold.medianPerSqft)} per square foot)` : ''}.`,
+        a: `${sold.count} ${sold.count === 1 ? 'unit' : 'units'} sold at ${name} in the last 12 months, with a median sold price of ${formatPrice(sold.medianPrice)}${sold.medianPerSqft ? ` (about ${formatPrice(sold.medianPerSqft)} per square foot)` : ''}.${soldBySize.length > 1 ? ` Median sold prices over the last two years: ${soldBySize.join('; ')}.` : ''}`,
       });
     }
     if (fee) {
       faq.push({
         q: `What are the HOA fees at ${name}?`,
-        a: `Recent ${name} listings show HOA fees of about ${fee}${data.feeMedian ? ` (median ${formatPrice(data.feeMedian)}/mo)` : ''}. Fees vary by unit size; confirm the current fee and any special assessments with the association before you buy.`,
+        a: `Recent ${name} listings show HOA fees of about ${fee}${data.feeMedian ? ` (median ${formatPrice(data.feeMedian)}/mo)` : ''}.${feeBySize.length > 1 && new Set(bedRows.map((r) => r.fee).filter(Boolean)).size > 1 ? ` Typical fees: ${feeBySize.join(', ')}.` : ''}${building.feeCovers ? ` ${building.feeCovers}` : ''} Fees vary by unit size; confirm the current fee and any special assessments with the association before you buy.`,
       });
     }
     if (rental) {
       faq.push({
         q: `Does ${name} allow rentals?`,
-        a: `MLS listings for ${name} most often show a minimum rental period of ${rental.toLowerCase()}. Rental rules can change and aren't listed on every unit, so confirm the current rules with the association.`,
+        a: building.rentalAnswer || `MLS listings for ${name} most often show a minimum rental period of ${rental.toLowerCase()}. Rental rules can change and aren't listed on every unit, so confirm the current rules with the association.`,
       });
     }
   }
+
+  if (building.extraFaq) faq.push(...building.extraFaq);
 
   // VA approval (2026-12-20, per Ryan) — see VA_CONDO_LIST_DATE.
   if (building.vaApproved) {
@@ -271,6 +283,36 @@ export default async function CondoBuildingPage({ params }) {
                 </div>
               ))}
             </div>
+            )}
+            {bedRows.length > 1 && (
+              <>
+                <h3 style={{ fontSize: 17, margin: '16px 0 6px', color: 'var(--color-ink)' }}>Prices and HOA Fees by Size</h3>
+                <div style={{ overflowX: 'auto' }}>
+                  <table className="market-table beds-table">
+                    <thead>
+                      <tr>
+                        <th>Beds</th>
+                        <th>For sale</th>
+                        <th>Median sold, 2 yrs</th>
+                        <th>HOA</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {bedRows.map((r) => (
+                        <tr key={r.beds}>
+                          <td>
+                            <strong>{r.beds}</strong>
+                            {r.sizeLow ? ` (${range(r.sizeLow, r.sizeHigh, (n) => n.toLocaleString('en-US'))} sq ft)` : ''}
+                          </td>
+                          <td>{r.forSale ? `${r.forSale}, ${range(r.askLow, r.askHigh, money)}` : 'None'}</td>
+                          <td>{r.soldMedian ? `${money(r.soldMedian)} (${r.soldCount} sold)` : '—'}</td>
+                          <td>{r.fee ? `${money(r.fee)}/mo` : '—'}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
             )}
             {building.facts?.length > 1 && (
               <>

@@ -1162,6 +1162,13 @@ textarea:focus {
   color: var(--color-ink);
   white-space: nowrap;
 }
+/* Condo building prices by size: four columns that must fit a phone. */
+@media (max-width: 640px) {
+  .market-table.beds-table { font-size: 13px; }
+  .market-table.beds-table th { font-size: 11px; letter-spacing: 0.3px; }
+  .market-table.beds-table th,
+  .market-table.beds-table td { padding: 8px 5px; white-space: normal; }
+}
 /* Six tiles (neighborhood stats bar with homes and homesites): 3 x 2. */
 .market-tiles--six { grid-template-columns: repeat(3, 1fr); }
 /* Neighborhood stats bar sits in the 760px column with Recently Sold. */
