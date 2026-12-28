@@ -17,6 +17,7 @@ import PageEmailPrompt from '@/components/PageEmailPrompt';
 import RecentlySold from '@/components/RecentlySold';
 import Faq from '@/components/Faq';
 import ContactUsTrigger from '@/components/ContactUsTrigger';
+import RyansTake from '@/components/RyansTake';
 import CondoBuildingDirectory from '@/components/CondoBuildingDirectory';
 import BrokerageNote from '@/components/BrokerageNote';
 import NeighborhoodGuideStrip from '@/components/NeighborhoodGuideStrip';
@@ -337,6 +338,7 @@ export default async function CondoBuildingPage({ params }) {
 
       {/* Rental rules / HOA budget / inspection reports request (2026-12-08). */}
       <div className="container" style={{ padding: '0 clamp(16px, 4vw, 56px) 24px', maxWidth: 760 }}>
+        <RyansTake slug={building.slug} />
         <CondoDocsRequest name={name} cityName={cityName} />
       </div>
 
