@@ -3525,17 +3525,19 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
           />
         )}
         {slug === 'adelaide' && <AdelaideAtAGlance snapshot={communitySnapshot} asOf={snapshotUpdated} />}
-        {primaryType !== 'Land' && <RyansTake slug={slug} />}
+        {!isAripeka && !isHarborIslandBeachClub && primaryType !== 'Land' && <RyansTake slug={slug} />}
         {slug === 'adelaide' && <AdelaideAtAGlance snapshot={communitySnapshot} asOf={snapshotUpdated} mode="details" />}
         {isAripeka && primaryType !== 'Land' && (
           <>
             <AripekaAtAGlance snapshot={communitySnapshot} sold={marketStats?.sold} asOf={snapshotUpdated} />
+            <RyansTake slug={slug} />
             <AripekaAtAGlance snapshot={communitySnapshot} sold={marketStats?.sold} asOf={snapshotUpdated} mode="details" />
           </>
         )}
         {isHarborIslandBeachClub && (
           <>
             <HibcPricesHoa snapshot={communitySnapshot} sold={hibcSold} asOf={snapshotUpdated} />
+            <RyansTake slug={slug} />
             <HibcPricesHoa snapshot={communitySnapshot} sold={hibcSold} asOf={snapshotUpdated} mode="details" />
           </>
         )}
