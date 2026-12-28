@@ -12,7 +12,7 @@ import { withSocialPreview } from '@/lib/socialPreview';
  * - Property tax and insurance: the same conservative estimates the mortgage
  *   calculator uses (lib/mortgage.js: tax 1.5% of price, house insurance 1%).
  * - HOA and condo fees: 2026 MLS data, as in /hoa-fees-brevard.
- * - Electricity: FPL's typical 1,000 kWh residential bill, about $137 in 2026
+ * - Electricity: FPL's typical 1,000 kWh residential bill, about $141.87 from January 2027 (about $137 in 2026)
  *   (FPL / PSC-approved 2026–2029 settlement).
  * - Rent: Zillow Observed Rent Index for Brevard County, about $1,914 (June 2026).
  * - Sales tax: 7% (Florida 6% + Brevard 1% surtaxes, Florida DOR).
@@ -39,7 +39,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'What is the average electric bill in Brevard County?',
-    a: 'Florida Power & Light serves most of Brevard, and its typical bill for 1,000 kWh is about $137 a month in 2026. Summer bills run higher with air conditioning, so many homeowners budget $150 to $250 a month.',
+    a: 'Florida Power & Light serves most of Brevard, and its typical bill for 1,000 kWh is about $142 a month from January 2027, up from about $137 in 2026. Summer bills run higher with air conditioning, so many homeowners budget $150 to $250 a month.',
   },
   {
     q: 'What is the sales tax in Brevard County?',
@@ -76,7 +76,7 @@ export default function CostOfLivingPage() {
             ['Homeowners insurance (house)', 'Plan on about 1% of the price per year', <Link key="i" href="/hurricane-insurance" style={{ color: 'inherit' }}>Insurance guide</Link>],
             ['Condo fee', 'Median about $605 a month', <Link key="h" href="/hoa-fees-brevard" style={{ color: 'inherit' }}>HOA and condo fees</Link>],
             ['HOA (homes that have one)', 'Often $30–$160 a month', <Link key="h2" href="/hoa-fees-brevard" style={{ color: 'inherit' }}>HOA and condo fees</Link>],
-            ['Electricity (FPL, 1,000 kWh)', 'About $137 a month', 'Higher in summer'],
+            ['Electricity (FPL, 1,000 kWh)', 'About $142 a month (January 2027)', 'Higher in summer'],
             ['Typical rent', 'About $1,900 a month', 'Zillow, mid-2026'],
             ['Sales tax', '7%', 'Florida 6% + county 1%'],
             ['State income tax', 'None', 'Wages and retirement income'],

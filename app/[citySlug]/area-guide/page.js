@@ -85,8 +85,8 @@ async function buildMetadata({ params }) {
 // Same shape as buildListingCountPrefix in the sibling [propertySlug]
 // page, but returns count + median price for a compact "Market Snapshot"
 // stat row instead of a single count used in a sentence. Pages through
-// results (pageSize 100, capped at 3 pages / 300 listings — plenty for
-// any one city today) rather than trusting a single-page `total`, since
+// results (pageSize 100, capped at 8 pages / 800 listings — Melbourne
+// alone has about 400) rather than trusting a single-page `total`, since
 // the median needs every price, not just a count. lib/api.js's getListings
 // already strips known rental/commercial data-quality artifacts from each
 // page before this ever sees them (see its isDataQualityArtifact), so no
@@ -103,7 +103,7 @@ async function getMarketSnapshot(citySlug, propertyType) {
       // Snapshot on its own Area Guide page).
       const data = await api.getListings({ ...cityListingsQueryParams(citySlug), propertyType, page, pageSize: 100 });
       results = results.concat(data.results || []);
-      totalPages = Math.min(data.totalPages || 1, 3);
+      totalPages = Math.min(data.totalPages || 1, 8);
       page += 1;
     } while (page <= totalPages);
   } catch {

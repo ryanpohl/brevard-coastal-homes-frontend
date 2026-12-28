@@ -34,8 +34,8 @@ const TOWNS = [
 const NEIGHBORHOODS = [
   ['Suntree', 'Suntree Elementary', 'DeLaura', 'Viera', '/neighborhoods/suntree'],
   ['Baytree', 'Quest Elementary', 'DeLaura', 'Viera', '/neighborhoods/baytree'],
-  ['Reeling Park', 'Quest Elementary', 'DeLaura', 'Viera', '/neighborhoods/reeling-park'],
-  ['Arrivas Village', 'Quest Elementary', 'Kennedy', 'Viera', '/neighborhoods/arrivas-village'],
+  ['Reeling Park', 'Quest or Viera Elementary', 'Viera Middle or DeLaura', 'Viera', '/neighborhoods/reeling-park'],
+  ['Arrivas Village', 'Quest Elementary', 'Kennedy or Viera Middle', 'Viera', '/neighborhoods/arrivas-village'],
   ['Heritage Isle (55+)', 'Quest Elementary', 'Kennedy', 'Viera', '/neighborhoods/heritage-isle'],
   ['Adelaide', 'Manatee Elementary', 'Kennedy or Viera Middle', 'Viera', '/neighborhoods/adelaide'],
   ['Summer Lakes', 'Manatee Elementary', 'Kennedy or Viera Middle', 'Viera', '/neighborhoods/summer-lakes'],
@@ -54,7 +54,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'What high school serves Viera?',
-    a: 'Viera High School serves Viera and Suntree, based on MLS listings since late 2024. Middle and elementary schools vary by neighborhood: Suntree homes are usually zoned for Suntree Elementary and DeLaura Middle, Baytree and Reeling Park for Quest Elementary and DeLaura Middle, and Adelaide, Summer Lakes and Sonoma for Manatee Elementary.',
+    a: 'Viera High School serves Viera and Suntree, based on MLS listings since late 2024. Middle and elementary schools vary by neighborhood: Suntree homes are usually zoned for Suntree Elementary and DeLaura Middle, Baytree for Quest Elementary and DeLaura Middle, most Reeling Park homes for Quest Elementary and Viera or DeLaura Middle, and Adelaide, Summer Lakes and Sonoma for Manatee Elementary.',
   },
   {
     q: 'What schools serve Melbourne Beach and Indialantic?',

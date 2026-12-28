@@ -192,7 +192,7 @@ export default async function BestNeighborhoodsMelbournePage() {
         Best Neighborhoods in Melbourne, FL (2026)
       </h1>
       <p style={{ fontSize: 18, lineHeight: 1.6, color: 'var(--color-muted-dark)', marginBottom: 24 }}>
-        Melbourne is Brevard County&apos;s largest city, on the mainland along the Indian River, with Melbourne Orlando
+        Melbourne is Brevard County&apos;s second-largest city, on the mainland along the Indian River, with Melbourne Orlando
         International Airport, L3Harris&apos;s headquarters, Florida Tech and two downtown districts. It&apos;s too big
         to describe as one place, so here it is area by area, with our picks and live prices from the Space Coast MLS,
         updated {asOf}.
