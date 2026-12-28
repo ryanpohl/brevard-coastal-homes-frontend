@@ -10,6 +10,7 @@ import {
   cityListingsQueryParams,
 } from '@/lib/constants';
 import Faq from '@/components/Faq';
+import ReviewedBy from '@/components/ReviewedBy';
 import { MOVING_TO } from '@/lib/movingTo';
 import ContactUsTrigger from '@/components/ContactUsTrigger';
 import { TownNeighborhoodsCompared, VIERA_NEIGHBORHOODS, VIERA_WEST_NEIGHBORHOODS } from '@/components/MerrittIslandNeighborhoods';
@@ -231,6 +232,7 @@ export default async function AreaGuidePage({ params }) {
       <h1 style={{ fontSize: 'clamp(26px, 3.5vw, 38px)', marginBottom: 12, fontFamily: 'var(--font-inter-tight)' }}>
         {moving?.h1 ? moving.h1 : moving ? `Moving to ${city.name}, FL: Area Guide` : `${city.name}, FL Area Guide`}
       </h1>
+      <ReviewedBy path={`/${citySlug}/area-guide`} name={moving?.h1 || `${city.name}, FL Area Guide`} />
       <p style={{ fontSize: 18, lineHeight: 1.6, color: 'var(--color-muted-dark)', marginBottom: 36 }}>
         {content.intro}
       </p>
