@@ -11,24 +11,26 @@ import { qaText } from '@/lib/jsxText';
  * Publix stores and Viera Regional Park from their Google plus codes; the rest
  * placed from their street addresses (Wickham Rd and Viera Blvd addresses
  * against MLS listing points on the same roads), so treat them as "about".
+ * 2026-12-28: The Avenue, Target/Walmart and Viera Hospital had been placed
+ * 1-2 miles off; redone from their published map coordinates.
  */
 // [Publix Addison, Publix Stadium, The Avenue, Viera Blvd shops, Target/Walmart, Viera Hospital, Rockledge Hospital]
 const MI = {
-  aripeka: [1.2, 4.3, 3.5, 4.2, 2.3, 2.6, 8.4],
-  adelaide: [4.1, 1.0, 1.9, 1.4, 3.9, 3.5, 3.8],
-  "del-webb-viera": [2.1, 5.0, 4.4, 5.1, 4.1, 4.2, 9.3],
-  "heritage-isle": [1.5, 2.2, 1.9, 2.5, 2.8, 2.6, 6.5],
-  "bridgewater-at-viera": [1.6, 4.8, 4.1, 4.8, 3.2, 3.5, 9.1],
-  "sonoma-at-viera": [3.5, 0.4, 1.1, 0.5, 3.0, 2.6, 4.0],
-  "strom-park": [0.8, 3.8, 3.0, 3.7, 1.9, 2.1, 7.9],
-  "arrivas-village": [0.9, 2.3, 1.6, 2.4, 1.7, 1.6, 6.6],
-  avalonia: [0.6, 3.7, 3.0, 3.7, 2.6, 2.7, 7.9],
-  laurasia: [2.1, 5.2, 4.6, 5.3, 3.8, 4.0, 9.5],
-  "pangea-park": [2.5, 5.7, 5.0, 5.8, 4.1, 4.3, 10.0],
-  "reeling-park": [0.3, 3.5, 2.8, 3.5, 2.2, 2.3, 7.7],
-  "atlin-cove": [2.8, 6.0, 5.3, 6.0, 4.1, 4.4, 10.2],
-  "summer-lakes": [4.1, 0.9, 1.7, 1.0, 3.6, 3.2, 3.4],
-  "modern-duran": [1.8, 1.5, 1.1, 1.7, 2.4, 2.2, 5.9],
+  aripeka: [1.2, 4.3, 2.4, 4.2, 1.5, 1.6, 8.4],
+  adelaide: [4.1, 1.0, 2.9, 1.4, 3.8, 3.7, 3.8],
+  "del-webb-viera": [2.1, 5.0, 3.5, 5.1, 2.9, 2.5, 9.3],
+  "heritage-isle": [1.5, 2.2, 1.4, 2.5, 1.7, 1.4, 6.5],
+  "bridgewater-at-viera": [1.6, 4.8, 3.0, 4.8, 2.2, 2.0, 9.1],
+  "sonoma-at-viera": [3.5, 0.4, 2.2, 0.5, 3.1, 3.1, 4.0],
+  "strom-park": [0.8, 3.8, 1.9, 3.7, 1.0, 1.1, 7.9],
+  "arrivas-village": [0.9, 2.3, 0.6, 2.4, 0.6, 0.4, 6.6],
+  avalonia: [0.6, 3.7, 2.0, 3.7, 1.3, 1.0, 7.9],
+  laurasia: [2.1, 5.2, 3.5, 5.3, 2.7, 2.5, 9.5],
+  "pangea-park": [2.5, 5.7, 4.0, 5.8, 3.1, 3.0, 10.0],
+  "reeling-park": [0.3, 3.5, 1.7, 3.5, 1.0, 0.7, 7.7],
+  "atlin-cove": [2.8, 6.0, 4.2, 6.0, 3.3, 3.3, 10.2],
+  "summer-lakes": [4.1, 0.9, 2.8, 1.0, 3.7, 3.7, 3.4],
+  "modern-duran": [1.8, 1.5, 1.0, 1.7, 1.7, 1.5, 5.9],
 };
 const NAMES = {
   aripeka: "Aripeka",
@@ -132,7 +134,7 @@ const QA = [
     a: (
       <>
         Health First&rsquo;s Viera Hospital (8745 N Wickham Rd), with a 24-hour
-        emergency room, is about 1.5 to 4.5 miles from most Viera West
+        emergency room, is within about 4 miles of these Viera West
         communities. Rockledge Hospital is about 3.5 to 10 miles north, and
         Health First Holmes Regional Medical Center, Brevard&rsquo;s largest
         hospital and trauma center, is in Melbourne, about 9 to 15.5 miles

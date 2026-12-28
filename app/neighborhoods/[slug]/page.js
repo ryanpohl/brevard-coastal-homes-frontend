@@ -495,7 +495,7 @@ function AdelaideAtAGlance({ snapshot, asOf, mode = 'top' }) {
             </li>
             <li>
               <strong>Drive times in light traffic:</strong> about 5 minutes to Publix, 9 minutes to Whole Foods and
-              Viera High School, 16 minutes to Costco, 35 minutes to Cocoa Beach (17 miles) and
+              Viera High School, 12 minutes to Viera Hospital, 16 minutes to Costco, 35 minutes to Cocoa Beach (17 miles) and
               40 to 45 minutes to Orlando International Airport (43 miles).
             </li>
             <li>
