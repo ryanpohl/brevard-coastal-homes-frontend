@@ -16,6 +16,7 @@ import { MARKET_REPORTS } from '@/lib/marketReports';
 import { REALTOR_PAGES } from '@/lib/realtorPages';
 import { OPEN_HOUSE_CITIES, openHousePath } from '@/lib/openHousePages';
 import { COMPARISONS, comparisonPath } from '@/lib/comparisons';
+import { PAGE_UPDATED, hasDailyListings } from '@/lib/pageUpdates';
 
 // Native Next.js sitemap.xml (2026-09-11, SEO audit finding: brevardcoastalhomes.com/sitemap.xml
 // 404s). Same root cause as robots.js's comment: the backend DOES generate a real sitemap
@@ -377,5 +378,10 @@ export default async function sitemap() {
   Object.keys(COMPARISONS).forEach((slug) => {
     entries.push({ url: `${SITE_URL}${comparisonPath(slug)}`, lastModified: now, changeFrequency: 'weekly', priority: 0.6 });
   });
-  return entries;
+  // Send Google only true dates — see lib/pageUpdates.js.
+  return entries.map(({ lastModified, ...entry }) => {
+    const path = entry.url.slice(SITE_URL.length);
+    if (PAGE_UPDATED[path]) return { ...entry, lastModified: PAGE_UPDATED[path] };
+    return entry.changeFrequency === 'daily' && hasDailyListings(path) ? { ...entry, lastModified } : entry;
+  });
 }
