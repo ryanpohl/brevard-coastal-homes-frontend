@@ -57,6 +57,7 @@ import OutOfStateBuyers from '@/components/OutOfStateBuyers';
 import GuideStrip from '@/components/GuideStrip';
 import NeighborhoodGuideStrip from '@/components/NeighborhoodGuideStrip';
 import BuilderIncentivesSignup from '@/components/BuilderIncentivesSignup';
+import RyansTake from '@/components/RyansTake';
 import CommunityAtAGlance from '@/components/CommunityAtAGlance';
 import CondoBuildingDirectory from '@/components/CondoBuildingDirectory';
 import { airportFaq, listingsCenter, MELBOURNE_BEACH_COMMUNITY_SLUGS } from '@/lib/airports';
@@ -482,7 +483,7 @@ function AdelaideAtAGlance({ snapshot, asOf, mode = 'top' }) {
                 <li>
               <strong>Builders and model homes</strong> (models open Monday–Saturday 10 AM–5 PM, Sunday 12–5 PM):{' '}
               <strong>AR Homes</strong> (built locally by Rosewood Homes, Inc.), the Lumina model at 3639 Lake Adelaide
-              Place, a one-story 4,485 sq ft home with 4 bedrooms and a 4-car garage; <strong>Christopher Burton Luxury
+              Place, a one-story 4,485 sq ft home with 4 bedrooms and a 4-car garage (the home has sold but is still AR Homes&rsquo; model); <strong>Christopher Burton Luxury
               Homes</strong>, model at 3717 Upper Floridian Way; and <strong>Elan Builders</strong>, modern homes led by
               Christopher Burton and designed by architect Phil Kean, with no model home in Adelaide now. Contact Ryan
               before you visit and he&rsquo;ll go with you.
@@ -3524,6 +3525,7 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
           />
         )}
         {slug === 'adelaide' && <AdelaideAtAGlance snapshot={communitySnapshot} asOf={snapshotUpdated} />}
+        {primaryType !== 'Land' && <RyansTake slug={slug} />}
         {slug === 'adelaide' && <AdelaideAtAGlance snapshot={communitySnapshot} asOf={snapshotUpdated} mode="details" />}
         {isAripeka && primaryType !== 'Land' && (
           <>
