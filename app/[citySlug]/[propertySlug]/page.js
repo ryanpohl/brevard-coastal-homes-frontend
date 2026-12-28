@@ -1,3 +1,4 @@
+import RyansTake from '@/components/RyansTake';
 import IntroMore from '@/components/IntroMore';
 import { notFound } from 'next/navigation';
 import RelocationGuidePromo from '@/components/RelocationGuidePromo';
@@ -1510,6 +1511,10 @@ export default async function CityListingsPage({ params, searchParams: searchPar
             Beach Club, Aquarina, Beach Woods) moved into the Melbourne Beach
             Condo Communities & Buildings directory below the listings
             (2026-10-08, per Ryan) — see lib/condoBuildings.js. */}
+        {/* Oceanfront tips (2026-12-28, per Ryan) — lib/ryansTake.js. */}
+        {propertySlug === (citySlug === 'melbourne-beach' ? 'oceanfront-homes-for-sale' : 'oceanfront-condos-for-sale') && (
+          <RyansTake slug={`ocean-${citySlug}`} />
+        )}
         {/* Relocation guide near the top (2026-11-13) — GuideStrip.js. */}
         {/* Condo pages offer the town's condo guide (2026-11-14). */}
         {propertyType === 'Condo' && condoGuideForTown(citySlug) ? (
