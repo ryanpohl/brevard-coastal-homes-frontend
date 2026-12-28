@@ -2076,10 +2076,12 @@ export default async function NeighborhoodListingsPage({ params: paramsPromise, 
               </>,
               <>
                 <strong>HOA:</strong> the Aquarina master association fee is about $1,535 a quarter for 2026 (about $512
-                a month), and since January 2026 it includes golf and tennis play, according to Aquarina Country Club.
+                a month). It goes toward management, common areas and shared amenities such as beach and river access and
+                the fitness center. Tennis is a separate membership or court fee; ask the club what golf costs owners.
                 Each of the 18 sections also has its own enclave or condo dues (condo associations include Ocean Dunes,
-                The Marlin, Egret Trace, Tidewater and The Hammock), so totals vary; there is no equity or enrollment
-                fee. Schools: Gemini Elementary, Hoover Middle and Melbourne High (confirm by address).
+                The Marlin, Egret Trace, Tidewater and The Hammock), so totals vary. There is no
+                enrollment fee on existing homes, but some condo associations charge new owners one month&rsquo;s dues.
+                Schools: Gemini Elementary, Hoover Middle and Melbourne High (confirm by address).
               </>,
             ],
     },
