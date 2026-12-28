@@ -6,7 +6,7 @@ import {
   condoBuildingDetail,
   condoBuildingFilter,
   findCondoBuilding,
-  getCondoBuildingData,
+  buildingFacts, getCondoBuildingData,
   REMOVED_CONDO_BUILDINGS,
   VA_CONDO_LIST_DATE,
 } from '@/lib/condoBuildings';
@@ -76,6 +76,7 @@ export default async function CondoBuildingPage({ params }) {
   const { citySlug, building, cityName, parentHref, parentLabel } = page;
   const data = await getCondoBuildingData(citySlug, building);
   const name = building.name;
+  const facts = buildingFacts(building, data);
   const sold = data?.soldStats && data.soldStats.count ? data.soldStats : null;
   const fee =
     data?.feeMin && data?.feeMax
@@ -210,7 +211,7 @@ export default async function CondoBuildingPage({ params }) {
         <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--color-muted-dark)', maxWidth: 760, marginBottom: 6 }}>
           {intro}
           {building.note ? ` ${building.note}` : ''}
-          {building.facts?.length ? ` ${building.facts[0]}` : ''}
+          {facts.length ? ` ${facts[0]}` : ''}
         </p>
         {condoBuildingDetail(building) && (
           <p style={{ fontSize: 14, color: 'var(--color-muted)', marginBottom: 20 }}>{condoBuildingDetail(building)}</p>
@@ -267,7 +268,7 @@ export default async function CondoBuildingPage({ params }) {
         <PageEmailPrompt label={name} filter={condoBuildingFilter(citySlug, building)} kind="condo" />
       </div>
 
-      {(tiles.length > 1 || building.facts?.length > 1) && (
+      {(tiles.length > 1 || facts.length > 1) && (
         <div className="container" style={{ padding: '8px clamp(16px, 4vw, 56px) 8px', maxWidth: 760 }}>
           <section className="market-report neighborhood-market-stats" style={{ margin: '4px 0 20px' }}>
             <h2 className="market-report-title" style={{ fontSize: 20 }}>
@@ -314,11 +315,11 @@ export default async function CondoBuildingPage({ params }) {
                 </div>
               </>
             )}
-            {building.facts?.length > 1 && (
+            {facts.length > 1 && (
               <>
                 <h3 style={{ fontSize: 17, margin: '16px 0 6px', color: 'var(--color-ink)' }}>About {name}: Key Facts</h3>
                 <ul className="glance-facts">
-                  {building.facts.slice(1).map((f) => (
+                  {facts.slice(1).map((f) => (
                     <li key={f}>{f}</li>
                   ))}
                 </ul>
