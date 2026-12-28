@@ -491,8 +491,11 @@ function AdelaideAtAGlance({ snapshot, asOf, mode = 'top' }) {
                 <li>
               <strong>Amenities:</strong> a community dock and boardwalk on Lake Adelaide for paddling and sailing,
               Tea Tree Park (a private 5-acre residents&rsquo; park with tennis courts, a basketball half-court, a pavilion
-              and a playground) and jogging trails. About 15
-              minutes to the beaches, 30 minutes to Orlando International Airport and 45 minutes to Orlando.
+              and a playground) and jogging trails.
+            </li>
+            <li>
+              <strong>Drive times in light traffic:</strong> about 35 minutes to Cocoa Beach (17 miles) and 40 to 45 minutes to
+              Orlando International Airport (43 miles).
             </li>
             <li>
               <strong>Pets:</strong> dogs and cats are allowed.
