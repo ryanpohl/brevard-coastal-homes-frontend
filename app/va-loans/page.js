@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import BaseTowns from '@/components/BaseTowns';
 import Faq from '@/components/Faq';
 import ContactUsTrigger from '@/components/ContactUsTrigger';
 import { withSocialPreview } from '@/lib/socialPreview';
@@ -43,7 +44,7 @@ import { withSocialPreview } from '@/lib/socialPreview';
 export const metadata = withSocialPreview({
   title: 'VA Home Loans in Brevard County, FL: A Veteran’s Buying Guide | Brevard Coastal Homes',
   description:
-    'A 2026 guide to VA home loans for Brevard County veterans — eligibility, the VA funding fee, Florida appraisal quirks, and property tax exemptions for veterans.',
+    'A 2026 guide to VA home loans for Brevard County veterans — eligibility, the VA funding fee, Florida appraisal quirks, property tax exemptions, and home prices near Patrick Space Force Base.',
   alternates: { canonical: '/va-loans' },
 });
 
@@ -59,6 +60,10 @@ const FAQ_ITEMS = [
   {
     q: 'Can I buy a condo with a VA loan in Brevard County?',
     a: 'Yes, but the specific condo building has to be on the VA-approved condo list first — not every building on the barrier island qualifies. Your lender or agent can check a specific building before you write an offer.',
+  },
+  {
+    q: 'What towns are closest to Patrick Space Force Base?',
+    a: 'Satellite Beach is right next to the base on the south side, and Cocoa Beach is to the north on A1A. Indian Harbour Beach is just south of Satellite Beach. Viera and Melbourne are on the mainland, across the Pineda Causeway.',
   },
   {
     q: 'Does the VA appraisal replace a home inspection?',
@@ -154,6 +159,39 @@ export default function VaLoansPage() {
           has to appear on the VA&apos;s approved condo list before a VA loan can be used there. Not every building
           qualifies, so it&apos;s worth checking a building&apos;s VA approval status before writing an offer, not
           after.
+        </p>
+      </GuideSection>
+
+      <GuideSection title="Buying a home near Patrick Space Force Base">
+        <p>
+          Patrick Space Force Base sits on the barrier island between Cocoa Beach and Satellite Beach. Here is where the
+          nearby towns are and what homes have been selling for.
+        </p>
+        <BaseTowns />
+        <p>
+          <strong style={{ color: 'var(--color-ink)' }}>Beachside or mainland?</strong> Beachside puts you on the same
+          side of the river as the base, but homes are often older, and wind and flood insurance can cost more. Mainland
+          towns have more newer homes, and you cross a causeway to get to the base. Get insurance quotes on the exact
+          address before you decide.
+        </p>
+        <p>
+          <strong style={{ color: 'var(--color-ink)' }}>Looking at condos?</strong> See the condos for sale in VA-approved
+          buildings in{' '}
+          <Link href="/satellite-beach/va-approved-condos" style={{ color: 'inherit', textDecoration: 'underline' }}>
+            Satellite Beach
+          </Link>{' '}
+          and{' '}
+          <Link href="/cocoa-beach/va-approved-condos" style={{ color: 'inherit', textDecoration: 'underline' }}>
+            Cocoa Beach
+          </Link>
+          .
+        </p>
+        <p>
+          <strong style={{ color: 'var(--color-ink)' }}>Moving on orders?</strong> Tell Ryan your report date and which
+          towns you&apos;re considering, and he can help you plan the search around it.{' '}
+          <strong>
+            <ContactUsTrigger>Contact Ryan</ContactUsTrigger>
+          </strong>
         </p>
       </GuideSection>
 
