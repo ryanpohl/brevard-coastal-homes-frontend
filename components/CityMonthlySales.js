@@ -7,13 +7,13 @@ function TypeSales({ cityName, type }) {
   const before = now.lastYear;
   const label = periodLabel(now);
   const rows = [
-    [`${plural} sold`, now.count.toLocaleString('en-US'), before.count.toLocaleString('en-US')],
-    ['Median sold price', formatPrice(now.medianPrice), formatPrice(before.medianPrice)],
+    ['Number sold', now.count.toLocaleString('en-US'), before.count.toLocaleString('en-US')],
+    ['Median price', formatPrice(now.medianPrice), formatPrice(before.medianPrice)],
     now.medianDaysOnMarket != null && before.medianDaysOnMarket != null
-      ? ['Median days, listing to closing', now.medianDaysOnMarket, before.medianDaysOnMarket]
+      ? ['Days to closing', now.medianDaysOnMarket, before.medianDaysOnMarket]
       : null,
     now.medianSaleToListPct && before.medianSaleToListPct
-      ? ['Sold price vs. asking', `${now.medianSaleToListPct}%`, `${before.medianSaleToListPct}%`]
+      ? ['Sold vs. asking', `${now.medianSaleToListPct}%`, `${before.medianSaleToListPct}%`]
       : null,
   ].filter(Boolean);
   return (
