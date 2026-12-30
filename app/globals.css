@@ -1195,6 +1195,10 @@ textarea:focus {
   .market-table td:first-child { white-space: normal; }
 }
 
+/* Monthly sales update on town pages (components/CityMonthlySales.js). */
+.sales-month { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 24px; }
+.sales-month .market-table { border: 1px solid var(--color-border-light); border-radius: 6px; background: #fff; }
+
 /* Monthly market report tiles (components/MarketReport.js). */
 .report-tiles {
   display: grid;

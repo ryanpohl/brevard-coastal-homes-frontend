@@ -72,6 +72,7 @@ export async function GET() {
 
 - Listings come from the Space Coast MLS and refresh hourly (price, status and photos); sales data updates daily.
 - Each town's homes and condos page opens with live numbers: how many are for sale, the price range and median, and the past 12 months of sales (median price, price per square foot, days on market, sale-to-list %).
+- Each town's main page has a monthly housing market update: last month's closed sales, median sold price, days from listing to closing and sale-to-list %, next to the same month a year earlier (three months for towns with few sales).
 - Each condo building page lists the building's address, year built, units for sale, recent sale prices, HOA fees, minimum rental period and key facts (amenities, pet rules, building updates).
 - Neighborhood pages cover gated and new-construction communities (for example Adelaide and Aripeka in Viera) with builder, price and HOA details.
 
