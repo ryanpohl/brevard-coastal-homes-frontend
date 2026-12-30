@@ -13,6 +13,8 @@ import {
 } from '@/lib/constants';
 import { getMarketSnapshot, medianChangeText } from '@/lib/marketSnapshot';
 import { getCityMarketReport } from '@/lib/cityMarketReport';
+import { getCitySalesMonth } from '@/lib/citySalesMonth';
+import CityMonthlySales from '@/components/CityMonthlySales';
 import { waterfrontPriceLine } from '@/lib/waterfrontFaq';
 import CityAboutSection from '@/components/CityAboutSection';
 import NeighborhoodLinkRow from '@/components/NeighborhoodLinkRow';
@@ -246,13 +248,14 @@ export default async function CityAllListingsPage({ params, searchParams: search
   // prices from today's listings, sold numbers from the last 12 months of
   // Space Coast MLS sales; both update on their own.
   const cityParams = cityListingsQueryParams(citySlug);
-  const [homeAsk, condoAsk, homeSold, homeReport, waterLine] = await Promise.all([
+  const [homeAsk, condoAsk, homeSold, homeReport, waterLine, salesMonth] = await Promise.all([
     getMarketSnapshot({ ...cityParams, propertyType: 'Home' }),
     getMarketSnapshot({ ...cityParams, propertyType: 'Condo' }),
     api.getSoldStats({ ...cityParams, propertyType: 'Home', includePrior: 1 }).catch(() => null),
     // Per-neighborhood 12-month sold prices, for "What are the neighborhoods?".
     getCityMarketReport({ citySlug, cityFilter: cityParams, propertyType: 'Home' }),
     waterfrontPriceLine({ citySlug, cityName: city.name }).catch(() => ''),
+    getCitySalesMonth(cityParams),
   ]);
   const asOf = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' });
   const liveFaqItems = [];
@@ -399,6 +402,8 @@ export default async function CityAllListingsPage({ params, searchParams: search
         {/* Out-of-state buyers: video tour + free relocation guide (2026-11-02). */}
         <OutOfStateBuyers townSlug={citySlug} />
       </div>
+
+      <CityMonthlySales cityName={city.name} sales={salesMonth} />
 
       {listingsSeo && (
         <CityAboutSection config={citySeo} page={listingsSeo} currentPath={`/${citySlug}`} snapshot={snapshot} />
