@@ -143,24 +143,26 @@ export default function HomeSearchRequest({ cityName, kind = 'home', oceanfront 
 
   const p = priceFor(minIdx, maxIdx);
   const b = BEDS[kind].find((x) => x.key === beds);
-  const o = oceanfront ? OCEAN.find((x) => x.key === ocean) : OCEAN[2];
-  const t = kind === 'any' ? TYPES.find((x) => x.key === type) : TYPES.find((x) => x.key === kind);
-  const noun = t ? t.noun : 'home or condo';
-  const nouns = t ? t.nouns : 'homes and condos';
-  const what = [water || o?.word, noun].filter(Boolean).join(' ');
-  const picks = [kind === 'any' && t?.label, p.label, b && `${b.label} bedrooms`, oceanfront && o?.label].filter(Boolean).join(', ');
+  // Only the email is required (2026-12-30, per Ryan): anything not picked
+  // means "either" or any number of bedrooms.
+  const o = (oceanfront && OCEAN.find((x) => x.key === ocean)) || OCEAN[2];
+  const t = TYPES.find((x) => x.key === (kind === 'any' ? type : kind)) || TYPES[2];
+  const { noun, nouns } = t;
+  const what = [water || o.word, noun].filter(Boolean).join(' ');
+  const picks = [
+    kind === 'any' && (t.key === 'either' ? 'Homes or condos' : t.label),
+    p.label,
+    b ? `${b.label} bedrooms` : 'Any bedrooms',
+    oceanfront && (o.key === 'either' ? 'Oceanfront or not' : o.label),
+  ].filter(Boolean).join(', ');
+  const picked = Boolean(b || type || ocean || p.priceMin || p.priceMax);
   const an = (w) => `${/^[aeiou]/i.test(w) ? 'an' : 'a'} ${w}`;
-  const textMessage = b && o && t
+  const textMessage = picked
     ? `Hi Ryan, I'm looking for ${an(what)} in ${cityName}: ${picks}. Can you let me know when one comes up?`
     : `Hi Ryan, I'm looking for ${an(water ? `${water} ${noun}` : noun)} in ${cityName}. Can you let me know when one that fits comes up?`;
 
   async function submit(e) {
     e.preventDefault();
-    if (!b || !o || !t) {
-      const need = [kind === 'any' && !t && 'homes or condos', !b && 'bedrooms', oceanfront && !o && 'oceanfront or not'].filter(Boolean);
-      setStatus({ submitting: false, error: `Please pick ${need.join(' and ')}.`, success: '' });
-      return;
-    }
     setStatus({ submitting: true, error: '', success: '' });
     try {
       await api.submitAskQuestion({
@@ -175,15 +177,16 @@ export default function HomeSearchRequest({ cityName, kind = 'home', oceanfront 
       const email = form.email.trim();
       if (email && baseFilter) {
         try {
-          const filter = { ...baseFilter, beds: b.beds };
+          const filter = { ...baseFilter };
+          if (b) filter.beds = b.beds;
           if (kind === 'any' || !filter.propertyType) filter.propertyType = t.propertyType;
           if (p.priceMin) filter.priceMin = p.priceMin;
           if (p.priceMax) filter.priceMax = p.priceMax;
           if (o.waterfront) filter.waterfront = o.waterfront;
-          const label = `${cityName} ${water || o.word ? `${water || o.word} ` : ''}${nouns}, ${b.label} bd, ${p.label}`;
+          const label = `${cityName} ${water || o.word ? `${water || o.word} ` : ''}${nouns}, ${b ? `${b.label} bd, ` : ''}${p.label}`;
           await api.subscribeListingAlert({ email, label, pagePath: pathname, filter });
           rememberAlertEmail(email);
-          alertNote = ` You'll also get an email when a ${what} that fits lists in ${cityName}.`;
+          alertNote = ` You'll also get an email when ${an(what)} that fits lists in ${cityName}.`;
         } catch {
           // The request reached Ryan; the alert is a bonus.
         }
