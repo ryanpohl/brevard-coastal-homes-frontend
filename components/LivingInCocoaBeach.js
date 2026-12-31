@@ -103,11 +103,13 @@ const QA = [
     q: "Can I rent out a Cocoa Beach condo short-term?",
     a: (
       <>
-        It depends on the building and its location. Each condo association sets
-        its own minimum rental period, from a few nights at a handful of
-        oceanfront buildings (such as The Diplomat&rsquo;s oceanfront units) to
-        a month, three months or a year at most, and the City of Cocoa Beach
-        limits short-term rentals in many residential areas. The Condo Buildings
+        It depends mostly on the building. Each condo association sets its own
+        minimum rental period, from a few nights at a handful of oceanfront
+        buildings (such as The Diplomat&rsquo;s oceanfront units) to a month,
+        three months or a year at most. The City of Cocoa Beach also requires
+        every vacation rental, condos included, to be registered with the city
+        and inspected each year. If you buy a registered rental, you have 30
+        days after the sale to update its registration. The Condo Buildings
         Compared table below shows the minimum most often listed for each
         building; confirm the current rules with the association and the city
         before you buy an investment condo.
