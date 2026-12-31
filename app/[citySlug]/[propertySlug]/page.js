@@ -74,6 +74,7 @@ import { airportFaq } from '@/lib/airports';
 import SoldReportSignup from '@/components/SoldReportSignup';
 import LivingInCapeCanaveral, { TO_COVE_MI, livingCapeCanaveralQa } from '@/components/LivingInCapeCanaveral';
 import LivingInCocoaBeach, { COCOA_LANDMARK_DISTANCES, livingCocoaBeachQa } from '@/components/LivingInCocoaBeach';
+import LivingInCocoaBeachHomes, { livingCocoaBeachHomesQa } from '@/components/LivingInCocoaBeachHomes';
 import { ContactBarMessage } from '@/components/MobileContactBar';
 import HomeSearchRequest from '@/components/HomeSearchRequest';
 
@@ -1112,7 +1113,9 @@ export default async function CityListingsPage({ params, searchParams: searchPar
                   ? livingIndialanticQa()
                   : citySlug === 'indian-harbour-beach' && propertySlug === 'homes-for-sale'
                     ? livingIndianHarbourBeachQa()
-                    : [];
+                    : citySlug === 'cocoa-beach' && propertySlug === 'homes-for-sale'
+                      ? livingCocoaBeachHomesQa()
+                      : [];
   const COVERED_BY_LIVING =
     citySlug === 'melbourne-beach' && propertySlug === 'homes-for-sale'
       ? ['What flood zones are in Melbourne Beach?', 'Is Melbourne Beach on a barrier island?']
@@ -1553,6 +1556,7 @@ export default async function CityListingsPage({ params, searchParams: searchPar
         {citySlug === 'cocoa-beach' && propertySlug === 'homes-for-sale' && (
           <TownNeighborhoodsCompared cityName="Cocoa Beach" list={COCOA_BEACH_NEIGHBORHOODS} asOf={asOf} bestHref="/best-neighborhoods-cocoa-beach" bestName="Cocoa Beach" />
         )}
+        {citySlug === 'cocoa-beach' && propertySlug === 'homes-for-sale' && <LivingInCocoaBeachHomes />}
         {citySlug === 'satellite-beach' && propertySlug === 'homes-for-sale' && (
           <TownNeighborhoodsCompared cityName="Satellite Beach" list={SATELLITE_BEACH_NEIGHBORHOODS} asOf={asOf} bestHref="/best-neighborhoods-satellite-beach" bestName="Satellite Beach" />
         )}
