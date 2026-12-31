@@ -43,7 +43,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Can I rent my Brevard County second home when I’m not using it?',
-    a: 'Often, but check three layers of rules: the city or county, the condo or HOA, and the state. Many condo buildings set a minimum rental of one, three or six months or a year, some HOAs forbid short-term rentals, and the City of Cocoa Beach limits them in many residential areas. Renting for less than 30 days more than three times a year needs a Florida vacation rental license.',
+    a: 'Often, but check three layers of rules: the city or county, the condo or HOA, and the state. Many condo buildings set a minimum rental of one, three or six months or a year, some HOAs forbid short-term rentals, and the City of Cocoa Beach requires every vacation rental to be registered and inspected each year. Renting for less than 30 days more than three times a year needs a Florida vacation rental license.',
   },
   {
     q: 'What taxes apply to short-term rentals in Brevard County?',
@@ -128,8 +128,8 @@ export default function SecondHomePage() {
         <ul style={{ paddingLeft: 20, lineHeight: 1.8, margin: 0 }}>
           <li>
             <strong>The city or county.</strong> State law limits new local bans, but towns that had rules before
-            June&nbsp;2011 kept them. The City of Cocoa Beach limits short-term rentals in many residential areas, so
-            check the address with the city.
+            June&nbsp;2011 kept them. The City of Cocoa Beach requires every vacation rental to be registered and
+            inspected each year, so check the address with the city.
           </li>
           <li>
             <strong>The condo or HOA.</strong> This is usually the strictest layer. Most Brevard oceanfront buildings
